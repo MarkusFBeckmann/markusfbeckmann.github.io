@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-12",
+  "updated": "2026-12-13",
   "places": [
     {
       "id": "bar-solis",
@@ -5345,6 +5345,173 @@
       "hoursSrc": "google",
       "hoursDate": "2026-11-11",
       "website": "https://baest.dk"
+    },
+    {
+      "id": "turkish-showbiz",
+      "name": "Turkish Showbiz",
+      "type": "Tyrkisk",
+      "address": "Oehlenschlægersgade 5, 1663 København V",
+      "note": "Tyrkisk restaurant med meze og moderne tyrkiske retter på Vesterbro.",
+      "lat": 55.6720611,
+      "lon": 12.5499164,
+      "approx": false,
+      "price": 3,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            1050,
+            1440
+          ]
+        ],
+        [],
+        [],
+        [
+          [
+            1050,
+            1440
+          ]
+        ],
+        [
+          [
+            1050,
+            1440
+          ]
+        ],
+        [
+          [
+            1050,
+            1440
+          ]
+        ],
+        [
+          [
+            1050,
+            1440
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-13"
+    },
+    {
+      "id": "jah-izakaya",
+      "name": "Jah Izakaya & Sake Bar",
+      "type": "Japansk",
+      "address": "Gasværksvej 21, 1656 København V",
+      "note": "Japansk izakaya og sakebar med små retter til deling på Vesterbro.",
+      "lat": 55.6707762,
+      "lon": 12.5575108,
+      "approx": false,
+      "price": 3,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            1050,
+            1440
+          ]
+        ],
+        [
+          [
+            1050,
+            1440
+          ]
+        ],
+        [
+          [
+            1050,
+            1440
+          ]
+        ],
+        [
+          [
+            1050,
+            1440
+          ]
+        ],
+        [
+          [
+            1050,
+            1440
+          ]
+        ],
+        [
+          [
+            1050,
+            1500
+          ]
+        ],
+        [
+          [
+            1050,
+            1500
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-13",
+      "website": "https://www.jahizakaya.dk"
+    },
+    {
+      "id": "tokyo",
+      "name": "Tokyo Restaurant",
+      "type": "Japansk",
+      "address": "Vesterbrogade 77, 1620 København V",
+      "note": "Familiedrevet japansk restaurant fra 1960'erne med bl.a. sukiyaki, sashimi og tempura.",
+      "lat": 55.6724136,
+      "lon": 12.5493966,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [],
+        [],
+        [
+          [
+            1020,
+            1350
+          ]
+        ],
+        [
+          [
+            1020,
+            1350
+          ]
+        ],
+        [
+          [
+            720,
+            900
+          ],
+          [
+            1020,
+            1350
+          ]
+        ],
+        [
+          [
+            720,
+            900
+          ],
+          [
+            1020,
+            1350
+          ]
+        ],
+        [
+          [
+            720,
+            900
+          ],
+          [
+            1020,
+            1350
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-13"
     }
   ]
 }
