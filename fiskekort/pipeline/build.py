@@ -64,7 +64,7 @@ LOG: list[str] = []
 DISCOVERY: dict = {}
 
 S = requests.Session()
-S.headers["User-Agent"] = "fiskekort-pipeline (github.com/Kappa1243/spisekort)"
+S.headers["User-Agent"] = "fiskekort-pipeline (github.com/Kappa1243/kappa1243.github.io)"
 
 
 def log(msg: str) -> None:

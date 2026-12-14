@@ -2,7 +2,7 @@
 
 Kort over den danske kyst (ingen søer), hvor hver kyststrækning på ca. 500 m farves grøn, gul eller rød efter, hvor gode forholdene er på et valgt tidspunkt. Fredningsbælter vises lilla.
 
-Siden: https://kappa1243.github.io/spisekort/fiskekort/
+Siden: https://kappa1243.github.io/fiskekort/
 
 ## Sådan virker det
 
