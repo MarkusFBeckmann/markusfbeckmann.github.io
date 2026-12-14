@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import math
 import re
 import sys
@@ -64,7 +65,7 @@ LOG: list[str] = []
 DISCOVERY: dict = {}
 
 S = requests.Session()
-S.headers["User-Agent"] = "fiskekort-pipeline (github.com/Kappa1243/kappa1243.github.io)"
+S.headers["User-Agent"] = "fiskekort-pipeline (github.com/" + os.environ.get("GITHUB_REPOSITORY", "fiskekort") + ")"
 
 
 def log(msg: str) -> None:

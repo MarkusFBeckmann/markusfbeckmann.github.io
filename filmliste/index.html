@@ -220,10 +220,12 @@ footer a{color:var(--muted)}
 (function(){
 "use strict";
 
+/* Brugernavn og repo læses fra adressen (<bruger>.github.io), så intet navn er hardcodet. */
+var GH_HOST=/\.github\.io$/.test(location.hostname)?location.hostname:"";
 var LIST_URLS=[
-  "https://raw.githubusercontent.com/Kappa1243/kappa1243.github.io/main/filmliste/films.json",
+  GH_HOST?"https://raw.githubusercontent.com/"+GH_HOST.split(".")[0]+"/"+GH_HOST+"/main/filmliste/films.json":"",
   "films.json"
-];
+].filter(Boolean);
 var CACHE_KEY="filmliste.cache.v2";
 /* Appens version. Når index.html ændres, hæves tallet her OG "app" i films.json,
    så telefoner med en gammel, gemt udgave af siden selv henter den nye. */

@@ -32,4 +32,4 @@ Et personligt kort over gode restauranter i København.
 - `website` (valgfrit): link til restaurantens egen hjemmeside (menu, bordbestilling). Vises som knappen "Hjemmeside" på stedets kort. Mangler feltet, viser appen "Søg efter hjemmeside" i stedet.
 - Fjern et sted ved at slette det fra listen.
 
-Siden: https://kappa1243.github.io/spisekort/
+Siden: https://<brugernavn>.github.io/spisekort/

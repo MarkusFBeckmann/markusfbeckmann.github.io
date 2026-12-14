@@ -2,7 +2,7 @@
 
 En Netflix-agtig oversigt over Markus' film og hvor de kan streames i Danmark.
 
-- **Appen:** `index.html` – vises på https://kappa1243.github.io/filmliste/. Den henter `films.json`, hver gang den åbnes.
+- **Appen:** `index.html` – vises på https://<brugernavn>.github.io/filmliste/. Den henter `films.json`, hver gang den åbnes.
 - **Listen:** `films.json`. Claude holder den opdateret: skriv til Claude, hvilke film der skal med.
 
 ## Format for `films.json`
