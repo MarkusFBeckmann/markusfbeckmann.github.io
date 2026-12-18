@@ -1302,11 +1302,11 @@ function renderMap(){
   L.circleMarker([pos.lat,pos.lon],{radius:16,weight:0,fillColor:'#1473c8',fillOpacity:.15,interactive:false}).addTo(youLayer);
   L.circleMarker([pos.lat,pos.lon],{radius:7,weight:3,color:'#ffffff',fillColor:'#1473c8',fillOpacity:1,interactive:false}).addTo(youLayer);
   if(draft)L.circleMarker([draft.lat,draft.lon],{radius:14,weight:2,dashArray:'4 3',color:'#e0393e',fillColor:'#e0393e',fillOpacity:.15,interactive:false}).addTo(draftLayer);
-  /* group nearby dots into numbered clusters when zoomed out; stars and the selected place stay on their own */
+  /* group nearby dots into numbered clusters when zoomed out; the selected place stays on its own. Michelin places are plain dots on the map; stars show only on the place card. */
   var z=map.getZoom(),single={},groups=[];
   if(z<CLUSTER_MAXZ){
     current.forEach(function(p){
-      if(!hasPos(p)||p.id===selected||p.michelin>0)return;
+      if(!hasPos(p)||p.id===selected)return;
       var pt=map.project([p.lat,p.lon],z),g=null;
       for(var i=0;i<groups.length;i++){if(groups[i].pt.distanceTo(pt)<CLUSTER_PX){g=groups[i];break}}
       if(!g){groups.push({pt:pt,sx:pt.x,sy:pt.y,items:[p]})}
@@ -1330,9 +1330,9 @@ function renderMap(){
   }
   current.forEach(function(p){
     if(!hasPos(p))return;
-    if(z<CLUSTER_MAXZ&&p.id!==selected&&!(p.michelin>0)&&!single[p.id])return;
+    if(z<CLUSTER_MAXZ&&p.id!==selected&&!single[p.id])return;
     var sel=p.id===selected;
-    var star=p.michelin>0,icon;
+    var star=false,icon;
     if(star)icon=L.divIcon({className:'pinwrap',html:'<div class="pstar'+(sel?' sel':'')+'" title="'+p.michelin+' Michelin-stjerne'+(p.michelin>1?'r':'')+'"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg></div>',iconSize:[30,30],iconAnchor:[15,15]});
     else icon=L.divIcon({className:'pinwrap',html:'<div class="pin'+(sel?' sel':'')+'"></div>',iconSize:[28,28],iconAnchor:[14,14]});
     var m=L.marker([p.lat,p.lon],{icon:icon,zIndexOffset:sel?1000:(star?500:0),keyboard:false,title:p.name,riseOnHover:true});
