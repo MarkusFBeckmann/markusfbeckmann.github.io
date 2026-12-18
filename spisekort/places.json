@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-18",
   "places": [
     {
       "id": "bar-solis",
@@ -5512,6 +5512,2777 @@
       ],
       "hoursSrc": "google",
       "hoursDate": "2026-12-13"
+    },
+    {
+      "id": "la-banchina",
+      "name": "La Banchina",
+      "type": "Bar",
+      "address": "Refshalevej 141, 1432 København K",
+      "note": "Café og vinbar ved vandet på Refshaleøen med badebro.",
+      "lat": 55.689301,
+      "lon": 12.610931,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            480,
+            960
+          ]
+        ],
+        [
+          [
+            480,
+            960
+          ]
+        ],
+        [
+          [
+            480,
+            960
+          ]
+        ],
+        [
+          [
+            480,
+            1260
+          ]
+        ],
+        [
+          [
+            480,
+            1260
+          ]
+        ],
+        [
+          [
+            480,
+            1260
+          ]
+        ],
+        [
+          [
+            480,
+            1260
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "pasteur",
+      "name": "Pasteur",
+      "type": "Bar",
+      "address": "Trianglen 7, 2100 København Ø",
+      "note": "Naturvinbar med små retter ved Trianglen.",
+      "lat": 55.698978,
+      "lon": 12.576837,
+      "approx": false
+    },
+    {
+      "id": "pompette",
+      "name": "Pompette",
+      "type": "Bar",
+      "address": "Møllegade 3, 2200 København N",
+      "note": "Naturvinbar og vinbutik med enkle snacks på Nørrebro.",
+      "lat": 55.690513,
+      "lon": 12.555338,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            720,
+            1440
+          ]
+        ],
+        [
+          [
+            720,
+            1440
+          ]
+        ],
+        [
+          [
+            720,
+            1440
+          ]
+        ],
+        [
+          [
+            720,
+            1440
+          ]
+        ],
+        [
+          [
+            720,
+            1440
+          ]
+        ],
+        [
+          [
+            720,
+            1440
+          ]
+        ],
+        [
+          [
+            720,
+            1440
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "the-corner-108",
+      "name": "The Corner 108",
+      "type": "Café",
+      "address": "Strandgade 108, 1401 København K",
+      "note": "Café og vinbar på Christianshavn fra holdet bag restaurant 108.",
+      "lat": 55.677692,
+      "lon": 12.597769,
+      "approx": false
+    },
+    {
+      "id": "ancestrale",
+      "name": "Ancestrale",
+      "type": "Bar",
+      "address": "Oehlenschlægersgade 12, 1663 København V",
+      "note": "Naturvinbar med nordiske småretter og smagsmenu på Vesterbro.",
+      "lat": 55.671257,
+      "lon": 12.549589,
+      "approx": false,
+      "price": 3,
+      "priceSrc": "google",
+      "hours": [
+        [],
+        [],
+        [],
+        [],
+        [
+          [
+            1050,
+            1440
+          ]
+        ],
+        [
+          [
+            1050,
+            1440
+          ]
+        ],
+        [
+          [
+            1050,
+            1440
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "terroiristen",
+      "name": "Terroiristen",
+      "type": "Bar",
+      "address": "Jægersborggade 52, 2200 København N",
+      "note": "Vinbar og vinbutik med fokus på europæiske, især italienske, vine.",
+      "lat": 55.693716,
+      "lon": 12.542769,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [],
+        [],
+        [
+          [
+            960,
+            1380
+          ]
+        ],
+        [
+          [
+            960,
+            1380
+          ]
+        ],
+        [
+          [
+            960,
+            1380
+          ]
+        ],
+        [
+          [
+            840,
+            1440
+          ]
+        ],
+        [
+          [
+            720,
+            1440
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "gaarden-gaden",
+      "name": "Gaarden & Gaden",
+      "type": "Europæisk",
+      "address": "Nørrebrogade 88, 2200 København N",
+      "note": "Naturvinbistro med sæsonmenu over for Assistens Kirkegård.",
+      "lat": 55.692261,
+      "lon": 12.552339,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            720,
+            1380
+          ]
+        ],
+        [
+          [
+            900,
+            1440
+          ]
+        ],
+        [
+          [
+            900,
+            1440
+          ]
+        ],
+        [
+          [
+            900,
+            1440
+          ]
+        ],
+        [
+          [
+            900,
+            1440
+          ]
+        ],
+        [
+          [
+            900,
+            1560
+          ]
+        ],
+        [
+          [
+            720,
+            1560
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "r-vinbar",
+      "name": "R vinbar",
+      "type": "Bar",
+      "address": "Gammel Mønt 14, 1117 København K",
+      "note": "Klassisk vinbar med stor kælder, charcuteri og ost.",
+      "lat": 55.681956,
+      "lon": 12.580081,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [],
+        [
+          [
+            780,
+            1440
+          ]
+        ],
+        [
+          [
+            780,
+            1440
+          ]
+        ],
+        [
+          [
+            780,
+            1440
+          ]
+        ],
+        [
+          [
+            780,
+            1440
+          ]
+        ],
+        [
+          [
+            780,
+            1440
+          ]
+        ],
+        [
+          [
+            780,
+            1440
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "ved-stranden-10",
+      "name": "Ved Stranden 10",
+      "type": "Bar",
+      "address": "Ved Stranden 10, 1061 København K",
+      "note": "Vinbar ved kanalen over for Christiansborg.",
+      "lat": 55.677304,
+      "lon": 12.581616,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [],
+        [
+          [
+            900,
+            1320
+          ]
+        ],
+        [
+          [
+            900,
+            1320
+          ]
+        ],
+        [
+          [
+            900,
+            1320
+          ]
+        ],
+        [
+          [
+            900,
+            1320
+          ]
+        ],
+        [
+          [
+            900,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1320
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "den-vandrette",
+      "name": "Den Vandrette",
+      "type": "Bar",
+      "address": "Havnegade 53A, 1058 København K",
+      "note": "Naturvinbar i kælder ved havnen med delretter.",
+      "lat": 55.67866,
+      "lon": 12.592408,
+      "approx": false,
+      "price": 3,
+      "priceSrc": "google",
+      "hours": [
+        [],
+        [
+          [
+            1020,
+            1320
+          ]
+        ],
+        [
+          [
+            1020,
+            1320
+          ]
+        ],
+        [
+          [
+            1020,
+            1320
+          ]
+        ],
+        [
+          [
+            1020,
+            1320
+          ]
+        ],
+        [
+          [
+            1020,
+            1440
+          ]
+        ],
+        [
+          [
+            1020,
+            1440
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "le-saint-jacques",
+      "name": "Le Saint Jacques",
+      "type": "Fransk",
+      "address": "Sankt Jakobs Plads 1, 2100 København Ø",
+      "note": "Klassisk fransk bistro på Sankt Jakobs Plads.",
+      "lat": 55.703435,
+      "lon": 12.577794,
+      "approx": false,
+      "price": 3,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1320
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "hos-fischer",
+      "name": "Hos Fischer",
+      "type": "Italiensk",
+      "address": "Victor Borges Plads 12, 2100 København Ø",
+      "note": "Italiensk kvartersrestaurant med pasta og dagens menu på Østerbro.",
+      "lat": 55.701722,
+      "lon": 12.580712,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            540,
+            1320
+          ]
+        ],
+        [
+          [
+            480,
+            1320
+          ]
+        ],
+        [
+          [
+            480,
+            960
+          ]
+        ],
+        [
+          [
+            480,
+            1380
+          ]
+        ],
+        [
+          [
+            480,
+            1380
+          ]
+        ],
+        [
+          [
+            480,
+            1380
+          ]
+        ],
+        [
+          [
+            540,
+            1380
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "restaurant-grim",
+      "name": "Restaurant Grim",
+      "type": "Nordisk",
+      "address": "Ryesgade 65A, 2100 København Ø",
+      "note": "Nordisk sæsonmenu med råvarer fra kokkens families gård.",
+      "lat": 55.694688,
+      "lon": 12.5707,
+      "approx": false,
+      "price": 3,
+      "priceSrc": "google",
+      "hours": [
+        [],
+        [],
+        [],
+        [
+          [
+            1050,
+            1440
+          ]
+        ],
+        [
+          [
+            1050,
+            1440
+          ]
+        ],
+        [
+          [
+            1050,
+            1440
+          ]
+        ],
+        [
+          [
+            1050,
+            1440
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "famo-metro",
+      "name": "Famo Metro",
+      "type": "Italiensk",
+      "address": "Øster Søgade 114, 2100 København Ø",
+      "note": "Italiensk restaurant med fast dagsmenu ved søerne.",
+      "lat": 55.695741,
+      "lon": 12.579571,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [],
+        [
+          [
+            1020,
+            1320
+          ]
+        ],
+        [
+          [
+            1020,
+            1320
+          ]
+        ],
+        [
+          [
+            1020,
+            1320
+          ]
+        ],
+        [
+          [
+            1020,
+            1320
+          ]
+        ],
+        [
+          [
+            1020,
+            1320
+          ]
+        ],
+        [
+          [
+            1020,
+            1320
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "captain-h",
+      "name": "Captain H",
+      "type": "Kinesisk",
+      "address": "Blegdamsvej 106, 2100 København Ø",
+      "note": "Nordøstkinesisk grill og koreansk bistro i kælder på Blegdamsvej.",
+      "lat": 55.697323,
+      "lon": 12.573624,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [
+          [
+            1020,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1380
+          ]
+        ],
+        [
+          [
+            720,
+            1380
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "bottega-estadio",
+      "name": "Bottega Estadio",
+      "type": "Middelhavs",
+      "address": "Gunnar Nu Hansens Plads 9, 2100 København Ø",
+      "note": "Latinamerikansk og middelhavsinspireret mad og vin ved Parken.",
+      "lat": 55.704749,
+      "lon": 12.574293,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            840,
+            1200
+          ]
+        ],
+        [],
+        [
+          [
+            960,
+            1380
+          ]
+        ],
+        [
+          [
+            960,
+            1380
+          ]
+        ],
+        [
+          [
+            960,
+            1440
+          ]
+        ],
+        [
+          [
+            960,
+            1500
+          ]
+        ],
+        [
+          [
+            960,
+            1500
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "beviamo",
+      "name": "Beviamo",
+      "type": "Italiensk",
+      "address": "Nordre Frihavnsgade 58, 2100 København Ø",
+      "note": "Italiensk pasta- og vinbar på Østerbro.",
+      "lat": 55.702444,
+      "lon": 12.583662,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [],
+        [],
+        [
+          [
+            1020,
+            1320
+          ]
+        ],
+        [
+          [
+            1020,
+            1320
+          ]
+        ],
+        [
+          [
+            1020,
+            1380
+          ]
+        ],
+        [
+          [
+            1020,
+            1380
+          ]
+        ],
+        [
+          [
+            1020,
+            1380
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "solene",
+      "name": "Solène",
+      "type": "Middelhavs",
+      "address": "Århusgade 1, 2100 København Ø",
+      "note": "Baskisk og iberisk inspireret restaurant fra holdet bag Donda.",
+      "lat": 55.706071,
+      "lon": 12.57817,
+      "approx": false,
+      "price": 3,
+      "priceSrc": "google"
+    },
+    {
+      "id": "bar-txikitero",
+      "name": "Bar Txikitero",
+      "type": "Spansk",
+      "address": "Jægersborggade 42, 2200 København N",
+      "note": "Baskisk pintxosbar på Jægersborggade.",
+      "lat": 55.693325,
+      "lon": 12.543327,
+      "approx": false,
+      "hours": [
+        [],
+        [],
+        [],
+        [],
+        [
+          [
+            1050,
+            1290
+          ]
+        ],
+        [
+          [
+            1050,
+            1290
+          ]
+        ],
+        [
+          [
+            1050,
+            1290
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "taverna-kreta",
+      "name": "Taverna Kreta",
+      "type": "Græsk",
+      "address": "Jagtvej 59, 2200 København N",
+      "note": "Familiedrevet græsk taverna med hjemmelavet mad.",
+      "lat": 55.693499,
+      "lon": 12.547653,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            990,
+            1380
+          ]
+        ],
+        [],
+        [
+          [
+            990,
+            1380
+          ]
+        ],
+        [
+          [
+            990,
+            1380
+          ]
+        ],
+        [
+          [
+            990,
+            1380
+          ]
+        ],
+        [
+          [
+            990,
+            1380
+          ]
+        ],
+        [
+          [
+            990,
+            1380
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "ali-bageri",
+      "name": "Ali Bageri",
+      "type": "Mellemøstlig",
+      "address": "Heimdalsgade 39, 2200 København N",
+      "note": "Mellemøstligt bageri med manakish og brunch i Nordvest.",
+      "lat": 55.702986,
+      "lon": 12.544413,
+      "approx": false,
+      "price": 1,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            480,
+            1200
+          ]
+        ],
+        [
+          [
+            480,
+            1200
+          ]
+        ],
+        [
+          [
+            480,
+            1200
+          ]
+        ],
+        [
+          [
+            480,
+            1200
+          ]
+        ],
+        [
+          [
+            480,
+            1200
+          ]
+        ],
+        [
+          [
+            480,
+            1200
+          ]
+        ],
+        [
+          [
+            480,
+            1200
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "babel",
+      "name": "Babel",
+      "type": "Thai",
+      "address": "Nørrebrogade 56, 2200 København N",
+      "note": "Thai-inspireret mad og naturvin på Nørrebrogade.",
+      "lat": 55.689914,
+      "lon": 12.555881,
+      "approx": false,
+      "price": 3,
+      "priceSrc": "google",
+      "hours": [
+        [],
+        [],
+        [],
+        [
+          [
+            1020,
+            1440
+          ]
+        ],
+        [
+          [
+            1020,
+            1440
+          ]
+        ],
+        [
+          [
+            1020,
+            1440
+          ]
+        ],
+        [
+          [
+            1020,
+            1440
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "gaza-grill",
+      "name": "Gaza Grill",
+      "type": "Mellemøstlig",
+      "address": "Fælledvej 22C, 2200 København N",
+      "note": "Palæstinensisk grill med shawarma og bowls.",
+      "lat": 55.690341,
+      "lon": 12.560907,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            660,
+            1320
+          ]
+        ],
+        [
+          [
+            660,
+            1320
+          ]
+        ],
+        [
+          [
+            660,
+            1320
+          ]
+        ],
+        [
+          [
+            660,
+            1320
+          ]
+        ],
+        [
+          [
+            660,
+            1320
+          ]
+        ],
+        [
+          [
+            660,
+            1320
+          ]
+        ],
+        [
+          [
+            660,
+            1320
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "kate-s-joint",
+      "name": "Kate's Joint",
+      "type": "Asiatisk",
+      "address": "Blågårdsgade 12, 2200 København N",
+      "note": "Sydøstasiatisk og indisk inspireret køkken på Blågårdsgade.",
+      "lat": 55.68701,
+      "lon": 12.558751,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            1020,
+            1290
+          ]
+        ],
+        [
+          [
+            1020,
+            1290
+          ]
+        ],
+        [
+          [
+            1020,
+            1290
+          ]
+        ],
+        [
+          [
+            1020,
+            1350
+          ]
+        ],
+        [
+          [
+            1020,
+            1350
+          ]
+        ],
+        [
+          [
+            990,
+            1410
+          ]
+        ],
+        [
+          [
+            990,
+            1410
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "lygtens-kro",
+      "name": "Lygtens Kro",
+      "type": "Tysk",
+      "address": "Lygten 29, 2400 København NV",
+      "note": "Bodega og spillested med tysk øl og tysk mad i Nordvest.",
+      "lat": 55.703102,
+      "lon": 12.53733,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [],
+        [],
+        [
+          [
+            720,
+            1560
+          ]
+        ],
+        [
+          [
+            720,
+            1560
+          ]
+        ],
+        [
+          [
+            720,
+            1560
+          ]
+        ],
+        [
+          [
+            720,
+            1620
+          ]
+        ],
+        [
+          [
+            720,
+            1620
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "forno-a-legna",
+      "name": "Forno a Legna",
+      "type": "Italiensk",
+      "address": "Falkoner Allé 42, 1952 Frederiksberg",
+      "note": "Italiensk pizzeria med stenovn.",
+      "lat": 55.682448,
+      "lon": 12.535617,
+      "approx": false,
+      "price": 1,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            660,
+            1320
+          ]
+        ],
+        [
+          [
+            660,
+            1320
+          ]
+        ],
+        [
+          [
+            660,
+            1320
+          ]
+        ],
+        [
+          [
+            660,
+            1320
+          ]
+        ],
+        [
+          [
+            660,
+            1320
+          ]
+        ],
+        [
+          [
+            660,
+            1320
+          ]
+        ],
+        [
+          [
+            660,
+            1320
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "piola-pastificio",
+      "name": "Piola Pastificio",
+      "type": "Italiensk",
+      "address": "Thorvaldsensvej 2C, 1871 Frederiksberg",
+      "note": "Lille familiedrevet pastarestaurant med frisk pasta.",
+      "lat": 55.680431,
+      "lon": 12.548135,
+      "approx": false,
+      "price": 3,
+      "priceSrc": "google",
+      "hours": [
+        [],
+        [
+          [
+            1050,
+            1440
+          ]
+        ],
+        [
+          [
+            1050,
+            1440
+          ]
+        ],
+        [
+          [
+            1050,
+            1440
+          ]
+        ],
+        [
+          [
+            1050,
+            1440
+          ]
+        ],
+        [
+          [
+            1050,
+            1440
+          ]
+        ],
+        [
+          [
+            720,
+            930
+          ],
+          [
+            1050,
+            1440
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "satang",
+      "name": "Satang",
+      "type": "Thai",
+      "address": "Åboulevard 51, 1960 Frederiksberg",
+      "note": "Thailandsk restaurant med eget thai-menukort.",
+      "lat": 55.685042,
+      "lon": 12.54842,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            1020,
+            1260
+          ]
+        ],
+        [
+          [
+            1020,
+            1260
+          ]
+        ],
+        [],
+        [
+          [
+            1020,
+            1260
+          ]
+        ],
+        [
+          [
+            1020,
+            1260
+          ]
+        ],
+        [
+          [
+            1020,
+            1290
+          ]
+        ],
+        [
+          [
+            1020,
+            1290
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "wafu-ramen",
+      "name": "Wafu Ramen",
+      "type": "Japansk",
+      "address": "Falkoner Allé 84, 2000 Frederiksberg",
+      "note": "Ramenrestaurant med vegansk ramen.",
+      "lat": 55.685015,
+      "lon": 12.538459,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [],
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1320
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "sokkelund",
+      "name": "Sokkelund",
+      "type": "Fransk",
+      "address": "Smallegade 36, 2000 Frederiksberg",
+      "note": "Fransk café og brasserie ved Frederiksberg Rådhus.",
+      "lat": 55.679373,
+      "lon": 12.526022,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            540,
+            1320
+          ]
+        ],
+        [
+          [
+            480,
+            1320
+          ]
+        ],
+        [
+          [
+            480,
+            1320
+          ]
+        ],
+        [
+          [
+            480,
+            1320
+          ]
+        ],
+        [
+          [
+            480,
+            1320
+          ]
+        ],
+        [
+          [
+            480,
+            1380
+          ]
+        ],
+        [
+          [
+            540,
+            1380
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "hong-s-special",
+      "name": "Hong's Special",
+      "type": "Kinesisk",
+      "address": "Nordre Fasanvej 52, 2000 Frederiksberg",
+      "note": "Kantonesisk dim sum-bar på Frederiksberg.",
+      "lat": 55.684325,
+      "lon": 12.525127,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1380
+          ]
+        ],
+        [
+          [
+            720,
+            1380
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "bar-amore",
+      "name": "Bar Amore",
+      "type": "Italiensk",
+      "address": "Gammel Kongevej 74D, 1850 Frederiksberg",
+      "note": "Italiensk bar med delretter og vin.",
+      "lat": 55.674255,
+      "lon": 12.551785,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [],
+        [],
+        [
+          [
+            1050,
+            1500
+          ]
+        ],
+        [
+          [
+            1050,
+            1500
+          ]
+        ],
+        [
+          [
+            1050,
+            1500
+          ]
+        ],
+        [
+          [
+            1050,
+            1560
+          ]
+        ],
+        [
+          [
+            1050,
+            1560
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "auren-s-deli",
+      "name": "Auren's Deli",
+      "type": "Europæisk",
+      "address": "Godthåbsvej 35, 2000 Frederiksberg",
+      "note": "Deli, café og restaurant med dagligt skiftende små retter.",
+      "lat": 55.686522,
+      "lon": 12.532753,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [],
+        [],
+        [
+          [
+            720,
+            1380
+          ]
+        ],
+        [
+          [
+            720,
+            1380
+          ]
+        ],
+        [
+          [
+            720,
+            1380
+          ]
+        ],
+        [
+          [
+            720,
+            1380
+          ]
+        ],
+        [
+          [
+            720,
+            1380
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "bar-la-una",
+      "name": "Bar la Una",
+      "type": "Italiensk",
+      "address": "Oehlenschlægersgade 53A, 1663 København V",
+      "note": "Italiensk bar og restaurant fra Mangia-familien.",
+      "lat": 55.667902,
+      "lon": 12.550194,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [],
+        [
+          [
+            1020,
+            1440
+          ]
+        ],
+        [
+          [
+            1020,
+            1440
+          ]
+        ],
+        [
+          [
+            1020,
+            1440
+          ]
+        ],
+        [
+          [
+            1020,
+            1440
+          ]
+        ],
+        [
+          [
+            1020,
+            1500
+          ]
+        ],
+        [
+          [
+            1020,
+            1500
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "bevi-bevi",
+      "name": "Bevi Bevi",
+      "type": "Italiensk",
+      "address": "Oehlenschlægersgade 53, 1663 København V",
+      "note": "Italiensk vinbar med fast menu fra Mangia-familien.",
+      "lat": 55.667988,
+      "lon": 12.550178,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [],
+        [
+          [
+            1020,
+            1440
+          ]
+        ],
+        [
+          [
+            1020,
+            1440
+          ]
+        ],
+        [
+          [
+            1020,
+            1440
+          ]
+        ],
+        [
+          [
+            1020,
+            1440
+          ]
+        ],
+        [
+          [
+            1020,
+            1500
+          ]
+        ],
+        [
+          [
+            1020,
+            1500
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "rufino-osteria",
+      "name": "Rufino Osteria",
+      "type": "Italiensk",
+      "address": "Strandgade 14, 1401 København K",
+      "note": "Italiensk osteria med frisk pasta i kælder på Christianshavn.",
+      "lat": 55.673369,
+      "lon": 12.589112,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            1020,
+            1380
+          ]
+        ],
+        [
+          [
+            1020,
+            1380
+          ]
+        ],
+        [
+          [
+            1020,
+            1380
+          ]
+        ],
+        [
+          [
+            1020,
+            1380
+          ]
+        ],
+        [
+          [
+            1020,
+            1380
+          ]
+        ],
+        [
+          [
+            1020,
+            1380
+          ]
+        ],
+        [
+          [
+            1020,
+            1380
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "kona",
+      "name": "kōnā",
+      "type": "Japansk",
+      "address": "Bag Elefanterne 15, 1799 København V",
+      "note": "Japansk-nordisk izakaya med omakase i Carlsberg Byen.",
+      "lat": 55.667881,
+      "lon": 12.532098,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google"
+    },
+    {
+      "id": "propaganda",
+      "name": "Propaganda",
+      "type": "Koreansk",
+      "address": "Vester Farimagsgade 2, 1606 København V",
+      "note": "Moderne koreansk mad og naturvin.",
+      "lat": 55.674776,
+      "lon": 12.562337,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [],
+        [
+          [
+            1020,
+            1380
+          ]
+        ],
+        [
+          [
+            1020,
+            1380
+          ]
+        ],
+        [
+          [
+            1020,
+            1380
+          ]
+        ],
+        [
+          [
+            1020,
+            1380
+          ]
+        ],
+        [
+          [
+            1020,
+            1440
+          ]
+        ],
+        [
+          [
+            1020,
+            1440
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "flere-fugle",
+      "name": "Flere Fugle",
+      "type": "Café",
+      "address": "Rentemestervej 57, 2400 København NV",
+      "note": "Bageri, café og vinbar i Nordvest.",
+      "lat": 55.707386,
+      "lon": 12.524697,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            480,
+            1020
+          ]
+        ],
+        [
+          [
+            450,
+            1020
+          ]
+        ],
+        [
+          [
+            450,
+            1020
+          ]
+        ],
+        [
+          [
+            450,
+            1260
+          ]
+        ],
+        [
+          [
+            450,
+            1260
+          ]
+        ],
+        [
+          [
+            450,
+            1320
+          ]
+        ],
+        [
+          [
+            480,
+            1320
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "eden-jaxx",
+      "name": "Eden Jaxx",
+      "type": "Amerikansk",
+      "address": "Købmagergade 58, 1150 København K",
+      "note": "Vegansk burgerbar i Indre By.",
+      "lat": 55.681656,
+      "lon": 12.575021,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google"
+    },
+    {
+      "id": "hooked",
+      "name": "Hooked",
+      "type": "Fisk og skaldyr",
+      "address": "Nørrebrogade 59, 2200 København N",
+      "note": "Uformel fiskerestaurant med fish and chips og fiskeburgere.",
+      "lat": 55.689957,
+      "lon": 12.554996,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1320
+          ]
+        ],
+        [
+          [
+            720,
+            1320
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "liban-cuisine",
+      "name": "Liban Cuisine",
+      "type": "Mellemøstlig",
+      "address": "Rantzausgade 1, 2200 København N",
+      "note": "Libanesisk restaurant med shawarma og burgere.",
+      "lat": 55.685155,
+      "lon": 12.553098,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            720,
+            1290
+          ]
+        ],
+        [
+          [
+            660,
+            1290
+          ]
+        ],
+        [
+          [
+            660,
+            1290
+          ]
+        ],
+        [
+          [
+            660,
+            1290
+          ]
+        ],
+        [
+          [
+            660,
+            1290
+          ]
+        ],
+        [
+          [
+            660,
+            1320
+          ]
+        ],
+        [
+          [
+            660,
+            1320
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "square-burger",
+      "name": "Square Burger",
+      "type": "Amerikansk",
+      "address": "Sydområdet 4H, 1440 København K",
+      "note": "Burgerbar på Christiania med mange veganske og glutenfri muligheder.",
+      "lat": 55.673474,
+      "lon": 12.596703,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            720,
+            1200
+          ]
+        ],
+        [],
+        [
+          [
+            660,
+            1200
+          ]
+        ],
+        [
+          [
+            660,
+            1200
+          ]
+        ],
+        [
+          [
+            660,
+            1200
+          ]
+        ],
+        [
+          [
+            660,
+            1200
+          ]
+        ],
+        [
+          [
+            720,
+            1200
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "det-glade-vanvid",
+      "name": "Det Glade Vanvid",
+      "type": "Europæisk",
+      "address": "Læderstræde 3, 1201 København K",
+      "note": "Fast firerettersmenu med fri bar.",
+      "lat": 55.678374,
+      "lon": 12.579016,
+      "approx": false,
+      "price": 3,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            1110,
+            1290
+          ]
+        ],
+        [
+          [
+            1110,
+            1290
+          ]
+        ],
+        [
+          [
+            1110,
+            1290
+          ]
+        ],
+        [
+          [
+            1110,
+            1290
+          ]
+        ],
+        [
+          [
+            1110,
+            1350
+          ]
+        ],
+        [
+          [
+            1110,
+            1350
+          ]
+        ],
+        [
+          [
+            1110,
+            1350
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "klokken",
+      "name": "Klokken",
+      "type": "Dansk",
+      "address": "Vesterbrogade 1P, 1620 København V",
+      "note": "Smørrebrød og dansk mad i Industriens Hus ved Rådhuspladsen.",
+      "lat": 55.674958,
+      "lon": 12.56645,
+      "approx": false
+    },
+    {
+      "id": "seaside-toldboden",
+      "name": "Seaside Toldboden",
+      "type": "Europæisk",
+      "address": "Nordre Toldbod 18-24, 1259 København K",
+      "note": "Stort havnerestaurant ved Nordre Toldbod med flere køkkener og terrasse.",
+      "lat": 55.689671,
+      "lon": 12.599831,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            600,
+            1020
+          ]
+        ],
+        [],
+        [],
+        [
+          [
+            720,
+            1440
+          ]
+        ],
+        [
+          [
+            720,
+            1440
+          ]
+        ],
+        [
+          [
+            720,
+            1560
+          ]
+        ],
+        [
+          [
+            600,
+            1560
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "naervaer",
+      "name": "Nærvær",
+      "type": "Middelhavs",
+      "address": "Strandgade 87E, 1401 København K",
+      "note": "Restaurant og bar ved Inderhavnsbroen med udsigt over havnen.",
+      "lat": 55.677212,
+      "lon": 12.596514,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            720,
+            1440
+          ]
+        ],
+        [
+          [
+            720,
+            1440
+          ]
+        ],
+        [
+          [
+            720,
+            1440
+          ]
+        ],
+        [
+          [
+            720,
+            1440
+          ]
+        ],
+        [
+          [
+            720,
+            1440
+          ]
+        ],
+        [
+          [
+            720,
+            1440
+          ]
+        ],
+        [
+          [
+            720,
+            1440
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "public",
+      "name": "Public",
+      "type": "Italiensk",
+      "address": "Halmtorvet 36, 1700 København V",
+      "note": "Italiensk restaurant med delemenu på Halmtorvet.",
+      "lat": 55.669381,
+      "lon": 12.558037,
+      "approx": false
+    },
+    {
+      "id": "alice",
+      "name": "Alice",
+      "type": "Café",
+      "address": "Amagerbrogade 5, 2300 København S",
+      "note": "Bageri, café og is på Amagerbrogade.",
+      "lat": 55.668409,
+      "lon": 12.597058,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            540,
+            1020
+          ]
+        ],
+        [
+          [
+            480,
+            1020
+          ]
+        ],
+        [
+          [
+            480,
+            1020
+          ]
+        ],
+        [
+          [
+            480,
+            1020
+          ]
+        ],
+        [
+          [
+            480,
+            1020
+          ]
+        ],
+        [
+          [
+            480,
+            1020
+          ]
+        ],
+        [
+          [
+            540,
+            1020
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "bar-vin",
+      "name": "Bar'Vin",
+      "type": "Bar",
+      "address": "Skindergade 3, 1159 København K",
+      "note": "Vinbar med middelhavsinspirerede delretter og stor vinkælder.",
+      "lat": 55.680809,
+      "lon": 12.576147,
+      "approx": false,
+      "hours": [
+        [],
+        [
+          [
+            720,
+            1380
+          ]
+        ],
+        [
+          [
+            720,
+            1380
+          ]
+        ],
+        [
+          [
+            720,
+            1380
+          ]
+        ],
+        [
+          [
+            720,
+            1380
+          ]
+        ],
+        [
+          [
+            720,
+            1440
+          ]
+        ],
+        [
+          [
+            720,
+            1440
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "surt",
+      "name": "SURT",
+      "type": "Italiensk",
+      "address": "Bag Elefanterne 2, 1799 København V",
+      "note": "Pizzeria med surdejspizza i Carlsberg Byen.",
+      "lat": 55.667468,
+      "lon": 12.531533,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            720,
+            1290
+          ]
+        ],
+        [
+          [
+            720,
+            1290
+          ]
+        ],
+        [
+          [
+            720,
+            1290
+          ]
+        ],
+        [
+          [
+            720,
+            1290
+          ]
+        ],
+        [
+          [
+            720,
+            1290
+          ]
+        ],
+        [
+          [
+            720,
+            1290
+          ]
+        ],
+        [
+          [
+            720,
+            1290
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "cafe-stadion",
+      "name": "Café Stadion",
+      "type": "Dansk",
+      "address": "Nørre Allé 27, 2200 København N",
+      "note": "Vinbar og restaurant med delretter over for Panum.",
+      "lat": 55.69391,
+      "lon": 12.560984,
+      "approx": false
+    },
+    {
+      "id": "royal-garden",
+      "name": "Royal Garden",
+      "type": "Kinesisk",
+      "address": "Dronningens Tværgade 30, 1302 København K",
+      "note": "Kantonesisk restaurant med dim sum.",
+      "lat": 55.684122,
+      "lon": 12.585746,
+      "approx": false,
+      "price": 3,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            720,
+            990
+          ],
+          [
+            1020,
+            1380
+          ]
+        ],
+        [],
+        [],
+        [
+          [
+            1020,
+            1380
+          ]
+        ],
+        [
+          [
+            1020,
+            1380
+          ]
+        ],
+        [
+          [
+            1020,
+            1380
+          ]
+        ],
+        [
+          [
+            720,
+            990
+          ],
+          [
+            1020,
+            1380
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "h15",
+      "name": "H15",
+      "type": "Vegetarisk",
+      "address": "Slagtehusgade 1, 1700 København V",
+      "note": "Grønt køkken og bar i en gammel godshal i Kødbyen.",
+      "lat": 55.669693,
+      "lon": 12.559899,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [],
+        [],
+        [],
+        [
+          [
+            990,
+            1380
+          ]
+        ],
+        [
+          [
+            990,
+            1380
+          ]
+        ],
+        [
+          [
+            990,
+            1560
+          ]
+        ],
+        [
+          [
+            990,
+            1560
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "friheden",
+      "name": "Friheden",
+      "type": "Café",
+      "address": "Esromgade 15, 2200 København N",
+      "note": "Café og naturvinbar med sæsonmenu på Nørrebro.",
+      "lat": 55.698135,
+      "lon": 12.541027,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            540,
+            1020
+          ]
+        ],
+        [
+          [
+            540,
+            1020
+          ]
+        ],
+        [
+          [
+            540,
+            1440
+          ]
+        ],
+        [
+          [
+            540,
+            1440
+          ]
+        ],
+        [
+          [
+            540,
+            1500
+          ]
+        ],
+        [
+          [
+            540,
+            1560
+          ]
+        ],
+        [
+          [
+            540,
+            1560
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "bar-pasta",
+      "name": "Bar Pasta",
+      "type": "Italiensk",
+      "address": "Vedbækgade 13, 2200 København N",
+      "note": "Pastabar med delemenu og italiensk vin på Nørrebro.",
+      "lat": 55.696155,
+      "lon": 12.543221,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google"
+    },
+    {
+      "id": "osteria-16",
+      "name": "Osteria 16",
+      "type": "Italiensk",
+      "address": "Haderslevgade 16, 1671 København V",
+      "note": "Italiensk osteria med fast menu af små retter på Vesterbro.",
+      "lat": 55.667681,
+      "lon": 12.545682,
+      "approx": false,
+      "price": 3,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            1080,
+            1440
+          ]
+        ],
+        [
+          [
+            1080,
+            1440
+          ]
+        ],
+        [
+          [
+            1080,
+            1440
+          ]
+        ],
+        [
+          [
+            1080,
+            1440
+          ]
+        ],
+        [
+          [
+            1080,
+            1440
+          ]
+        ],
+        [
+          [
+            1020,
+            1500
+          ]
+        ],
+        [
+          [
+            1020,
+            1500
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "circolo",
+      "name": "Circolo",
+      "type": "Italiensk",
+      "address": "Gammel Kongevej 74D, 1850 Frederiksberg",
+      "note": "Toscansk restaurant med hjemmelavet pasta og grill.",
+      "lat": 55.674255,
+      "lon": 12.551785,
+      "approx": false,
+      "price": 3,
+      "priceSrc": "google",
+      "hours": [
+        [],
+        [],
+        [
+          [
+            1050,
+            1440
+          ]
+        ],
+        [
+          [
+            1050,
+            1440
+          ]
+        ],
+        [
+          [
+            1050,
+            1440
+          ]
+        ],
+        [
+          [
+            1050,
+            1440
+          ]
+        ],
+        [
+          [
+            720,
+            1440
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "brus",
+      "name": "BRUS",
+      "type": "Bar",
+      "address": "Guldbergsgade 29, 2200 København N",
+      "note": "Bryghus og ølbar med burgere og pommes frites.",
+      "lat": 55.692153,
+      "lon": 12.556145,
+      "approx": false,
+      "price": 2,
+      "priceSrc": "google",
+      "hours": [
+        [
+          [
+            720,
+            1440
+          ]
+        ],
+        [
+          [
+            720,
+            1440
+          ]
+        ],
+        [
+          [
+            720,
+            1440
+          ]
+        ],
+        [
+          [
+            720,
+            1440
+          ]
+        ],
+        [
+          [
+            720,
+            1440
+          ]
+        ],
+        [
+          [
+            720,
+            1560
+          ]
+        ],
+        [
+          [
+            720,
+            1560
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-18"
     }
   ]
 }
