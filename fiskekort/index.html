@@ -77,6 +77,7 @@ a{color:inherit}
 .for{color:var(--dim);font-size:13px;margin-top:3px}
 .close{margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--dim);background:var(--panel-2)}
 .close svg{width:14px;height:14px}
+.limit{margin-top:10px;font-size:15px;line-height:1.45;font-weight:600}
 .why{margin-top:10px;font-size:15px;line-height:1.45}
 .near{margin-top:8px;font-size:13.5px;color:var(--soft);padding-left:10px;border-left:3px solid #3b82f6}
 .near.season{border-left-color:var(--navy)}
@@ -256,8 +257,10 @@ select{font:inherit;color:var(--text);background:#fff;padding:6px 8px;border-rad
       <li><b>Sted og forhold tæller lige meget.</b> Stedet er artens sæson i farvandet, som bund, dybde og ørredvandløb kan flytte lidt. Forholdene er vind, havtemperatur og lys.</li>
       <li><b>Sæson</b> er et skøn pr. farvand og måned ud fra Fiskeatlasset og DTU Aqua. Med få fisk i farvandet bliver kysten højst gul.</li>
       <li><b>Vind</b> fra DMI's model sammenlignes med kystens retning. Pålandsvind i den rette styrke er bedst for havørred, men fralandsvind giver ikke længere rødt alene.</li>
-      <li><b>Uklart vand:</b> efter mindst 8 timers kraftig pålandsvind eller hård vind det seneste halvandet døgn bliver havørred og hornfisk højst gule.</li>
+      <li><b>Uklart vand:</b> efter mindst 8 timer med bølger over 0,6 m det seneste halvandet døgn bliver havørred og hornfisk højst gule. Uden bølgedata bruges vinden i stedet.</li>
       <li><b>Havtemperatur og lys</b> trækker op eller ned for hver art.</li>
+      <li><b>Stopgrænser:</b> én meget dårlig faktor gør stedet rødt, uanset hvor godt resten er: for koldt eller for varmt vand for arten, is, for hård vind, næsten intet vand selv 400 m ude eller helt forkert bund. Mindre slemme forhold giver højst gul. Popup'en skriver, hvad der afgjorde det. Temperaturgrænserne er for det meste skøn.</li>
+      <li><b>Havdata</b> (temperatur, bølger, vandstand og is) er DMI's modeller, ikke målinger, og rækker 5 døgn. Derefter holdes temperaturen fast, og resten er ukendt. Vandstanden er i forhold til modellens nulpunkt.</li>
       <li><b>Fiskepladser</b> (hvide prikker, når du zoomer ind) er steder med højst 1,5 km gang fra P-plads eller vej og mindst 2 m dybde 400 m ude, eller en mole eller bro. De er beregnet ud fra OpenStreetMap og viser adgang, ikke om der er fisk. "P-plads ikke kortlagt" betyder, at kortet ikke kender en.</li>
       <li><b>Vandkvalitet:</b> kystvande i dårlig økologisk tilstand bliver højst gule.</li>
       <li><b>Fredningsbælter</b> gælder på den valgte dato og overstyrer alt. Store og uklare zoner er kontrolleret mod bekendtgørelserne.</li>

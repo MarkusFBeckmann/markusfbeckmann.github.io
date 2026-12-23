@@ -5,18 +5,20 @@
 // ------------------------------------------------------------------ arter
 // Startværdier – hypoteser, der ikke er kalibreret mod fangster.
 // ideal/ok: vindstyrke i m/s. dir: vægt for pålands-, side- og fralandsvind.
+// stop: uden for disse temperaturer bliver stedet rødt, svag: uden for dem højst gult.
+// Ørredens svag-grænser er artens vækstområde, 3,5-19,5 °C (Environment Agency, SCHO1008BOUE-E-E). Alle andre er skøn.
 // temp: havtemperatur i °C. light: faktor for skumring, nat og dag. murky: om uklart vand trækker ned.
 const SPECIES = {
   havorred: { name: "Havørred", short: "Ørred", ideal: [3, 8], ok: [1.5, 11], gust: 16, dir: { on: 1, side: 0.9, off: 0.6, offCold: 0.75 },
-    temp: { ideal: [6, 15], ok: [2, 17] }, light: { dusk: 1.1, night: 1, nightWarm: 1.05, day: 1, dayWarm: 0.8 }, murky: true },
+    temp: { ideal: [6, 15], ok: [2, 17] }, stop: [2, 21], svag: [3.5, 19.5], light: { dusk: 1.1, night: 1, nightWarm: 1.05, day: 1, dayWarm: 0.8 }, murky: true },
   hornfisk: { name: "Hornfisk", short: "Hornfisk", ideal: [1, 6], ok: [0, 9], gust: 13, dir: { on: 0.9, side: 1, off: 0.8 },
-    temp: { ideal: [12, 18], ok: [9, 21] }, light: { dusk: 0.9, night: 0.4, nightWarm: 0.4, day: 1, dayWarm: 1 }, murky: true },
+    temp: { ideal: [12, 18], ok: [9, 21] }, stop: [7, 24], svag: [9, 22], light: { dusk: 0.9, night: 0.4, nightWarm: 0.4, day: 1, dayWarm: 1 }, murky: true },
   skrubbe: { name: "Skrubbe", short: "Skrubbe", ideal: [0, 8], ok: [0, 12], gust: 17, dir: { on: 1, side: 1, off: 0.9 },
-    temp: { ideal: [10, 18], ok: [4, 21] }, light: { dusk: 1.1, night: 1.1, nightWarm: 1.1, day: 0.9, dayWarm: 0.9 }, murky: false },
+    temp: { ideal: [10, 18], ok: [4, 21] }, stop: [2, 24], svag: [4, 22], light: { dusk: 1.1, night: 1.1, nightWarm: 1.1, day: 0.9, dayWarm: 0.9 }, murky: false },
   rodspaette: { name: "Rødspætte", short: "Rødspætte", ideal: [0, 8], ok: [0, 12], gust: 17, dir: { on: 1, side: 1, off: 0.9 },
-    temp: { ideal: [6, 15], ok: [2, 18] }, light: { dusk: 1.1, night: 1.05, nightWarm: 1.05, day: 0.95, dayWarm: 0.95 }, murky: false },
+    temp: { ideal: [6, 15], ok: [2, 18] }, stop: [2, 21], svag: [3, 19], light: { dusk: 1.1, night: 1.05, nightWarm: 1.05, day: 0.95, dayWarm: 0.95 }, murky: false },
   torsk: { name: "Torsk", short: "Torsk", ideal: [0, 8], ok: [0, 12], gust: 17, dir: { on: 1, side: 1, off: 0.9 },
-    temp: { ideal: [4, 12], ok: [1, 15] }, light: { dusk: 1.1, night: 1.1, nightWarm: 1.1, day: 0.9, dayWarm: 0.9 }, murky: false },
+    temp: { ideal: [4, 12], ok: [1, 15] }, stop: [0, 18], svag: [1, 16], light: { dusk: 1.1, night: 1.1, nightWarm: 1.1, day: 0.9, dayWarm: 0.9 }, murky: false },
   custom: { name: "Generelt", short: "Egen" },
 };
 const DIR_PRESETS = {
@@ -35,7 +37,13 @@ const LABELS = { 3: "God", 2: "Middel", 1: "Dårlig", 4: "Ikke i sæson", 9: "Fo
 const DK_BOUNDS = [[8.0, 54.5], [15.2, 57.8]];
 const PAST_DAYS = 2, FORECAST_DAYS = 12; // i alt 14 døgn = ét Open-Meteo-kald pr. sted
 const BATCH = 80;
-const CACHE_KEY = "wx-v4", CACHE_MIN = 45;
+const CACHE_KEY = "wx-v5", CACHE_MIN = 45;
+// Havdata fra DMI (hav/hav.py) lægges på sin egen gren af .github/workflows/fiskekort-hav.yml.
+const SEA_URL = "https://raw.githubusercontent.com/MarkusFBeckmann/markusfbeckmann.github.io/fiskekort-hav/hav.json";
+const SEA_DX = 0.032, SEA_DY = 0.018, SEA_OFFSET_KM = 1; // skal være som i hav.py
+const SEA_MAX_KM = 5;    // længere væk end det siger modellen ikke nok om stedet
+const WAVE_MURKY = 0.6;  // bølgehøjde i m, der regnes for at hvirvle bunden op (skøn)
+const ICE_STOP = 0.3, DRY_DEPTH = 0.3;
 const SUBSTRATE = { 5: "Sten/klippe", 3: "Grus/groft", 4: "Blandet", 2: "Sand", 1: "Mudder" };
 const VQ = { 5: "Høj", 4: "God", 3: "Moderat", 2: "Ringe", 1: "Dårlig", 0: "–" };
 const MONTH_NAMES = ["", "jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
@@ -52,7 +60,7 @@ const state = {
   layers: Object.assign({ sat: false, fred: true, pladser: true, vand: false, cb: false, oerred: false }, store.get("layers", {})),
   coast: null, fred: null, vand: null, points: null, meta: null, rules: null, arter: null, places: null, near: Object.assign({ radius: 25 }, store.get("near", {})), fredError: null,
   ts: [], keys: [], N: 0, T: 0, sp: null, dr: null, gu: null, missing: 0,
-  sst: null, sstGroup: null, sstError: null,
+  sst: null, sstGroup: null, sstError: null, sea: null, seaError: null,
   windAt: null, windError: null,
   day: null, hour: new Date().getHours(),
 };
@@ -189,9 +197,9 @@ function season(species, f, dateStr) {
   if (region.start && dateStr.slice(5) < region.start) return 0;
   return region.m[+dateStr.slice(5, 7) - 1];
 }
-function habitat(species, pr, month) {
+function habitat(species, pr, month, d2) {
   const out = [];
-  const d2 = pr.d2, s = pr.s, deep = d2 != null, winter = month === 12 || month <= 3;
+  const s = pr.s, deep = d2 != null, winter = month === 12 || month <= 3;
   if (species === "havorred") {
     if (s === 3 || s === 4 || s === 5) out.push([0.08, "sten/grus i bunden"]);
     else if (s === 1 && !winter) out.push([-0.06, "mudderbund"]);
@@ -220,18 +228,47 @@ function habitat(species, pr, month) {
   }
   return out;
 }
-function murkyHours(g, b, t) {
-  // Timer med kraftig pålandsvind (≥9 m/s) eller hård vind (≥13 m/s) de seneste 36 timer.
-  let n = 0, seen = 0;
+// Havdata for en strækning: v (vandstand, m), t (°C), b (bølger, m), i (isdække 0-1).
+function sea(k, f, t) {
+  const S = state.sea;
+  if (!S || f.sea == null || t < 0 || t >= state.T || S.km[f.sea][k === "b" ? 1 : 0] > SEA_MAX_KM) return NaN;
+  return S[k][f.sea * state.T + t];
+}
+function murkyHours(f, t) {
+  // Timer de seneste 36 timer med høje bølger. Uden bølgedata: kraftig pålandsvind (≥9 m/s) eller hård vind (≥13 m/s).
+  const { g, b } = f.properties;
+  let n = 0, seen = 0, waves = 0;
   for (let k = Math.max(0, t - 36); k < t; k++) {
+    const h = sea("b", f, k);
+    if (Number.isFinite(h)) { seen++; waves++; if (h >= WAVE_MURKY) n++; continue; }
     const v = state.sp[g * state.T + k], dir = state.dr[g * state.T + k];
     if (!Number.isFinite(v)) continue;
     seen++;
     if (v >= 13 || (v >= 9 && (b < 0 || angDiff(dir, b) <= 70))) n++;
   }
-  return seen >= 12 ? n : null;
+  return seen >= 12 ? { n, waves: waves > seen / 2 } : null;
 }
-
+// Stopgrænser: én faktor, der gør fiskeri udsigtsløst, giver rødt (stop) eller højst gult (loft),
+// uanset hvor gode de andre er. Kun forhold, hvor data er sikre nok, må give rødt.
+function limits(species, pr, sst, sstSure, level, ice) {
+  const out = [], p = SPECIES[species], name = p.name.toLowerCase();
+  if (ice >= ICE_STOP) out.push([1, `der er is på vandet (${fmt(ice * 100, 0)} %)`]);
+  if (species === "custom") return out;
+  if (Number.isFinite(sst)) {
+    const at = `vandet på ${fmt(sst)} °C er`;
+    const [lo, hi] = p.stop, [slo, shi] = p.svag;
+    if (sst < lo || sst > hi) out.push([sstSure ? 1 : 2, `${at} for ${sst < lo ? "koldt" : "varmt"} for ${name}`]);
+    else if (sst < slo || sst > shi) out.push([2, `${at} ${sst < slo ? "koldt" : "varmt"} for ${name}`]);
+  }
+  const lvl = Number.isFinite(level) ? level : 0;
+  if (pr.d1 != null && pr.d2 != null && Math.max(pr.d1, pr.d2) + lvl < DRY_DEPTH) out.push([1, "der næsten intet vand er, selv 400 m ude"]);
+  else if (species === "torsk" && pr.d2 != null && pr.d2 + lvl < 1) out.push([1, "vandet er for lavt til torsk"]);
+  if (species === "rodspaette" && pr.s === 5) out.push([1, "stenbund ikke passer til rødspætte"]);
+  else if (species === "rodspaette" && pr.s === 1) out.push([2, "mudderbund er dårlig til rødspætte"]);
+  else if (species === "skrubbe" && pr.s === 5) out.push([2, "stenbund er dårlig til skrubbe"]);
+  else if (species === "havorred" && pr.s === 1 && pr.d2 != null && pr.d2 + lvl < 0.8) out.push([2, "bunden er mudder, og vandet er meget lavt"]);
+  return out;
+}
 function evaluate(f, t, opts = {}) {
   const p = profile();
   const pr = f.properties;
@@ -263,7 +300,10 @@ function evaluate(f, t, opts = {}) {
   res.v = v; res.dir = dir; res.gust = gust;
 
   const gi = state.sstGroup ? state.sstGroup[pr.g] : -1;
-  const sst = fixed && state.sst && gi >= 0 ? state.sst[gi * state.T + t] : NaN;
+  const seaT = sea("t", f, t), sstSure = Number.isFinite(seaT);
+  const sst = !fixed ? NaN : sstSure ? seaT : state.sst && gi >= 0 ? state.sst[gi * state.T + t] : NaN;
+  const water = sea("v", f, t), before = sea("v", f, t - 1);
+  res.level = water; res.rise = water - before; res.wave = sea("b", f, t); res.ice = sea("i", f, t);
   const month = +dateStr.slice(5, 7);
   let s = speedScore(p, v);
   if (Number.isFinite(gust) && gust > p.gust) { s = Math.min(s, 0.3); res.notes.push(`Kraftige vindstød (${fmt(gust)} m/s).`); }
@@ -293,7 +333,10 @@ function evaluate(f, t, opts = {}) {
   if (fixed) {
     // Sted og forhold tæller lige meget. Levestedet må højst flytte stedkarakteren 0,15.
     let h = 0;
-    for (const [d, label] of habitat(state.species, pr, month)) { h += d; res.factors.push([1 + d, label]); }
+    const places = habitat(state.species, pr, month, pr.d2 != null && Number.isFinite(water) ? Math.max(0, pr.d2 + water) : pr.d2);
+    // I Vadehavet følger fladfisk vandet ind over fladerne for at æde.
+    if ((state.species === "skrubbe" || state.species === "rodspaette") && f.region === "vadehav" && res.rise > 0.05) places.push([0.05, "stigende vand i Vadehavet"]);
+    for (const [d, label] of places) { h += d; res.factors.push([1 + d, label]); }
     const place = (SEASON_BASE[level] || SEASON_BASE[2]) + Math.max(-0.15, Math.min(0.15, h));
     s = 0.5 * place + 0.5 * s;
   }
@@ -302,15 +345,18 @@ function evaluate(f, t, opts = {}) {
   // Lofter
   if (fixed && (v >= p.ok[1] || gust > p.gust)) cls = 1; // for hård vind, uanset hvor godt stedet er
   if (level === 1) cls = Math.min(cls, 2);
+  res.limits = limits(state.species, pr, sst, sstSure, water, res.ice);
+  for (const [max] of res.limits) cls = Math.min(cls, max);
   if (!opts.fast || state.species !== "custom") {
-    const mh = murkyHours(pr.g, pr.b, t);
+    const m = murkyHours(f, t), mh = m && m.n;
     res.murky = mh;
-    if (mh != null && mh >= 8) {
+    if (mh >= 8) {
+      const cause = m.waves ? `${mh} af de seneste 36 timer med bølger over ${fmt(WAVE_MURKY)} m` : `${mh} timer med kraftig pålandsvind eller hård vind det seneste halvandet døgn`;
       if (p.murky || state.species === "custom") {
         if (cls > 2) cls = 2;
-        res.notes.push(`${mh} timer med kraftig pålandsvind eller hård vind det seneste døgn og en halv – vandet er sandsynligvis uklart. Derfor højst gul.`);
+        res.notes.push(`${cause}: vandet er sandsynligvis uklart. Derfor højst gul.`);
       } else {
-        res.notes.push(`${mh} timer med kraftig vind det seneste døgn og en halv – vandet er sandsynligvis uklart, hvilket ofte er fint for bundfisk.`);
+        res.notes.push(`${cause}: vandet er sandsynligvis uklart, hvilket ofte er fint for bundfisk.`);
       }
     }
   }
@@ -384,6 +430,8 @@ function bestNear(center, radius, t, max = 5) {
   return { list: out, total, closed, off };
 }
 function whyGood(r) {
+  const stop = (r.limits || []).find(([max]) => max === r.cls);
+  if (stop) return stop[1];
   const wind = r.v < 1.5 ? "næsten vindstille" : `${r.delta != null ? windKind(r.delta).toLowerCase() : "vind"} ${fmt(r.v, 0)} m/s`;
   const plus = r.factors.filter(([ff]) => ff > 1).slice(0, 2).map(([, l]) => l);
   return [wind, ...plus].join(", ");
@@ -637,13 +685,26 @@ function pack(a, f) { return Array.from(a, (x) => (Number.isFinite(x) ? Math.rou
 function unpack(a, f) { const o = new Float32Array(a.length); a.forEach((x, i) => { o[i] = x == null ? NaN : x / f; }); return o; }
 
 async function loadWeather() {
+  const seaFile = fetchWithRetry(SEA_URL, 2).catch((e) => { state.seaError = e.message || String(e); return null; });
+  await loadWind();
+  state.sea = null;
+  // Er havdata langsomme, vises kysten ud fra vinden imens.
+  const slow = setTimeout(refresh, 4000);
+  const raw = await seaFile;
+  clearTimeout(slow);
+  if (raw) {
+    try { state.sea = unpackSea(raw); } catch (e) { state.seaError = e.message || String(e); }
+  }
+  if (state.sea) { state.seaError = null; state.sst = null; } else await loadSst();
+}
+async function loadWind() {
   const pts = state.points;
   const sig = `${pts.length}|${pts[0]}|${pts[pts.length - 1]}`;
   const cached = store.get(CACHE_KEY, null);
   if (cached && cached.sig === sig && Date.now() - cached.at < CACHE_MIN * 60e3) {
     Object.assign(state, { ts: cached.ts, keys: cached.ts.map((x) => dkKey(x * 1000)), T: cached.ts.length, N: pts.length,
       sp: unpack(cached.sp, 10), dr: unpack(cached.dr, 1), gu: unpack(cached.gu, 10), cc: cached.cc ? unpack(cached.cc, 1) : null,
-      sst: cached.sst ? unpack(cached.sst, 10) : null, windAt: new Date(cached.at), missing: cached.missing || 0, sstError: cached.sstError || null });
+      windAt: new Date(cached.at), missing: cached.missing || 0 });
     return;
   }
   const wind = await fetchPoints("https://api.open-meteo.com/v1/forecast", pts,
@@ -654,13 +715,57 @@ async function loadWeather() {
   const ts = ref.hourly.time;
   const [sp, dr, gu, cc] = fillArrays(wind.out, ["wind_speed_10m", "wind_direction_10m", "wind_gusts_10m", "cloud_cover"], ts);
   const missing = wind.out.filter((l) => !l).length;
+  Object.assign(state, { ts, keys: ts.map((x) => dkKey(x * 1000)), T: ts.length, N: pts.length, sp, dr, gu, cc, missing, windAt: new Date() });
+  store.set(CACHE_KEY, { at: Date.now(), sig, ts, sp: pack(sp, 10), dr: pack(dr, 1), gu: pack(gu, 10), cc: pack(cc, 1), missing });
+}
 
-  let sst = null, sstError = null;
+// ------------------------------------------------------------------ havdata fra DMI
+// Folder hav.json ud til én værdi pr. celle og time. Modellen rækker 5 døgn: derefter holdes
+// temperaturen fast, mens vandstand, bølger og is er ukendte.
+function unpackSea(raw) {
+  const T = state.T, N = raw.k.length, end = raw.t0 + (raw.n - 1) * raw.step;
+  if (end < Date.now() / 1000) throw new Error("havdata er for gamle");
+  const at = (row, i) => { const x = row && row[Math.max(0, Math.min(raw.n - 1, i))]; return x == null ? NaN : x; };
+  const S = { run: raw.run, end, km: raw.d };
+  for (const k of ["t", "v", "b", "i"]) {
+    const out = S[k] = new Float32Array(N * T).fill(NaN), scale = raw.scale[k];
+    for (let t = 0; t < T; t++) {
+      let x = (state.ts[t] - raw.t0) / raw.step;
+      if (x < 0 || (x > raw.n - 1 && k !== "t")) continue;
+      x = Math.min(x, raw.n - 1);
+      const j = Math.min(raw.n - 2, Math.floor(x)), u = x - j;
+      for (let c = 0; c < N; c++) {
+        const row = raw[k][c];
+        if (!row) { out[c * T + t] = 0; continue; } // kun is: celler uden is er udeladt
+        const p1 = at(row, j), p2 = at(row, j + 1);
+        // Vandstanden bugter med tidevandet, så den udjævnes med en kurve (Catmull-Rom) mellem 3-timers-værdierne.
+        const y = k !== "v" ? lerp(p1, p2, u)
+          : p1 + 0.5 * u * (p2 - at(row, j - 1) + u * (2 * at(row, j - 1) - 5 * p1 + 4 * p2 - at(row, j + 2) + u * (3 * (p1 - p2) + at(row, j + 2) - at(row, j - 1))));
+        out[c * T + t] = y / scale;
+      }
+    }
+  }
+  const byKey = new Map(raw.k.map((k, i) => [k.join("|"), i]));
+  for (const f of state.coast.features) {
+    const q = f.geometry.coordinates, b = f.properties.b;
+    let [lon, lat] = q[q.length >> 1];
+    if (b >= 0) { lon += SEA_OFFSET_KM * Math.sin(b * Math.PI / 180) / 62.2; lat += SEA_OFFSET_KM * Math.cos(b * Math.PI / 180) / 111.2; }
+    const i = byKey.get(`${Math.floor(lon / SEA_DX)}|${Math.floor(lat / SEA_DY)}`);
+    f.sea = i == null ? null : i; // et tal, aldrig et objekt: MapLibre serialiserer strækningerne
+  }
+  return S;
+}
+// Reserve, når DMI-filen mangler: grov havtemperatur fra Open-Meteo.
+async function loadSst() {
+  const cached = store.get("sst-v1", null);
+  if (cached && cached.t0 === state.ts[0] && cached.n === state.T * state.sstPoints.length && Date.now() - cached.at < CACHE_MIN * 60e3) { state.sst = unpack(cached.sst, 10); return; }
+  let sst = null;
+  state.sstError = null;
   try {
     const marine = await fetchPoints("https://marine-api.open-meteo.com/v1/marine", state.sstPoints, "sea_surface_temperature",
       { past_days: String(PAST_DAYS), forecast_days: "7" });
-    [sst] = fillArrays(marine.out, ["sea_surface_temperature"], ts);
-    const G = state.sstPoints.length, T = ts.length;
+    [sst] = fillArrays(marine.out, ["sea_surface_temperature"], state.ts);
+    const G = state.sstPoints.length, T = state.T;
     // Forlæng sidste kendte værdi frem i tiden og udfyld grupper uden data fra nærmeste gruppe med data.
     const has = [];
     for (let g = 0; g < G; g++) {
@@ -678,11 +783,10 @@ async function loadWeather() {
       }
       if (best >= 0) sst.copyWithin(g * T, best * T, best * T + T);
     }
-    if (!has.some(Boolean)) { sst = null; sstError = "ingen data"; }
-  } catch (e) { sstError = e.message || String(e); }
-
-  Object.assign(state, { ts, keys: ts.map((x) => dkKey(x * 1000)), T: ts.length, N: pts.length, sp, dr, gu, cc, sst, missing, sstError, windAt: new Date() });
-  store.set(CACHE_KEY, { at: Date.now(), sig, ts, sp: pack(sp, 10), dr: pack(dr, 1), gu: pack(gu, 10), cc: pack(cc, 1), sst: sst ? pack(sst, 10) : null, missing, sstError });
+    if (!has.some(Boolean)) throw new Error("ingen data");
+  } catch (e) { sst = null; state.sstError = e.message || String(e); }
+  state.sst = sst;
+  if (sst) store.set("sst-v1", { at: Date.now(), t0: state.ts[0], n: sst.length, sst: pack(sst, 10) });
 }
 
 // ------------------------------------------------------------------ dage og tid
@@ -1153,10 +1257,14 @@ function renderCard() {
       why = `${windWord(r.v)} ${kind}, ${fmt(r.v, 0)} m/s fra ${compass(r.dir)}.`;
     }
     if (Number.isFinite(r.gust) && r.gust > profile().gust) why += ` Vindstød op til ${fmt(r.gust, 0)} m/s.`;
-    if (Number.isFinite(r.sst)) why += ` Vandet er ${fmt(r.sst, 0)} °C.`;
+    if (Number.isFinite(r.sst) && !(r.limits || []).some(([max, txt]) => max === r.cls && txt.startsWith("vandet på"))) why += ` Vandet er ${fmt(r.sst, 0)} °C.`;
   } else if (r.cls === 4) why = "Uden for sæsonen, så vind og vejr er ikke vurderet.";
   else if (state.sp) why = "Der mangler vinddata for dette sted.";
   else why = "Henter vind …";
+  // Det, der alene afgør farven, siges først.
+  const stops = (r.limits || []).filter(([max]) => max === r.cls);
+  const limitLine = stops.length && !r.banned
+    ? `<p class="limit">${r.cls === 1 ? "Rød" : "Højst gul"}, fordi ${stops.map(([, txt]) => esc(txt)).join(", og fordi ")}.</p>` : "";
   let near = "";
   if ((state.species === "havorred" || state.species === "custom") && (pr.oh || pr.om)) {
     const parts = [];
@@ -1225,7 +1333,13 @@ function renderCard() {
   // Detaljer
   const rows = [];
   if (Number.isFinite(r.gust)) rows.push(["Vindstød", `${fmt(r.gust, 0)} m/s`]);
-  if (Number.isFinite(r.sst)) rows.push(["Havtemperatur", `${fmt(r.sst)} °C`]);
+  if (Number.isFinite(r.sst)) rows.push(["Havtemperatur", `${fmt(r.sst)} °C${state.sea && t >= 0 && state.ts[t] > state.sea.end ? " (sidste kendte)" : ""}`]);
+  if (Number.isFinite(r.wave)) rows.push(["Bølger", r.wave < 0.2 ? "under 0,2 m" : `${fmt(r.wave)} m`]);
+  if (Number.isFinite(r.level)) {
+    const cm = Math.round(r.level * 100);
+    rows.push(["Vandstand", `${cm >= 0 ? "+" : "−"}${Math.abs(cm)} cm${r.rise > 0.02 ? ", stigende" : r.rise < -0.02 ? ", faldende" : ""}`]);
+  }
+  if (r.ice >= 0.05) rows.push(["Is", `${fmt(r.ice * 100, 0)} %`]);
   if (pr.d1 != null || pr.d2 != null) rows.push(["Dybde 150 / 400 m ude", `ca. ${pr.d1 != null ? fmt(pr.d1) : "–"} / ${pr.d2 != null ? fmt(pr.d2) : "–"} m`]);
   if (pr.s) rows.push(["Bund", SUBSTRATE[pr.s] || "–"]);
   if (r.vand) rows.push(["Vandkvalitet", `${esc(r.vand.label || "Ukendt")}${r.vand.n ? ` (${esc(r.vand.n)})` : ""}`]);
@@ -1235,7 +1349,7 @@ function renderCard() {
   const html = `<div class="pop" aria-live="polite"><div class="card-head"><div><div class="verdict" style="color:${c[r.cls]}">${LABELS[r.cls]}</div>` +
     `<div class="for">for ${esc(profile().name.toLowerCase())}, ${esc(when)}</div></div>` +
     `<button class="close" id="closeCard" aria-label="Luk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>` +
-    `<p class="why">${esc(why)}</p>${access}${seasonLine}${near}${lure}${chips}${rules.length ? `<div class="rules">${rules.join("")}</div>` : ""}${details}</div>`;
+    `${limitLine}<p class="why">${esc(why)}</p>${access}${seasonLine}${near}${lure}${chips}${rules.length ? `<div class="rules">${rules.join("")}</div>` : ""}${details}</div>`;
   const old = popup.getElement() && popup.getElement().querySelector(".pop");
   const scroll = old ? old.scrollTop : 0;
   const wrap = document.createElement("div");
@@ -1303,12 +1417,12 @@ function bindUI() {
   window.addEventListener("resize", syncDockHeight);
 }
 
+function refresh() { tlSig = ""; areaSig = ""; lastSig = ""; update(); }
 async function startWind() {
   state.windError = null; update();
   try { await loadWeather(); }
   catch (e) { state.windError = e.message || String(e); }
-  tlSig = ""; areaSig = ""; lastSig = "";
-  update();
+  refresh();
 }
 
 async function main() {

@@ -1,0 +1,52 @@
+name: Fiskekort havdata
+
+# Henter havtemperatur, vandstand, bølger og is fra DMI fire gange i døgnet.
+# Filen lægges på grenen fiskekort-hav, som kun har ét commit og overskrives hver gang, så repoet ikke vokser.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "fiskekort/hav/**"
+      - ".github/workflows/fiskekort-hav.yml"
+  schedule:
+    - cron: "40 4,10,16,22 * * *" # DMI's kørsler kl. 00, 06, 12 og 18 UTC er klar ca. 4 timer efter
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fiskekort-hav
+  cancel-in-progress: false
+
+jobs:
+  hent:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: fiskekort/hav/requirements.txt
+
+      - run: pip install -r fiskekort/hav/requirements.txt
+
+      - name: Hent havdata
+        run: |
+          mkdir -p "$RUNNER_TEMP/ud"
+          python -u fiskekort/hav/hav.py --coast fiskekort/data/coast.geojson --out "$RUNNER_TEMP/ud/hav.json"
+
+      # Fejler hentningen, kører dette trin ikke, og den forrige fil bliver liggende.
+      - name: Læg filen på grenen fiskekort-hav
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan fiskekort-hav
+          cp "$RUNNER_TEMP/ud/hav.json" hav.json
+          git add hav.json
+          git commit -q -m "Havdata fra DMI (CC BY 4.0)"
+          git push --force origin HEAD:refs/heads/fiskekort-hav
