@@ -3,7 +3,7 @@
 Smokes og mollies til det map og den side, der spilles. Vises på https://<brugernavn>.github.io/cs2/.
 
 - `index.html`: siden. T/CT vælges med knappen. Map kommer fra Faceit, når serveren er sat op, ellers vælges det manuelt.
-- `lineups.json`: data. Lineups er links til csnades.gg. Billeder og video kopieres ikke.
+- `lineups.json`: data. Siden viser lineuppets egen side hos csnades.gg i en iframe. Billeder og video kopieres ikke.
 - `worker/`: lille server (Cloudflare Worker), der holder Faceit-nøglen skjult.
 
 Intet kører på spille-PC'en.
