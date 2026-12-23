@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14171a">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-title" content="CS2">
+<title>CS2 lineups</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root { --bg:#14171a; --card:#1e2327; --line:#323a40; --fg:#eef1f2; --mut:#a3adb3; --smoke:#c3ccd1; --molly:#ff7d4d; --side:#a3adb3; --on:#14171a; }
+  body[data-side=t] { --side:#e8b64a; }
+  body[data-side=ct] { --side:#7db4f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+         padding:max(12px,env(safe-area-inset-top)) 16px 40px; }
+  main, header { max-width:1100px; margin:0 auto; }
+  a { color:inherit; text-decoration:none; }
+  button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+  :focus-visible { outline:2px solid var(--fg); outline-offset:2px; }
+  [hidden] { display:none !important; }
+
+  .top { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  h1 { font-size:20px; margin:0; }
+  #status { color:var(--mut); font-size:14px; margin:0; flex:1; min-width:160px; }
+  .sides { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:12px 0; }
+  .sides button { min-height:56px; border:2px solid var(--line); border-radius:10px; font-size:20px; font-weight:700; color:var(--mut); }
+  .sides button[aria-pressed=true] { background:var(--side); border-color:var(--side); color:var(--on); }
+  .maps { display:flex; gap:6px; overflow-x:auto; padding:2px 0 6px; scrollbar-width:none; }
+  .maps::-webkit-scrollbar { display:none; }
+  .maps button { flex:none; min-height:44px; padding:0 14px; border-radius:8px; color:var(--mut); font-weight:600; }
+  .maps button[aria-pressed=true] { background:var(--card); color:var(--fg); box-shadow:inset 0 -3px var(--side); }
+  #ask { padding:40px 0; font-size:20px; text-align:center; color:var(--mut); }
+
+  h2 { font-size:22px; margin:26px 0 12px; }
+  h3 { font-size:17px; margin:0; }
+  .insta { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-start; }
+  .insta .set { flex:0 1 400px; }
+  .insta .list { flex:1 1 260px; }
+  .set { background:var(--card); border-radius:12px; padding:14px; }
+  .set p { margin:4px 0 0; color:var(--mut); font-size:14px; }
+  .set svg { display:block; width:100%; height:auto; max-height:360px; margin:8px 0; }
+  .set .guide { display:inline-block; padding:10px 0 2px; font-size:14px; text-decoration:underline; text-underline-offset:3px; }
+  .spawn circle { fill:var(--side); }
+  .spawn text { fill:var(--on); font-size:20px; font-weight:700; text-anchor:middle; dominant-baseline:central; }
+  .spawn:hover circle, .spawn:focus-visible circle { fill:var(--fg); }
+  .aim { stroke:var(--side); stroke-width:3; opacity:.5; }
+
+  .cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:20px; align-items:start; }
+  .cols h3 { margin-bottom:8px; }
+  .list { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr)); gap:8px; }
+  .nade { display:block; background:var(--card); border-radius:10px; padding:10px 14px; }
+  .nade:hover { background:#283036; }
+  .nade b { display:block; }
+  .nade span { color:var(--mut); font-size:14px; display:block; }
+  .nade .type { float:right; margin-left:8px; color:var(--smoke); font-weight:600; }
+  .nade.molly .type { color:var(--molly); }
+  footer { margin-top:32px; color:var(--mut); font-size:13px; }
+  footer a { text-decoration:underline; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1>CS2 lineups</h1><p id="status" role="status"></p></div>
+  <div class="sides" role="group" aria-label="Side">
+    <button data-side="t" aria-pressed="false">T</button>
+    <button data-side="ct" aria-pressed="false">CT</button>
+  </div>
+  <div class="maps" id="maps" role="group" aria-label="Map"></div>
+</header>
+<main>
+  <p id="ask">Vælg T eller CT.</p>
+  <div id="out" hidden></div>
+  <footer>Lineups ligger hos <a href="https://csnades.gg/" target="csnades" rel="noopener">csnades.gg</a>. Klik åbner deres video.</footer>
+</main>
+<script>
+// Adressen på serveren i worker/ (fx "https://cs2-map.<konto>.workers.dev"). Tom = map vælges manuelt.
+const API = "";
+const POLL_MS = 20000;
+
+const $ = s => document.querySelector(s);
+const CLICK = { left: "venstreklik", jump: "hop + venstreklik", "jump-both": "hop + venstre- og højreklik" };
+const MOVE = { stationary: "stå stille", running: "løb", walking: "gå", crouched: "duk dig", "crouch-walking": "gå dukket" };
+const store = { get: k => { try { return localStorage.getItem("cs2." + k); } catch { return null; } },
+                set: (k, v) => { try { localStorage.setItem("cs2." + k, v); } catch {} } };
+const state = { map: store.get("map"), side: store.get("side"), match: store.get("match") };
+let maps = [];
+
+const url = (map, type, slug) => `https://csnades.gg/${map}/${type === "molly" ? "molotovs" : "smokes"}/${slug}`;
+const how = l => l.click ? `${MOVE[l.move]}, ${CLICK[l.click]}` : "";
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const ext = 'target="csnades" rel="noopener"';
+
+function nade(map, l) {
+  return `<a class="nade ${l.type}" href="${url(map, l.type, l.slug)}" ${ext}>
+    <span class="type">${l.type === "molly" ? "Molly" : "Smoke"}</span>
+    <b>${l.to}</b><span>Fra ${l.from}</span>${l.click ? `<span>${cap(how(l))}</span>` : ""}</a>`;
+}
+
+// Spawnpunkterne set oppefra (nord op) med kasteretning, hvor den kendes.
+function spawnSet(map, s) {
+  const xs = s.spawns.map(p => p.x), ys = s.spawns.map(p => -p.y);
+  const mid = a => (Math.min(...a) + Math.max(...a)) / 2, span = a => Math.max(...a) - Math.min(...a);
+  const w = Math.max(460, span(xs) + 170), h = Math.max(230, span(ys) + 170);
+  const aim = p => {
+    if (p.yaw === undefined) return "";
+    const r = p.yaw * Math.PI / 180;
+    return `<line class="aim" x1="${p.x}" y1="${-p.y}" x2="${(p.x + 62 * Math.cos(r)).toFixed(1)}" y2="${(-p.y - 62 * Math.sin(r)).toFixed(1)}"/>`;
+  };
+  const dot = (p, i) => `<a class="spawn" href="${url(map, "smoke", p.slug)}" ${ext} aria-label="${s.to} fra spawn ${i + 1}">
+    <circle cx="${p.x}" cy="${-p.y}" r="21"/><text x="${p.x}" y="${-p.y}">${i + 1}</text></a>`;
+  const ways = new Map();
+  s.spawns.forEach((p, i) => ways.set(how(p), [...(ways.get(how(p)) || []), i + 1]));
+  const text = ways.size === 1 ? cap([...ways.keys()][0]) : [...ways].map(([k, n]) => `Spawn ${n.join(", ")}: ${k}`).join("<br>");
+  return `<section class="set"><h3>${s.to}</h3><p>${text}</p>
+    <svg viewBox="${mid(xs) - w / 2} ${mid(ys) - h / 2} ${w} ${h}">${s.spawns.map(aim).join("")}${s.spawns.map(dot).join("")}</svg>
+    <a class="guide" href="https://csnades.gg/guides/${s.guide}" ${ext}>Se spawnnumrene på mappet</a></section>`;
+}
+
+function render() {
+  const map = maps.find(m => m.id === state.map) || maps[0];
+  if (!map) return;
+  const side = state.side === "t" || state.side === "ct" ? state.side : "";
+  document.body.dataset.side = side;
+  document.querySelectorAll("[data-side]").forEach(b => b.setAttribute("aria-pressed", b.dataset.side === side));
+  $("#maps").innerHTML = maps.map(m => `<button data-map="${m.id}" aria-pressed="${m === map}">${m.name}</button>`).join("");
+  $("#maps [aria-pressed=true]").scrollIntoView({ block: "nearest", inline: "center" });
+  $("#ask").hidden = !!side;
+  $("#out").hidden = !side;
+  if (!side) return;
+  const d = map[side];
+  $("#out").innerHTML = `<h2>Insta smokes fra spawn</h2>
+    <div class="insta">${d.spawnSets.map(s => spawnSet(map.id, s)).join("")}
+    ${d.insta.length ? `<div class="list">${d.insta.map(l => nade(map.id, l)).join("")}</div>` : ""}</div>
+    ${d.spawnSets.length || d.insta.length ? "" : `<p>Ingen fundet for ${side.toUpperCase()} på ${map.name}.</p>`}
+    ${d.groups.length ? `<h2>Øvrige lineups</h2><div class="cols">${d.groups.map(g =>
+      `<section><h3>${g.name}</h3><div class="list">${g.lineups.map(l => nade(map.id, l)).join("")}</div></section>`).join("")}</div>` : ""}`;
+}
+
+function set(key, value) { state[key] = value; store.set(key, value); }
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.side) set("side", b.dataset.side);
+  if (b.dataset.map) set("map", b.dataset.map);
+  render();
+});
+
+async function poll() {
+  if (document.hidden) return;
+  try {
+    const r = await fetch(API + "/current", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const c = await r.json();
+    if (!c.match) { $("#status").textContent = "Ingen Faceit-kamp i gang"; return; }
+    if (!c.map) { $("#status").textContent = "Faceit-kamp fundet, venter på map"; return; }
+    const id = c.map.replace(/^de_/, ""), known = maps.find(m => m.id === id);
+    $("#status").textContent = known ? `Faceit-kamp: ${known.name}` : `Faceit-kamp: ${c.map} (ingen lineups)`;
+    // Kun ved ny kamp: et manuelt valg midt i kampen skal ikke overskrives.
+    if (known && c.match !== state.match) {
+      set("match", c.match); set("map", id); set("side", "");
+      render();
+    }
+  } catch { $("#status").textContent = "Faceit svarer ikke. Vælg map selv."; }
+}
+
+fetch("lineups.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  maps = d.maps;
+  render();
+  if (!API) { $("#status").textContent = "Vælg map selv. Faceit er ikke koblet på endnu."; return; }
+  poll();
+  setInterval(poll, POLL_MS);
+  document.addEventListener("visibilitychange", poll);
+}).catch(() => { $("#ask").textContent = "Lineups kunne ikke hentes. Genindlæs siden."; });
+</script>
+</body>
+</html>

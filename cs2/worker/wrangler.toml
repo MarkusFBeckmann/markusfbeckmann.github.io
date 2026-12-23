@@ -1,0 +1,14 @@
+name = "cs2-map"
+main = "src/index.js"
+compatibility_date = "2026-08-01"
+
+[vars]
+SITE_ORIGIN = "https://markusfbeckmann.github.io"
+
+[[durable_objects.bindings]]
+name = "CURRENT"
+class_name = "Current"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Current"]
