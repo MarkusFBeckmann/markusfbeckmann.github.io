@@ -4,658 +4,434 @@
   {
    "id": "mirage",
    "name": "Mirage",
+   "radar": {"src": "https://assets.csnades.gg/mirage_game_radar_dfb164f478.webp", "w": 1374, "h": 1196},
    "t": {
     "spawnSets": [
      {
       "to": "Window",
-      "guide": "mirage-instant-window-smokes",
       "spawns": [
-       {"slug": "window-from-t-spawn-1", "x": 1296, "y": 32, "yaw": -166, "click": "jump", "move": "running"},
-       {"slug": "window-from-t-spawn-2", "x": 1296, "y": -352, "yaw": -173, "click": "jump", "move": "running"},
-       {"slug": "window-from-t-spawn-3", "x": 1216, "y": -16, "yaw": -166, "click": "jump", "move": "running"},
-       {"slug": "window-from-t-spawn-4", "x": 1216, "y": -115, "yaw": -168, "click": "jump", "move": "running"},
-       {"slug": "window-from-t-spawn-5", "x": 1216, "y": -211, "yaw": -170, "click": "jump", "move": "running"},
-       {"slug": "window-from-t-spawn-6", "x": 1216, "y": -307, "yaw": -171, "click": "jump", "move": "running"},
-       {"slug": "window-from-t-spawn-7", "x": 1136, "y": 32, "yaw": -164, "click": "jump", "move": "running"},
-       {"slug": "window-from-t-spawn-8", "x": 1136, "y": -64, "yaw": -166, "click": "jump", "move": "running"},
-       {"slug": "window-from-t-spawn-9", "x": 1136, "y": -160, "yaw": -168, "click": "jump", "move": "running"},
-       {"slug": "window-from-t-spawn-10", "x": 1136, "y": -256, "yaw": -171, "click": "jump", "move": "running"}
+       {"slug": "window-from-t-spawn-1", "click": "jump", "move": "running", "img": "mirage-smoke-WRXk8COa7F", "a": [947, 262], "b": [369, 439]},
+       {"slug": "window-from-t-spawn-2", "click": "jump", "move": "running", "img": "mirage-smoke-mEvGCRjddt", "a": [947, 367], "b": [369, 439]},
+       {"slug": "window-from-t-spawn-3", "click": "jump", "move": "running", "img": "mirage-smoke-JTmyfQvWVe", "a": [929, 273], "b": [369, 439]},
+       {"slug": "window-from-t-spawn-4", "click": "jump", "move": "running", "img": "mirage-smoke-S7EHNmGtcB", "a": [929, 296], "b": [369, 439]},
+       {"slug": "window-from-t-spawn-5", "click": "jump", "move": "running", "img": "mirage-smoke-eecQjUYFsz", "a": [929, 323], "b": [369, 439]},
+       {"slug": "window-from-t-spawn-6", "click": "jump", "move": "running", "img": "mirage-smoke-9QreZ6rRWh", "a": [929, 351], "b": [369, 439]},
+       {"slug": "window-from-t-spawn-7", "click": "jump", "move": "running", "img": "mirage-smoke-C2ojbNdjhI", "a": [911, 256], "b": [369, 439]},
+       {"slug": "window-from-t-spawn-8", "click": "jump", "move": "running", "img": "mirage-smoke-1Kjpo0OZ8H", "a": [911, 282], "b": [369, 439]},
+       {"slug": "window-from-t-spawn-9", "click": "jump", "move": "running", "img": "mirage-smoke-0wGowh8mOq", "a": [911, 309], "b": [369, 439]},
+       {"slug": "window-from-t-spawn-10", "click": "jump", "move": "running", "img": "mirage-smoke-DQssWxjcaY", "a": [911, 335], "b": [369, 439]}
       ]
      }
     ],
     "insta": [
-     {"type": "smoke", "slug": "window-from-t-spawn-c", "to": "Window", "from": "T Spawn", "click": "jump", "move": "running"},
-     {"type": "smoke", "slug": "mid-window-from-t-spawn-a", "to": "Mid Window", "from": "T Spawn", "click": "jump", "move": "crouch-walking"},
-     {"type": "smoke", "slug": "top-mid-from-t-spawn", "to": "Top Mid", "from": "T Spawn", "click": "left", "move": "stationary"},
-     {"type": "smoke", "slug": "connector-from-t-spawn", "to": "Connector", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "stairs-from-t-spawn", "to": "Stairs", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "jungle-from-t-spawn", "to": "Jungle", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "catwalk-from-t-spawn", "to": "Catwalk", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "deep-stairs-from-t-spawn", "to": "Deep Stairs", "from": "T Spawn", "click": "jump", "move": "walking"},
-     {"type": "smoke", "slug": "ticket-booth-from-t-spawn-fence", "to": "Ticket Booth", "from": "T Spawn Fence", "click": "jump", "move": "stationary"}
+     {"type": "smoke", "slug": "window-from-t-spawn-c", "click": "jump", "move": "running", "img": "mirage-smoke-VrvjVQyEOz", "to": "Window", "from": "T Spawn", "a": [976, 250], "b": [369, 439]},
+     {"type": "smoke", "slug": "mid-window-from-t-spawn-a", "click": "jump", "move": "crouch-walking", "img": "mirage-smoke-bbb2QFbxcW", "to": "Mid Window", "from": "T Spawn", "a": [976, 250], "b": [369, 439]},
+     {"type": "smoke", "slug": "top-mid-from-t-spawn", "click": "left", "move": "stationary", "img": "mirage-smoke-wsMc7skGQh", "to": "Top Mid", "from": "T Spawn", "a": [976, 250], "b": [610, 385]},
+     {"type": "smoke", "slug": "connector-from-t-spawn", "click": "jump", "move": "stationary", "img": "mirage-smoke-gix2YshKRu", "to": "Connector", "from": "T Spawn", "a": [976, 250], "b": [486, 509]},
+     {"type": "smoke", "slug": "stairs-from-t-spawn", "click": "jump", "move": "stationary", "img": "mirage-smoke-HM7RUQkS6z", "to": "Stairs", "from": "T Spawn", "a": [977, 381], "b": [532, 695]},
+     {"type": "smoke", "slug": "jungle-from-t-spawn", "click": "jump", "move": "stationary", "img": "mirage-smoke-5w0tr1Gtez", "to": "Jungle", "from": "T Spawn", "a": [977, 381], "b": [485, 697]},
+     {"type": "smoke", "slug": "catwalk-from-t-spawn", "click": "jump", "move": "stationary", "img": "mirage-smoke-e3PhY6USgt", "to": "Catwalk", "from": "T Spawn", "a": [980, 251], "b": [451, 328]},
+     {"type": "smoke", "slug": "deep-stairs-from-t-spawn", "click": "jump", "move": "walking", "img": "mirage-smoke-bYtseZmLZq", "to": "Deep Stairs", "from": "T Spawn", "a": [976, 250], "b": [520, 661]},
+     {"type": "smoke", "slug": "ticket-booth-from-t-spawn-fence", "click": "jump", "move": "stationary", "img": "mirage-smoke-EG0cY5l7c4", "to": "Ticket Booth", "from": "T Spawn Fence", "a": [939, 505], "b": [426, 910]}
     ],
-    "groups": [
-     {
-      "name": "A",
-      "lineups": [
-       {"type": "smoke", "slug": "jungle-and-connector-from-t-roof-a", "to": "Jungle + Connector", "from": "T Roof", "click": "left", "move": "stationary"},
-       {"type": "smoke", "slug": "stairs-from-a-ramp", "to": "Stairs", "from": "A Ramp", "click": "left", "move": "stationary"},
-       {"type": "smoke", "slug": "top-of-ticket-booth-from-a-ramp", "to": "Top of Ticket Booth", "from": "A Ramp", "click": "jump", "move": "stationary"},
-       {"type": "molly", "slug": "dark-from-tetris", "to": "Dark", "from": "Tetris", "click": "left", "move": "crouched"}
-      ]
-     },
-     {
-      "name": "B",
-      "lineups": [
-       {"type": "smoke", "slug": "market-window-from-back-alley", "to": "Market Window", "from": "Back Alley", "click": "jump", "move": "stationary"},
-       {"type": "smoke", "slug": "bench-from-back-alley", "to": "Bench", "from": "Back Alley", "click": "left", "move": "stationary"},
-       {"type": "smoke", "slug": "right-arch-from-back-alley", "to": "Right Arch", "from": "Back Alley", "click": "left", "move": "stationary"},
-       {"type": "molly", "slug": "van-from-b-apts", "to": "Van", "from": "B Apts", "click": "left", "move": "running"}
-      ]
-     },
-     {
-      "name": "Mid",
-      "lineups": [
-       {"type": "smoke", "slug": "bottom-connector-from-apts-ramp", "to": "Bottom Connector", "from": "Apts Ramp", "click": "jump", "move": "stationary"},
-       {"type": "molly", "slug": "window-from-top-mid-boxes", "to": "Window", "from": "Top Mid Boxes", "click": "left", "move": "running"}
-      ]
-     }
+    "other": [
+     {"type": "smoke", "slug": "jungle-and-connector-from-t-roof-a", "click": "left", "move": "stationary", "img": "mirage-smoke-azNiRzhJVG", "to": "Jungle + Connector", "from": "T Roof", "a": [827, 668], "b": [485, 697]},
+     {"type": "smoke", "slug": "stairs-from-a-ramp", "click": "left", "move": "stationary", "img": "mirage-smoke-FmNaL1KYD4", "to": "Stairs", "from": "A Ramp", "a": [911, 589], "b": [532, 695]},
+     {"type": "smoke", "slug": "top-of-ticket-booth-from-a-ramp", "click": "jump", "move": "stationary", "img": "mirage-smoke-pbyd3lrrEt", "to": "Top of Ticket Booth", "from": "A Ramp", "a": [897, 543], "b": [426, 910]},
+     {"type": "molly", "slug": "dark-from-tetris", "click": "left", "move": "crouched", "img": "mirage-molotov-hwMqiUfdqF", "to": "Dark", "from": "Tetris", "a": [638, 655], "b": [659, 813]},
+     {"type": "smoke", "slug": "market-window-from-back-alley", "click": "jump", "move": "stationary", "img": "mirage-smoke-I60PpERA4N", "to": "Market Window", "from": "Back Alley", "a": [603, 31], "b": [194, 357]},
+     {"type": "smoke", "slug": "bench-from-back-alley", "click": "left", "move": "stationary", "img": "mirage-smoke-JZ6XtQiGhz", "to": "Bench", "from": "Back Alley", "a": [519, 130], "b": [95, 137]},
+     {"type": "smoke", "slug": "right-arch-from-back-alley", "click": "left", "move": "stationary", "img": "mirage-smoke-MR4TqzEwYg", "to": "Right Arch", "from": "Back Alley", "a": [508, 105], "b": [295, 147]},
+     {"type": "molly", "slug": "van-from-b-apts", "click": "left", "move": "running", "img": "mirage-molotov-vDmQZouxb7", "to": "Van", "from": "B Apts", "a": [395, 90], "b": [134, 66]},
+     {"type": "smoke", "slug": "bottom-connector-from-apts-ramp", "click": "jump", "move": "stationary", "img": "mirage-smoke-gb1XEv9QbE", "to": "Bottom Connector", "from": "Apts Ramp", "a": [903, 96], "b": [486, 509]},
+     {"type": "molly", "slug": "window-from-top-mid-boxes", "click": "left", "move": "running", "img": "mirage-molotov-Ss3bxBr2bu", "to": "Window", "from": "Top Mid Boxes", "a": [738, 450], "b": [366, 440]}
     ]
    },
    "ct": {
     "spawnSets": [],
     "insta": [
-     {"type": "smoke", "slug": "palace-from-ct-spawn", "to": "Palace", "from": "CT Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "a-ramp-from-ct-spawn", "to": "A Ramp", "from": "CT Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "apts-from-ct-spawn", "to": "Apts", "from": "CT Spawn", "click": "jump", "move": "running"}
+     {"type": "smoke", "slug": "palace-from-ct-spawn", "click": "jump", "move": "stationary", "img": "mirage-smoke-RiIimkK4X7", "to": "Palace", "from": "CT Spawn", "a": [170, 747], "b": [656, 855]},
+     {"type": "smoke", "slug": "a-ramp-from-ct-spawn", "click": "jump", "move": "stationary", "img": "mirage-smoke-wHtbiQvVAh", "to": "A Ramp", "from": "CT Spawn", "a": [170, 814], "b": [702, 676]},
+     {"type": "smoke", "slug": "apts-from-ct-spawn", "click": "jump", "move": "running", "img": "mirage-smoke-nek37t1584", "to": "Apts", "from": "CT Spawn", "a": [170, 814], "b": [231, 67]}
     ],
-    "groups": [
-     {
-      "name": "A",
-      "lineups": [
-       {"type": "molly", "slug": "a-ramp-from-triple-box", "to": "A Ramp", "from": "Triple Box", "click": "left", "move": "running"}
-      ]
-     },
-     {
-      "name": "B",
-      "lineups": [
-       {"type": "smoke", "slug": "b-apts-from-trash", "to": "B Apts", "from": "Trash", "click": "left", "move": "stationary"},
-       {"type": "smoke", "slug": "back-apts-from-b-site", "to": "Back Apts", "from": "B Site", "click": "jump", "move": "running"},
-       {"type": "molly", "slug": "b-apts-from-b-site", "to": "B Apts", "from": "B Site", "click": "left", "move": "stationary"}
-      ]
-     },
-     {
-      "name": "Mid",
-      "lineups": [
-       {"type": "smoke", "slug": "catwalk-from-b-short", "to": "Catwalk", "from": "B Short", "click": "left", "move": "stationary"},
-       {"type": "molly", "slug": "top-mid-boxes-from-window-blind", "to": "Top Mid Boxes", "from": "Window", "click": "left", "move": "running"}
-      ]
-     }
+    "other": [
+     {"type": "molly", "slug": "a-ramp-from-triple-box", "click": "left", "move": "running", "img": "mirage-molotov-wEIQIthxov", "to": "A Ramp", "from": "Triple Box", "a": [449, 894], "b": [711, 683]},
+     {"type": "smoke", "slug": "b-apts-from-trash", "click": "left", "move": "stationary", "img": "mirage-smoke-Sskz7Ye3wy", "to": "B Apts", "from": "Trash", "a": [78, 298], "b": [297, 69]},
+     {"type": "smoke", "slug": "back-apts-from-b-site", "click": "jump", "move": "running", "img": "mirage-smoke-gZA9I2y25z", "to": "Back Apts", "from": "B Site", "a": [115, 121], "b": [420, 120]},
+     {"type": "molly", "slug": "b-apts-from-b-site", "click": "left", "move": "stationary", "img": "mirage-molotov-m50JGuV379", "to": "B Apts", "from": "B Site", "a": [160, 154], "b": [306, 74]},
+     {"type": "smoke", "slug": "catwalk-from-b-short", "click": "left", "move": "stationary", "img": "mirage-smoke-EcLXg7YIUo", "to": "Catwalk", "from": "B Short", "a": [389, 195], "b": [511, 380]},
+     {"type": "molly", "slug": "top-mid-boxes-from-window-blind", "click": "left", "move": "running", "img": "mirage-molotov-CW6iMDLwWM", "to": "Top Mid Boxes", "from": "Window", "a": [352, 455], "b": [744, 450]}
     ]
    }
   },
   {
    "id": "dust2",
    "name": "Dust 2",
+   "radar": {"src": "https://assets.csnades.gg/dust2_game_radar_1b998342f2.webp", "w": 1516, "h": 1619},
    "t": {
     "spawnSets": [],
     "insta": [
-     {"type": "smoke", "slug": "xbox-from-t-spawn", "to": "XBox", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "mid-doors-from-t-spawn", "to": "Mid Doors", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "long-corner-from-t-spawn", "to": "Long Corner", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "xbox-from-t-spawn-corner", "to": "XBox", "from": "T Spawn Corner", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "xbox-from-t-spawn-railing-a", "to": "XBox", "from": "T Spawn Railing", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "mid-doors-from-t-spawn-railing", "to": "Mid Doors", "from": "T Spawn Railing", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "window-from-t-spawn", "to": "Window", "from": "T Spawn", "click": "jump", "move": "walking"},
-     {"type": "smoke", "slug": "b-doors-from-t-spawn", "to": "B Doors", "from": "T Spawn", "click": "jump", "move": "running"},
-     {"type": "smoke", "slug": "long-doors-anti-molly-from-t-spawn", "to": "Long Doors (anti-molly)", "from": "T Spawn", "click": "jump", "move": "stationary"}
+     {"type": "smoke", "slug": "xbox-from-t-spawn", "click": "jump", "move": "stationary", "img": "dust2-smoke-pXWCQLmYhk", "to": "XBox", "from": "T Spawn", "a": [426, 872], "b": [475, 398]},
+     {"type": "smoke", "slug": "mid-doors-from-t-spawn", "click": "jump", "move": "stationary", "img": "dust2-smoke-bye3X5vLuZ", "to": "Mid Doors", "from": "T Spawn", "a": [447, 866], "b": [447, 356]},
+     {"type": "smoke", "slug": "long-corner-from-t-spawn", "click": "jump", "move": "stationary", "img": "dust2-smoke-bWhSI26gxI", "to": "Long Corner", "from": "T Spawn", "a": [519, 865], "b": [845, 465]},
+     {"type": "smoke", "slug": "xbox-from-t-spawn-corner", "click": "jump", "move": "stationary", "img": "dust2-smoke-QUSiBuN0RC", "to": "XBox", "from": "T Spawn Corner", "a": [479, 976], "b": [475, 398]},
+     {"type": "smoke", "slug": "xbox-from-t-spawn-railing-a", "click": "jump", "move": "stationary", "img": "dust2-smoke-Ad1j1yyReH", "to": "XBox", "from": "T Spawn Railing", "a": [445, 951], "b": [475, 398]},
+     {"type": "smoke", "slug": "mid-doors-from-t-spawn-railing", "click": "jump", "move": "stationary", "img": "dust2-smoke-te1QMoqVSu", "to": "Mid Doors", "from": "T Spawn Railing", "a": [445, 951], "b": [447, 356]},
+     {"type": "smoke", "slug": "window-from-t-spawn", "click": "jump", "move": "walking", "img": "dust2-smoke-JyNOFqLCgN", "to": "Window", "from": "T Spawn", "a": [317, 858], "b": [232, 121]},
+     {"type": "smoke", "slug": "b-doors-from-t-spawn", "click": "jump", "move": "running", "img": "dust2-smoke-EEI28ebmls", "to": "B Doors", "from": "T Spawn", "a": [317, 858], "b": [229, 228]},
+     {"type": "smoke", "slug": "long-doors-anti-molly-from-t-spawn", "click": "jump", "move": "stationary", "img": "dust2-smoke-j7l6L9rYhJ", "to": "Long Doors (anti-molly)", "from": "T Spawn", "a": [479, 976], "b": [718, 592]}
     ],
-    "groups": [
-     {
-      "name": "A",
-      "lineups": [
-       {"type": "smoke", "slug": "a-cross-from-long-doors", "to": "A Cross", "from": "Long Doors", "click": "left", "move": "running"},
-       {"type": "smoke", "slug": "short-from-short", "to": "Short", "from": "Short", "click": "left", "move": "stationary"},
-       {"type": "molly", "slug": "car-from-long-doors", "to": "Car", "from": "Long Doors", "click": "jump", "move": "stationary"}
-      ]
-     },
-     {
-      "name": "B",
-      "lineups": [
-       {"type": "smoke", "slug": "b-doors-from-outside-b-tunnels", "to": "B Doors", "from": "Outside B Tunnels", "click": "jump", "move": "stationary"},
-       {"type": "smoke", "slug": "b-window-from-outside-b-tunnels", "to": "B Window", "from": "Outside B Tunnels", "click": "jump", "move": "stationary"},
-       {"type": "molly", "slug": "back-plat-from-upper-tunnels", "to": "Back Plat", "from": "Upper Tunnels", "click": "left", "move": "running"}
-      ]
-     },
-     {
-      "name": "Mid",
-      "lineups": [
-       {"type": "smoke", "slug": "ct-spawn-from-xbox", "to": "CT Spawn", "from": "XBox", "click": "left", "move": "stationary"},
-       {"type": "smoke", "slug": "ct-spawn-boost-from-xbox", "to": "CT Spawn Boost", "from": "XBox", "click": "jump", "move": "stationary"},
-       {"type": "molly", "slug": "mid-doors-from-lower-tunnels", "to": "Mid Doors", "from": "Lower Tunnels", "click": "left", "move": "running"},
-       {"type": "molly", "slug": "short-from-lower-tunnel", "to": "Short", "from": "Lower Tunnels", "click": "jump", "move": "stationary"}
-      ]
-     }
+    "other": [
+     {"type": "smoke", "slug": "a-cross-from-long-doors", "click": "left", "move": "running", "img": "dust2-smoke-dBt2lcA3vc", "to": "A Cross", "from": "Long Doors", "a": [761, 536], "b": [839, 233]},
+     {"type": "smoke", "slug": "short-from-short", "click": "left", "move": "stationary", "img": "dust2-smoke-bIBJix167W", "to": "Short", "from": "Short", "a": [665, 387], "b": [666, 228]},
+     {"type": "molly", "slug": "car-from-long-doors", "click": "jump", "move": "stationary", "img": "dust2-molotov-5DagGMIZVm", "to": "Car", "from": "Long Doors", "a": [751, 542], "b": [958, 288]},
+     {"type": "smoke", "slug": "b-doors-from-outside-b-tunnels", "click": "jump", "move": "stationary", "img": "dust2-smoke-5AlacnUab0", "to": "B Doors", "from": "Outside B Tunnels", "a": [237, 610], "b": [229, 228]},
+     {"type": "smoke", "slug": "b-window-from-outside-b-tunnels", "click": "jump", "move": "stationary", "img": "dust2-smoke-MtLiZmb0gQ", "to": "B Window", "from": "Outside B Tunnels", "a": [237, 610], "b": [232, 121]},
+     {"type": "molly", "slug": "back-plat-from-upper-tunnels", "click": "left", "move": "running", "img": "dust2-molotov-kPIvLos51d", "to": "Back Plat", "from": "Upper Tunnels", "a": [84, 481], "b": [65, 35]},
+     {"type": "smoke", "slug": "ct-spawn-from-xbox", "click": "left", "move": "stationary", "img": "dust2-smoke-XMJVOfP5Ca", "to": "CT Spawn", "from": "XBox", "a": [485, 417], "b": [500, 239]},
+     {"type": "smoke", "slug": "ct-spawn-boost-from-xbox", "click": "jump", "move": "stationary", "img": "dust2-smoke-IkLU41rFxM", "to": "CT Spawn Boost", "from": "XBox", "a": [485, 417], "b": [500, 239]},
+     {"type": "molly", "slug": "mid-doors-from-lower-tunnels", "click": "left", "move": "running", "img": "dust2-molotov-Bsq3la3Gmy", "to": "Mid Doors", "from": "Lower Tunnels", "a": [368, 420], "b": [451, 326]},
+     {"type": "molly", "slug": "short-from-lower-tunnel", "click": "jump", "move": "stationary", "img": "dust2-molotov-OgigK61NYl", "to": "Short", "from": "Lower Tunnels", "a": [424, 409], "b": [640, 381]}
     ]
    },
    "ct": {
     "spawnSets": [],
     "insta": [
-     {"type": "smoke", "slug": "mid-doors-from-ct-spawn", "to": "Mid Doors", "from": "CT Spawn", "click": "left", "move": "running"},
-     {"type": "smoke", "slug": "ct-mid-from-ct-spawn", "to": "CT Mid", "from": "CT Spawn", "click": "left", "move": "stationary"}
+     {"type": "smoke", "slug": "mid-doors-from-ct-spawn", "click": "left", "move": "running", "img": "dust2-smoke-U4Lv2Xi4iS", "to": "Mid Doors", "from": "CT Spawn", "a": [598, 207], "b": [447, 356]},
+     {"type": "smoke", "slug": "ct-mid-from-ct-spawn", "click": "left", "move": "stationary", "img": "dust2-smoke-2dOJ9MUZUf", "to": "CT Mid", "from": "CT Spawn", "a": [589, 223], "b": [439, 219]}
     ],
-    "groups": [
-     {
-      "name": "A",
-      "lineups": [
-       {"type": "smoke", "slug": "long-doors-from-elevator", "to": "Long Doors", "from": "Elevator", "click": "jump", "move": "stationary"},
-       {"type": "molly", "slug": "dumpster-from-long-corner", "to": "Dumpster", "from": "Long Corner", "click": "left", "move": "running"},
-       {"type": "molly", "slug": "a-site-from-ct-spawn", "to": "A Site", "from": "CT Spawn", "click": "left", "move": "stationary"}
-      ]
-     },
-     {
-      "name": "B",
-      "lineups": [
-       {"type": "smoke", "slug": "b-tunnels-from-ct-mid", "to": "B Tunnels", "from": "CT Mid", "click": "jump", "move": "walking"},
-       {"type": "molly", "slug": "under-b-window-from-scaffolding", "to": "Under B Window", "from": "Scaffolding", "click": "jump", "move": "stationary"}
-      ]
-     },
-     {
-      "name": "Mid",
-      "lineups": [
-       {"type": "smoke", "slug": "bottom-mid-from-ct-mid", "to": "Bottom Mid", "from": "CT Mid", "click": "left", "move": "stationary"}
-      ]
-     }
+    "other": [
+     {"type": "smoke", "slug": "long-doors-from-elevator", "click": "jump", "move": "stationary", "img": "dust2-smoke-Hmj3j6hIlI", "to": "Long Doors", "from": "Elevator", "a": [785, 184], "b": [699, 545]},
+     {"type": "molly", "slug": "dumpster-from-long-corner", "click": "left", "move": "running", "img": "dust2-molotov-QNOu7Xt7kR", "to": "Dumpster", "from": "Long Corner", "a": [885, 418], "b": [692, 476]},
+     {"type": "molly", "slug": "a-site-from-ct-spawn", "click": "left", "move": "stationary", "img": "dust2-molotov-flRAehR8VZ", "to": "A Site", "from": "CT Spawn", "a": [675, 255], "b": [823, 167]},
+     {"type": "smoke", "slug": "b-tunnels-from-ct-mid", "click": "jump", "move": "walking", "img": "dust2-smoke-6dZH5zTBd9", "to": "B Tunnels", "from": "CT Mid", "a": [465, 176], "b": [74, 321]},
+     {"type": "molly", "slug": "under-b-window-from-scaffolding", "click": "jump", "move": "stationary", "img": "dust2-molotov-LqvfCjoIgj", "to": "Under B Window", "from": "Scaffolding", "a": [243, 142], "b": [194, 104]},
+     {"type": "smoke", "slug": "bottom-mid-from-ct-mid", "click": "left", "move": "stationary", "img": "dust2-smoke-MrTSxptCeA", "to": "Bottom Mid", "from": "CT Mid", "a": [465, 176], "b": [457, 443]}
     ]
    }
   },
   {
    "id": "inferno",
    "name": "Inferno",
+   "radar": {"src": "https://assets.csnades.gg/inferno_game_radar_bbecda6217.webp", "w": 1500, "h": 1491},
    "t": {
     "spawnSets": [],
     "insta": [
-     {"type": "smoke", "slug": "library-from-t-spawn", "to": "Library", "from": "T Spawn", "click": "jump", "move": "running"},
-     {"type": "smoke", "slug": "ct-from-t-spawn", "to": "CT", "from": "T Spawn", "click": "jump", "move": "walking"},
-     {"type": "smoke", "slug": "top-mid-from-t-spawn", "to": "Top Mid", "from": "T Spawn", "click": "left", "move": "stationary"},
-     {"type": "smoke", "slug": "arch-from-t-spawn", "to": "Arch", "from": "T Spawn", "click": "jump", "move": "running"},
-     {"type": "smoke", "slug": "boiler-from-t-spawn", "to": "Boiler", "from": "T Spawn", "click": "jump", "move": "walking"}
+     {"type": "smoke", "slug": "library-from-t-spawn", "click": "jump", "move": "running", "img": "inferno-smoke-bQVeCMaQwx", "to": "Library", "from": "T Spawn", "a": [213, 717], "b": [827, 567]},
+     {"type": "smoke", "slug": "ct-from-t-spawn", "click": "jump", "move": "walking", "img": "inferno-smoke-xWSXzEwtxB", "to": "CT", "from": "T Spawn", "a": [213, 717], "b": [608, 222]},
+     {"type": "smoke", "slug": "top-mid-from-t-spawn", "click": "left", "move": "stationary", "img": "inferno-smoke-Yh2HU8M4Vy", "to": "Top Mid", "from": "T Spawn", "a": [267, 683], "b": [632, 698]},
+     {"type": "smoke", "slug": "arch-from-t-spawn", "click": "jump", "move": "running", "img": "inferno-smoke-u3NCVJG0JH", "to": "Arch", "from": "T Spawn", "a": [218, 679], "b": [709, 652]},
+     {"type": "smoke", "slug": "boiler-from-t-spawn", "click": "jump", "move": "walking", "img": "inferno-smoke-k5jULvBFML", "to": "Boiler", "from": "T Spawn", "a": [218, 644], "b": [707, 740]}
     ],
-    "groups": [
-     {
-      "name": "A",
-      "lineups": [
-       {"type": "smoke", "slug": "moto-from-alt-mid", "to": "Moto", "from": "Alt Mid", "click": "jump", "move": "stationary"},
-       {"type": "smoke", "slug": "arches-from-alt-mid", "to": "Arches", "from": "Alt Mid", "click": "jump", "move": "stationary"},
-       {"type": "smoke", "slug": "pit-from-alt-mid", "to": "Pit", "from": "Alt Mid", "click": "jump", "move": "stationary"}
-      ]
-     },
-     {
-      "name": "B",
-      "lineups": [
-       {"type": "smoke", "slug": "ct-from-banana", "to": "CT", "from": "Banana", "click": "left", "move": "stationary"},
-       {"type": "smoke", "slug": "coffins-from-half-wall-a", "to": "Coffins", "from": "Half-Wall", "click": "jump", "move": "stationary"},
-       {"type": "molly", "slug": "new-box-from-car", "to": "New Box", "from": "Car", "click": "jump", "move": "stationary"},
-       {"type": "molly", "slug": "oranges-from-car", "to": "Oranges", "from": "Car", "click": "left", "move": "stationary"}
-      ]
-     },
-     {
-      "name": "Mid",
-      "lineups": [
-       {"type": "smoke", "slug": "boiler-from-alt-mid", "to": "Boiler", "from": "Alt Mid", "click": "left", "move": "stationary"},
-       {"type": "smoke", "slug": "arches-from-mid", "to": "Arches", "from": "Mid", "click": "jump", "move": "running"},
-       {"type": "molly", "slug": "quad-from-top-mid", "to": "Quad", "from": "Top Mid", "click": "left", "move": "running"}
-      ]
-     }
+    "other": [
+     {"type": "smoke", "slug": "moto-from-alt-mid", "click": "jump", "move": "stationary", "img": "inferno-smoke-pIccMstcPL", "to": "Moto", "from": "Alt Mid", "a": [557, 774], "b": [900, 622]},
+     {"type": "smoke", "slug": "arches-from-alt-mid", "click": "jump", "move": "stationary", "img": "inferno-smoke-oDxbaepICU", "to": "Arches", "from": "Alt Mid", "a": [479, 878], "b": [714, 591]},
+     {"type": "smoke", "slug": "pit-from-alt-mid", "click": "jump", "move": "stationary", "img": "inferno-smoke-mTMBhbR0iR", "to": "Pit", "from": "Alt Mid", "a": [447, 854], "b": [954, 838]},
+     {"type": "smoke", "slug": "ct-from-banana", "click": "left", "move": "stationary", "img": "inferno-smoke-MrAFqNRIOT", "to": "CT", "from": "Banana", "a": [428, 466], "b": [608, 222]},
+     {"type": "smoke", "slug": "coffins-from-half-wall-a", "click": "jump", "move": "stationary", "img": "inferno-smoke-Fomlq5TPso", "to": "Coffins", "from": "Half-Wall", "a": [495, 426], "b": [508, 117]},
+     {"type": "molly", "slug": "new-box-from-car", "click": "jump", "move": "stationary", "img": "inferno-molotov-0WL2z5ksjl", "to": "New Box", "from": "Car", "a": [505, 371], "b": [410, 236]},
+     {"type": "molly", "slug": "oranges-from-car", "click": "left", "move": "stationary", "img": "inferno-molotov-UuliLgImkv", "to": "Oranges", "from": "Car", "a": [505, 371], "b": [488, 265]},
+     {"type": "smoke", "slug": "boiler-from-alt-mid", "click": "left", "move": "stationary", "img": "inferno-smoke-M8clAgezGq", "to": "Boiler", "from": "Alt Mid", "a": [562, 758], "b": [707, 740]},
+     {"type": "smoke", "slug": "arches-from-mid", "click": "jump", "move": "running", "img": "inferno-smoke-5qWZ8MUYZh", "to": "Arches", "from": "Mid", "a": [585, 654], "b": [714, 591]},
+     {"type": "molly", "slug": "quad-from-top-mid", "click": "left", "move": "running", "img": "inferno-molotov-T6cGtdwJ5q", "to": "Quad", "from": "Top Mid", "a": [650, 683], "b": [716, 812]}
     ]
    },
    "ct": {
     "spawnSets": [
      {
       "to": "Bottom Mid",
-      "guide": "inferno-ct-instant-bottom-mid-smokes",
       "spawns": [
-       {"slug": "bottom-mid-from-ct-spawn-1", "x": 2472, "y": 2006, "yaw": -141, "click": "jump", "move": "stationary"},
-       {"slug": "bottom-mid-from-ct-spawn-2", "x": 2493, "y": 2090, "yaw": -140, "click": "jump", "move": "running"},
-       {"slug": "bottom-mid-from-ct-spawn-3", "x": 2457, "y": 2153, "yaw": -138, "click": "jump", "move": "running"},
-       {"slug": "bottom-mid-from-ct-spawn-4", "x": 2397, "y": 2079, "yaw": -140, "click": "jump", "move": "running"},
-       {"slug": "bottom-mid-from-ct-spawn-5", "x": 2353, "y": 1977, "yaw": -140, "click": "jump", "move": "stationary"},
-       {"slug": "bottom-mid-from-ct-spawn-6", "x": 2292, "y": 2028, "yaw": -139, "click": "jump", "move": "stationary"}
+       {"slug": "bottom-mid-from-ct-spawn-1", "click": "jump", "move": "stationary", "img": "inferno-smoke-jIqye94djf", "a": [935, 371], "b": [499, 689]},
+       {"slug": "bottom-mid-from-ct-spawn-2", "click": "jump", "move": "running", "img": "inferno-smoke-khejmQfra9", "a": [939, 356], "b": [499, 689]},
+       {"slug": "bottom-mid-from-ct-spawn-3", "click": "jump", "move": "running", "img": "inferno-smoke-IyBm2IX3Bx", "a": [934, 338], "b": [499, 689]},
+       {"slug": "bottom-mid-from-ct-spawn-4", "click": "jump", "move": "running", "img": "inferno-smoke-kC3t00uG2a", "a": [922, 354], "b": [499, 689]},
+       {"slug": "bottom-mid-from-ct-spawn-5", "click": "jump", "move": "stationary", "img": "inferno-smoke-8QnwQEjbCK", "a": [912, 376], "b": [499, 689]},
+       {"slug": "bottom-mid-from-ct-spawn-6", "click": "jump", "move": "stationary", "img": "inferno-smoke-DUNByPn5nX", "a": [901, 359], "b": [499, 689]}
       ]
      }
     ],
     "insta": [
-     {"type": "smoke", "slug": "top-mid-from-ct-spawn", "to": "Top Mid", "from": "CT Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "half-wall-from-ct-spawn", "to": "Half Wall", "from": "CT Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "stairs-from-ct-spawn", "to": "Stairs", "from": "CT Spawn", "click": "jump", "move": "stationary"}
+     {"type": "smoke", "slug": "top-mid-from-ct-spawn", "click": "jump", "move": "stationary", "img": "inferno-smoke-AWr3PkVWhL", "to": "Top Mid", "from": "CT Spawn", "a": [959, 337], "b": [632, 698]},
+     {"type": "smoke", "slug": "half-wall-from-ct-spawn", "click": "jump", "move": "stationary", "img": "inferno-smoke-82tBqZEL7f", "to": "Half Wall", "from": "CT Spawn", "a": [926, 244], "b": [470, 420]},
+     {"type": "smoke", "slug": "stairs-from-ct-spawn", "click": "jump", "move": "stationary", "img": "inferno-smoke-ay7l9UkgGA", "to": "Stairs", "from": "CT Spawn", "a": [844, 392], "b": [416, 625]}
     ],
-    "groups": [
-     {
-      "name": "A",
-      "lineups": [
-       {"type": "smoke", "slug": "moto-from-pit", "to": "Moto", "from": "Pit", "click": "jump-both", "move": "stationary"},
-       {"type": "smoke", "slug": "front-graveyard-from-arch", "to": "Front Graveyard", "from": "Arch", "click": "jump-both", "move": "stationary"}
-      ]
-     },
-     {
-      "name": "B",
-      "lineups": [
-       {"type": "smoke", "slug": "b-entrance-from-ct", "to": "B Entrance", "from": "CT", "click": "left", "move": "stationary"},
-       {"type": "molly", "slug": "new-box-from-ct", "to": "New Box", "from": "CT", "click": "left", "move": "running"},
-       {"type": "molly", "slug": "banana-from-top-banana", "to": "Banana", "from": "Top Banana", "click": "left", "move": "running"}
-      ]
-     }
+    "other": [
+     {"type": "smoke", "slug": "moto-from-pit", "click": "jump-both", "move": "stationary", "img": "inferno-smoke-0vUqr9Rn5a", "to": "Moto", "from": "Pit", "a": [972, 883], "b": [900, 622]},
+     {"type": "smoke", "slug": "front-graveyard-from-arch", "click": "jump-both", "move": "stationary", "img": "inferno-smoke-cNz4v6tVZQ", "to": "Front Graveyard", "from": "Arch", "a": [823, 542], "b": [902, 751]},
+     {"type": "smoke", "slug": "b-entrance-from-ct", "click": "left", "move": "stationary", "img": "inferno-smoke-xW7r3rJT5R", "to": "B Entrance", "from": "CT", "a": [714, 156], "b": [571, 291]},
+     {"type": "molly", "slug": "new-box-from-ct", "click": "left", "move": "running", "img": "inferno-molotov-CNovcLQrNr", "to": "New Box", "from": "CT", "a": [689, 235], "b": [410, 236]},
+     {"type": "molly", "slug": "banana-from-top-banana", "click": "left", "move": "running", "img": "inferno-molotov-MlqSqIhKzZ", "to": "Banana", "from": "Top Banana", "a": [560, 358], "b": [440, 529]}
     ]
    }
   },
   {
    "id": "ancient",
    "name": "Ancient",
+   "radar": {"src": "https://assets.csnades.gg/ancient_game_radar_14875e0cb1.webp", "w": 1290, "h": 1467},
    "t": {
     "spawnSets": [
      {
       "to": "Top Mid",
-      "guide": "ancient-instant-t-top-mid-smokes",
       "spawns": [
-       {"slug": "top-mid-from-t-spawn-1", "x": -520, "y": -2224, "yaw": 89, "click": "jump", "move": "running"},
-       {"slug": "top-mid-from-t-spawn-2", "x": -392, "y": -2224, "yaw": 92, "click": "jump", "move": "running"},
-       {"slug": "top-mid-from-t-spawn-3", "x": -584, "y": -2288, "yaw": 89, "click": "jump", "move": "running"},
-       {"slug": "top-mid-from-t-spawn-4", "x": -456, "y": -2288, "yaw": 92, "click": "jump", "move": "running"},
-       {"slug": "top-mid-from-t-spawn-5", "x": -328, "y": -2288, "yaw": 94, "click": "jump", "move": "running"}
+       {"slug": "top-mid-from-t-spawn-1", "click": "jump", "move": "running", "img": "ancient-smoke-pBv8NHGQnk", "a": [482, 914], "b": [484, 366]},
+       {"slug": "top-mid-from-t-spawn-2", "click": "jump", "move": "running", "img": "ancient-smoke-rGU2IdMrZe", "a": [523, 914], "b": [484, 366]},
+       {"slug": "top-mid-from-t-spawn-3", "click": "jump", "move": "running", "img": "ancient-smoke-EwZonj76dq", "a": [462, 929], "b": [484, 366]},
+       {"slug": "top-mid-from-t-spawn-4", "click": "jump", "move": "running", "img": "ancient-smoke-GR1ErMJxpY", "a": [502, 929], "b": [484, 366]},
+       {"slug": "top-mid-from-t-spawn-5", "click": "jump", "move": "running", "img": "ancient-smoke-xHB6lxcJNi", "a": [544, 929], "b": [484, 366]}
       ]
      }
     ],
     "insta": [
-     {"type": "smoke", "slug": "top-mid-from-t-spawn", "to": "Top Mid", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "cat-from-t-spawn", "to": "Cat", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "cubby-from-t-spawn", "to": "Cubby", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "ct-from-t-spawn", "to": "CT", "from": "T Spawn", "click": "jump", "move": "running"},
-     {"type": "smoke", "slug": "donut-from-t-spawn", "to": "Donut", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "jaguar-from-t-spawn", "to": "Jaguar", "from": "T Spawn", "click": "jump", "move": "stationary"}
+     {"type": "smoke", "slug": "top-mid-from-t-spawn", "click": "jump", "move": "stationary", "img": "ancient-smoke-mhHNTLDnNw", "to": "Top Mid", "from": "T Spawn", "a": [455, 874], "b": [484, 366]},
+     {"type": "smoke", "slug": "cat-from-t-spawn", "click": "jump", "move": "stationary", "img": "ancient-smoke-IwEF5ftdPL", "to": "Cat", "from": "T Spawn", "a": [526, 865], "b": [572, 592]},
+     {"type": "smoke", "slug": "cubby-from-t-spawn", "click": "jump", "move": "stationary", "img": "ancient-smoke-dhIFotCS7m", "to": "Cubby", "from": "T Spawn", "a": [455, 874], "b": [564, 467]},
+     {"type": "smoke", "slug": "ct-from-t-spawn", "click": "jump", "move": "running", "img": "ancient-smoke-07WJxJp8cm", "to": "CT", "from": "T Spawn", "a": [455, 874], "b": [339, 187]},
+     {"type": "smoke", "slug": "donut-from-t-spawn", "click": "jump", "move": "stationary", "img": "ancient-smoke-osar56YWBw", "to": "Donut", "from": "T Spawn", "a": [557, 854], "b": [371, 453]},
+     {"type": "smoke", "slug": "jaguar-from-t-spawn", "click": "jump", "move": "stationary", "img": "ancient-smoke-yEROPSxK12", "to": "Jaguar", "from": "T Spawn", "a": [433, 906], "b": [663, 578]}
     ],
-    "groups": [
-     {
-      "name": "A",
-      "lineups": [
-       {"type": "smoke", "slug": "ct-from-outside-a", "to": "CT", "from": "Outside A", "click": "jump", "move": "stationary"},
-       {"type": "smoke", "slug": "donut-tunnel-from-outside-a", "to": "Donut Tunnel", "from": "Outside A", "click": "jump", "move": "stationary"},
-       {"type": "smoke", "slug": "temple-from-outside-a-b", "to": "Temple", "from": "Outside A", "click": "jump", "move": "stationary"},
-       {"type": "molly", "slug": "a-default-from-a-main", "to": "A Default", "from": "A Main", "click": "left", "move": "walking"}
-      ]
-     },
-     {
-      "name": "B",
-      "lineups": [
-       {"type": "smoke", "slug": "back-alley-from-ruins-corner", "to": "Back Alley", "from": "Ruins", "click": "jump", "move": "stationary"},
-       {"type": "smoke", "slug": "b-alley-from-ruins", "to": "B Alley", "from": "Ruins", "click": "jump", "move": "stationary"},
-       {"type": "molly", "slug": "wood-from-b-door", "to": "Wood", "from": "B Door", "click": "left", "move": "stationary"},
-       {"type": "molly", "slug": "pillar-from-b-doors", "to": "Pillar", "from": "B Doors", "click": "left", "move": "stationary"}
-      ]
-     },
-     {
-      "name": "Mid",
-      "lineups": [
-       {"type": "smoke", "slug": "donut-from-t-mid", "to": "Donut", "from": "T Mid", "click": "left", "move": "stationary"}
-      ]
-     }
+    "other": [
+     {"type": "smoke", "slug": "ct-from-outside-a", "click": "jump", "move": "stationary", "img": "ancient-smoke-05JJVnP8AP", "to": "CT", "from": "Outside A", "a": [139, 592], "b": [339, 187]},
+     {"type": "smoke", "slug": "donut-tunnel-from-outside-a", "click": "jump", "move": "stationary", "img": "ancient-smoke-0JpsvFLFbE", "to": "Donut Tunnel", "from": "Outside A", "a": [139, 592], "b": [275, 335]},
+     {"type": "smoke", "slug": "temple-from-outside-a-b", "click": "jump", "move": "stationary", "img": "ancient-smoke-Go34L8rsHT", "to": "Temple", "from": "Outside A", "a": [139, 592], "b": [200, 172]},
+     {"type": "molly", "slug": "a-default-from-a-main", "click": "left", "move": "walking", "img": "ancient-molotov-YyXKTfxCYJ", "to": "A Default", "from": "A Main", "a": [124, 351], "b": [334, 244]},
+     {"type": "smoke", "slug": "back-alley-from-ruins-corner", "click": "jump", "move": "stationary", "img": "ancient-smoke-BBn4uOY7hg", "to": "Back Alley", "from": "Ruins", "a": [916, 744], "b": [904, 352]},
+     {"type": "smoke", "slug": "b-alley-from-ruins", "click": "jump", "move": "stationary", "img": "ancient-smoke-8Crp5Fa7w0", "to": "B Alley", "from": "Ruins", "a": [916, 744], "b": [778, 319]},
+     {"type": "molly", "slug": "wood-from-b-door", "click": "left", "move": "stationary", "img": "ancient-molotov-PvGJh1kYQe", "to": "Wood", "from": "B Door", "a": [901, 622], "b": [785, 479]},
+     {"type": "molly", "slug": "pillar-from-b-doors", "click": "left", "move": "stationary", "img": "ancient-molotov-9FXNcZMXpS", "to": "Pillar", "from": "B Doors", "a": [901, 622], "b": [783, 388]},
+     {"type": "smoke", "slug": "donut-from-t-mid", "click": "left", "move": "stationary", "img": "ancient-smoke-4RX6fnru6x", "to": "Donut", "from": "T Mid", "a": [336, 672], "b": [371, 453]}
     ]
    },
    "ct": {
     "spawnSets": [
      {
       "to": "Bottom Mid",
-      "guide": "ancient-ct-instant-mid-smokes",
       "spawns": [
-       {"slug": "bottom-mid-from-ct-spawn-1", "x": -192, "y": 1696, "yaw": -51, "click": "jump", "move": "walking"},
-       {"slug": "bottom-mid-from-ct-spawn-2", "x": -256, "y": 1728, "yaw": -49, "click": "jump", "move": "walking"},
-       {"slug": "bottom-mid-from-ct-spawn-3", "x": -352, "y": 1728, "yaw": -46, "click": "jump", "move": "walking"},
-       {"slug": "bottom-mid-from-ct-spawn-4", "x": -448, "y": 1728, "yaw": -49, "click": "jump", "move": "walking"},
-       {"slug": "bottom-mid-from-ct-spawn-5", "x": -512, "y": 1696, "yaw": -47, "click": "jump", "move": "walking"}
+       {"slug": "bottom-mid-from-ct-spawn-1", "click": "jump", "move": "walking", "img": "ancient-smoke-DKbev47eUO", "a": [573, 64], "b": [379, 585]},
+       {"slug": "bottom-mid-from-ct-spawn-2", "click": "jump", "move": "walking", "img": "ancient-smoke-9Jp9jkCVZg", "a": [550, 55], "b": [379, 585]},
+       {"slug": "bottom-mid-from-ct-spawn-3", "click": "jump", "move": "walking", "img": "ancient-smoke-7F5RpJDcbN", "a": [526, 55], "b": [379, 585]},
+       {"slug": "bottom-mid-from-ct-spawn-4", "click": "jump", "move": "walking", "img": "ancient-smoke-EprgGB7THU", "a": [502, 55], "b": [379, 585]},
+       {"slug": "bottom-mid-from-ct-spawn-5", "click": "jump", "move": "walking", "img": "ancient-smoke-XAkiqQuwHt", "a": [478, 64], "b": [379, 585]}
       ]
      },
      {
       "to": "B Doors",
-      "guide": "ancient-ct-instant-b-doors-smokes",
       "spawns": [
-       {"slug": "b-doors-from-ct-spawn-1", "x": -192, "y": 1696, "click": "jump", "move": "running"},
-       {"slug": "b-doors-from-ct-spawn-2", "x": -256, "y": 1728, "click": "jump", "move": "running"},
-       {"slug": "b-doors-from-ct-spawn-3", "x": -352, "y": 1728, "click": "jump", "move": "running"},
-       {"slug": "b-doors-from-ct-spawn-4", "x": -448, "y": 1728, "click": "jump", "move": "running"},
-       {"slug": "b-doors-from-ct-spawn-5", "x": -512, "y": 1696, "click": "jump", "move": "running"}
+       {"slug": "b-doors-from-ct-spawn-1", "click": "jump", "move": "running", "img": "ancient-smoke-h7XwZH6m4J", "a": [573, 64], "b": [878, 631]},
+       {"slug": "b-doors-from-ct-spawn-2", "click": "jump", "move": "running", "img": "ancient-smoke-VNLxyJObZH", "a": [550, 55], "b": [878, 631]},
+       {"slug": "b-doors-from-ct-spawn-3", "click": "jump", "move": "running", "img": "ancient-smoke-AAWlyb6FJx", "a": [526, 55], "b": [878, 631]},
+       {"slug": "b-doors-from-ct-spawn-4", "click": "jump", "move": "running", "img": "ancient-smoke-u4mhf6cZrq", "a": [502, 55], "b": [878, 631]},
+       {"slug": "b-doors-from-ct-spawn-5", "click": "jump", "move": "running", "img": "ancient-smoke-40hcyB96h2", "a": [478, 64], "b": [878, 631]}
       ]
      }
     ],
     "insta": [
-     {"type": "smoke", "slug": "elbow-from-ct-spawn", "to": "Elbow", "from": "CT Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "b-doors-from-ct-spawn", "to": "B Doors", "from": "CT Spawn", "click": "jump", "move": "running"},
-     {"type": "smoke", "slug": "a-stairs-from-ct-spawn", "to": "A Stairs", "from": "CT Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "b-ramp-from-ct-spawn", "to": "B Ramp", "from": "CT Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "a-main-from-ct-spawn", "to": "A Main", "from": "CT Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "a-site-from-ct-spawn", "to": "A Site", "from": "CT Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "donut-tunnel-from-ct-spawn", "to": "Donut Tunnel", "from": "CT Spawn", "click": "jump-both", "move": "walking"}
+     {"type": "smoke", "slug": "elbow-from-ct-spawn", "click": "jump", "move": "stationary", "img": "ancient-smoke-3jqGZRf1yP", "to": "Elbow", "from": "CT Spawn", "a": [448, 141], "b": [379, 585]},
+     {"type": "smoke", "slug": "b-doors-from-ct-spawn", "click": "jump", "move": "running", "img": "ancient-smoke-uR2DDMbr71", "to": "B Doors", "from": "CT Spawn", "a": [554, 35], "b": [878, 631]},
+     {"type": "smoke", "slug": "a-stairs-from-ct-spawn", "click": "jump", "move": "stationary", "img": "ancient-smoke-SHv86icIFy", "to": "A Stairs", "from": "CT Spawn", "a": [353, 193], "b": [167, 496]},
+     {"type": "smoke", "slug": "b-ramp-from-ct-spawn", "click": "jump", "move": "stationary", "img": "ancient-smoke-epkiyQGoi3", "to": "B Ramp", "from": "CT Spawn", "a": [590, 41], "b": [922, 505]},
+     {"type": "smoke", "slug": "a-main-from-ct-spawn", "click": "jump", "move": "stationary", "img": "ancient-smoke-5kfRErTtVu", "to": "A Main", "from": "CT Spawn", "a": [487, 37], "b": [104, 351]},
+     {"type": "smoke", "slug": "a-site-from-ct-spawn", "click": "jump", "move": "stationary", "img": "ancient-smoke-mi2oPe9LOl", "to": "A Site", "from": "CT Spawn", "a": [590, 41], "b": [268, 234]},
+     {"type": "smoke", "slug": "donut-tunnel-from-ct-spawn", "click": "jump-both", "move": "walking", "img": "ancient-smoke-kJ6etT2jEJ", "to": "Donut Tunnel", "from": "CT Spawn", "a": [487, 37], "b": [275, 335]}
     ],
-    "groups": [
-     {
-      "name": "A",
-      "lineups": [
-       {"type": "smoke", "slug": "a-main-from-big-box", "to": "A Main", "from": "Big Box", "click": "left", "move": "stationary"},
-       {"type": "smoke", "slug": "a-long-from-a-site", "to": "A Long", "from": "A Site", "click": "left", "move": "stationary"}
-      ]
-     },
-     {
-      "name": "B",
-      "lineups": [
-       {"type": "smoke", "slug": "t-upper-from-b-site", "to": "T Upper", "from": "B Site", "click": "left", "move": "walking"},
-       {"type": "molly", "slug": "lower-catwalk-from-b-entry", "to": "Lower Catwalk", "from": "B Entry", "click": "jump", "move": "running"}
-      ]
-     },
-     {
-      "name": "Mid",
-      "lineups": [
-       {"type": "smoke", "slug": "elbow-from-top-mid", "to": "Elbow", "from": "Top Mid", "click": "left", "move": "stationary"},
-       {"type": "molly", "slug": "elbow-from-top-mid", "to": "Elbow", "from": "Top Mid", "click": "jump", "move": "stationary"}
-      ]
-     }
+    "other": [
+     {"type": "smoke", "slug": "a-main-from-big-box", "click": "left", "move": "stationary", "img": "ancient-smoke-VUZHW05YXm", "to": "A Main", "from": "Big Box", "a": [211, 164], "b": [104, 351]},
+     {"type": "smoke", "slug": "a-long-from-a-site", "click": "left", "move": "stationary", "img": "ancient-smoke-wituBpGQ5V", "to": "A Long", "from": "A Site", "a": [327, 209], "b": [104, 351]},
+     {"type": "smoke", "slug": "t-upper-from-b-site", "click": "left", "move": "walking", "img": "ancient-smoke-6XV43iP8Ov", "to": "T Upper", "from": "B Site", "a": [798, 331], "b": [749, 602]},
+     {"type": "molly", "slug": "lower-catwalk-from-b-entry", "click": "jump", "move": "running", "img": "ancient-molotov-0nvGvhBinm", "to": "Lower Catwalk", "from": "B Entry", "a": [769, 255], "b": [860, 587]},
+     {"type": "smoke", "slug": "elbow-from-top-mid", "click": "left", "move": "stationary", "img": "ancient-smoke-8lGFrrndCd", "to": "Elbow", "from": "Top Mid", "a": [504, 343], "b": [379, 585]},
+     {"type": "molly", "slug": "elbow-from-top-mid", "click": "jump", "move": "stationary", "img": "ancient-molotov-lTsgPwzQK4", "to": "Elbow", "from": "Top Mid", "a": [498, 375], "b": [350, 593]}
     ]
    }
   },
   {
    "id": "anubis",
    "name": "Anubis",
+   "radar": {"src": "https://assets.csnades.gg/anubis_game_radar_7bada7b5e9.webp", "w": 2048, "h": 2048},
    "t": {
     "spawnSets": [
      {
       "to": "Top Mid",
-      "guide": "anubis-t-instant-mid-smokes",
       "spawns": [
-       {"slug": "top-mid-from-t-spawn-1", "x": -384, "y": -1552, "yaw": 82, "click": "jump", "move": "stationary"},
-       {"slug": "top-mid-from-t-spawn-2", "x": -328, "y": -1528, "yaw": 84, "click": "jump", "move": "stationary"},
-       {"slug": "top-mid-from-t-spawn-3", "x": -234, "y": -1503, "yaw": 86, "click": "jump", "move": "stationary"},
-       {"slug": "top-mid-from-t-spawn-4", "x": -154, "y": -1503, "yaw": 87, "click": "jump", "move": "stationary"},
-       {"slug": "top-mid-from-t-spawn-5", "x": -416, "y": -1608, "yaw": 83, "click": "jump", "move": "stationary"},
-       {"slug": "top-mid-from-t-spawn-6", "x": -304, "y": -1608, "yaw": 85, "click": "jump", "move": "stationary"},
-       {"slug": "top-mid-from-t-spawn-7", "x": -264, "y": -1560, "yaw": 85, "click": "jump", "move": "stationary"},
-       {"slug": "top-mid-from-t-spawn-8", "x": -192, "y": -1608, "yaw": 87, "click": "jump", "move": "stationary"},
-       {"slug": "top-mid-from-t-spawn-9", "x": -144, "y": -1568, "yaw": 88, "click": "jump", "move": "stationary"},
-       {"slug": "top-mid-from-t-spawn-10", "x": -128, "y": -1614, "yaw": 89, "click": "jump", "move": "stationary"},
-       {"slug": "top-mid-from-t-spawn-11", "x": -416, "y": -1696, "yaw": 82, "click": "jump", "move": "stationary"}
+       {"slug": "top-mid-from-t-spawn-1", "click": "jump", "move": "stationary", "img": "anubis-smoke-owYTc6eqBo", "a": [440, 917], "b": [505, 487]},
+       {"slug": "top-mid-from-t-spawn-2", "click": "jump", "move": "stationary", "img": "anubis-smoke-W6NRLXljHF", "a": [457, 911], "b": [505, 487]},
+       {"slug": "top-mid-from-t-spawn-3", "click": "jump", "move": "stationary", "img": "anubis-smoke-oKqpFCPVN1", "a": [481, 907], "b": [505, 487]},
+       {"slug": "top-mid-from-t-spawn-4", "click": "jump", "move": "stationary", "img": "anubis-smoke-Udc0feGYO6", "a": [500, 907], "b": [505, 487]},
+       {"slug": "top-mid-from-t-spawn-5", "click": "jump", "move": "stationary", "img": "anubis-smoke-whlw5ywyGI", "a": [429, 937], "b": [505, 487]},
+       {"slug": "top-mid-from-t-spawn-6", "click": "jump", "move": "stationary", "img": "anubis-smoke-IHwVdkkfag", "a": [455, 937], "b": [505, 487]},
+       {"slug": "top-mid-from-t-spawn-7", "click": "jump", "move": "stationary", "img": "anubis-smoke-9jXopir8qG", "a": [471, 925], "b": [505, 487]},
+       {"slug": "top-mid-from-t-spawn-8", "click": "jump", "move": "stationary", "img": "anubis-smoke-MVj0nbSEsX", "a": [486, 937], "b": [505, 487]},
+       {"slug": "top-mid-from-t-spawn-9", "click": "jump", "move": "stationary", "img": "anubis-smoke-CQgLMN6hw5", "a": [504, 927], "b": [505, 487]},
+       {"slug": "top-mid-from-t-spawn-10", "click": "jump", "move": "stationary", "img": "anubis-smoke-FkaIpU3AI6", "a": [507, 948], "b": [505, 487]},
+       {"slug": "top-mid-from-t-spawn-11", "click": "jump", "move": "stationary", "img": "anubis-smoke-WIZcQiRuHt", "a": [429, 959], "b": [505, 487]}
       ]
      }
     ],
     "insta": [
-     {"type": "smoke", "slug": "top-mid-from-t-spawn-b", "to": "Top Mid", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "canals-from-t-spawn", "to": "EBox", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "mid-from-t-spawn", "to": "Mid", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "b-site-from-t-spawn", "to": "B Site", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "temple-from-t-spawn", "to": "Temple", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "window-from-t-spawn", "to": "Window", "from": "T Spawn", "click": "jump", "move": "stationary"}
+     {"type": "smoke", "slug": "top-mid-from-t-spawn-b", "click": "jump", "move": "stationary", "img": "anubis-smoke-T1HaCXURLB", "to": "Top Mid", "from": "T Spawn", "a": [485, 968], "b": [505, 487]},
+     {"type": "smoke", "slug": "canals-from-t-spawn", "click": "jump", "move": "stationary", "img": "anubis-smoke-0MzIjwXEIJ", "to": "EBox", "from": "T Spawn", "a": [485, 968], "b": [442, 601]},
+     {"type": "smoke", "slug": "mid-from-t-spawn", "click": "jump", "move": "stationary", "img": "anubis-smoke-SS2YPrXfMr", "to": "Mid", "from": "T Spawn", "a": [485, 968], "b": [497, 544]},
+     {"type": "smoke", "slug": "b-site-from-t-spawn", "click": "jump", "move": "stationary", "img": "anubis-smoke-g4Qwh78VHD", "to": "B Site", "from": "T Spawn", "a": [340, 892], "b": [277, 482]},
+     {"type": "smoke", "slug": "temple-from-t-spawn", "click": "jump", "move": "stationary", "img": "anubis-smoke-R5H1zCIjD7", "to": "Temple", "from": "T Spawn", "a": [340, 892], "b": [337, 421]},
+     {"type": "smoke", "slug": "window-from-t-spawn", "click": "jump", "move": "stationary", "img": "anubis-smoke-Do44jH3aiI", "to": "Window", "from": "T Spawn", "a": [506, 885], "b": [569, 551]}
     ],
-    "groups": [
-     {
-      "name": "A",
-      "lineups": [
-       {"type": "smoke", "slug": "heaven-from-water-b", "to": "Heaven", "from": "Water", "click": "jump", "move": "stationary"},
-       {"type": "smoke", "slug": "platform-from-water", "to": "Platform", "from": "Water", "click": "jump", "move": "stationary"},
-       {"type": "molly", "slug": "fountain-from-a-main", "to": "Fountain", "from": "A Main", "click": "left", "move": "walking"},
-       {"type": "molly", "slug": "a-site-from-water", "to": "A Site", "from": "Water", "click": "jump", "move": "stationary"},
-       {"type": "molly", "slug": "backsite-from-ebox-b", "to": "Backsite", "from": "EBox", "click": "jump", "move": "stationary"}
-      ]
-     },
-     {
-      "name": "B",
-      "lineups": [
-       {"type": "smoke", "slug": "ebox-from-ruins", "to": "EBox", "from": "Ruins", "click": "left", "move": "stationary"},
-       {"type": "smoke", "slug": "back-site-from-ruins-b", "to": "Back Site", "from": "Ruins", "click": "jump", "move": "stationary"},
-       {"type": "smoke", "slug": "b-site-from-ruins", "to": "B Site", "from": "Ruins", "click": "jump", "move": "stationary"},
-       {"type": "molly", "slug": "b-pillar-from-ruins-b", "to": "B Pillar", "from": "Ruins", "click": "jump", "move": "stationary"},
-       {"type": "molly", "slug": "backsite-from-ebox", "to": "Backsite", "from": "EBox", "click": "jump", "move": "running"}
-      ]
-     },
-     {
-      "name": "Mid",
-      "lineups": [
-       {"type": "molly", "slug": "mid-doors-from-bridge", "to": "Mid Doors", "from": "Bridge", "click": "left", "move": "stationary"}
-      ]
-     }
+    "other": [
+     {"type": "smoke", "slug": "heaven-from-water-b", "click": "jump", "move": "stationary", "img": "anubis-smoke-JbhR4dxPHd", "to": "Heaven", "from": "Water", "a": [740, 514], "b": [719, 213]},
+     {"type": "smoke", "slug": "platform-from-water", "click": "jump", "move": "stationary", "img": "anubis-smoke-9m7ZJDVzDW", "to": "Platform", "from": "Water", "a": [740, 514], "b": [698, 325]},
+     {"type": "molly", "slug": "fountain-from-a-main", "click": "left", "move": "walking", "img": "anubis-molotov-sYgcjDPfn4", "to": "Fountain", "from": "A Main", "a": [791, 477], "b": [852, 266]},
+     {"type": "molly", "slug": "a-site-from-water", "click": "jump", "move": "stationary", "img": "anubis-molotov-LkUACC9n4X", "to": "A Site", "from": "Water", "a": [664, 500], "b": [721, 254]},
+     {"type": "molly", "slug": "backsite-from-ebox-b", "click": "jump", "move": "stationary", "img": "anubis-molotov-cGhLlwmD3e", "to": "Backsite", "from": "EBox", "a": [372, 617], "b": [390, 516]},
+     {"type": "smoke", "slug": "ebox-from-ruins", "click": "left", "move": "stationary", "img": "anubis-smoke-irru6YOyDc", "to": "EBox", "from": "Ruins", "a": [321, 670], "b": [346, 568]},
+     {"type": "smoke", "slug": "back-site-from-ruins-b", "click": "jump", "move": "stationary", "img": "anubis-smoke-fNvvDhRVVZ", "to": "Back Site", "from": "Ruins", "a": [321, 670], "b": [342, 522]},
+     {"type": "smoke", "slug": "b-site-from-ruins", "click": "jump", "move": "stationary", "img": "anubis-smoke-lhSKBRkXS1", "to": "B Site", "from": "Ruins", "a": [275, 694], "b": [277, 482]},
+     {"type": "molly", "slug": "b-pillar-from-ruins-b", "click": "jump", "move": "stationary", "img": "anubis-molotov-Q7MyO6eFxS", "to": "B Pillar", "from": "Ruins", "a": [323, 638], "b": [314, 570]},
+     {"type": "molly", "slug": "backsite-from-ebox", "click": "jump", "move": "running", "img": "anubis-molotov-364veKPW8Z", "to": "Backsite", "from": "EBox", "a": [403, 573], "b": [390, 516]},
+     {"type": "molly", "slug": "mid-doors-from-bridge", "click": "left", "move": "stationary", "img": "anubis-molotov-uuNskeXquK", "to": "Mid Doors", "from": "Bridge", "a": [477, 653], "b": [572, 529]}
     ]
    },
    "ct": {
     "spawnSets": [],
     "insta": [
-     {"type": "smoke", "slug": "a-main-from-ct-spawn", "to": "A Main", "from": "CT Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "b-main-from-ct-spawn", "to": "B Main", "from": "CT Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "bridge-from-ct-spawn", "to": "Bridge", "from": "CT Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "canals-from-ct-spawn", "to": "Canals", "from": "CT Spawn", "click": "jump", "move": "stationary"}
+     {"type": "smoke", "slug": "a-main-from-ct-spawn", "click": "jump", "move": "stationary", "img": "anubis-smoke-i0V3IGxV72", "to": "A Main", "from": "CT Spawn", "a": [350, 213], "b": [777, 464]},
+     {"type": "smoke", "slug": "b-main-from-ct-spawn", "click": "jump", "move": "stationary", "img": "anubis-smoke-bfJHfp6fMc", "to": "B Main", "from": "CT Spawn", "a": [445, 172], "b": [217, 561]},
+     {"type": "smoke", "slug": "bridge-from-ct-spawn", "click": "jump", "move": "stationary", "img": "anubis-smoke-y4RgwsxY6Q", "to": "Bridge", "from": "CT Spawn", "a": [445, 172], "b": [497, 623]},
+     {"type": "smoke", "slug": "canals-from-ct-spawn", "click": "jump", "move": "stationary", "img": "anubis-smoke-yUbR92HOCs", "to": "Canals", "from": "CT Spawn", "a": [445, 172], "b": [612, 603]}
     ],
-    "groups": [
-     {
-      "name": "B",
-      "lineups": [
-       {"type": "molly", "slug": "backsite-from-temple", "to": "Backsite", "from": "Temple", "click": "left", "move": "running"},
-       {"type": "molly", "slug": "b-default-from-sniper", "to": "B Default", "from": "Sniper", "click": "left", "move": "stationary"}
-      ]
-     },
-     {
-      "name": "Mid",
-      "lineups": [
-       {"type": "smoke", "slug": "bridge-from-mid", "to": "Bridge", "from": "Mid", "click": "left", "move": "stationary"}
-      ]
-     }
+    "other": [
+     {"type": "molly", "slug": "backsite-from-temple", "click": "left", "move": "running", "img": "anubis-molotov-CPtEsJWBVC", "to": "Backsite", "from": "Temple", "a": [397, 402], "b": [387, 471]},
+     {"type": "molly", "slug": "b-default-from-sniper", "click": "left", "move": "stationary", "img": "anubis-molotov-ut2lTA4iP7", "to": "B Default", "from": "Sniper", "a": [299, 292], "b": [291, 518]},
+     {"type": "smoke", "slug": "bridge-from-mid", "click": "left", "move": "stationary", "img": "anubis-smoke-YJNUQ1gNxc", "to": "Bridge", "from": "Mid", "a": [546, 440], "b": [497, 623]}
     ]
    }
   },
   {
    "id": "nuke",
    "name": "Nuke",
+   "radar": {"src": "https://assets.csnades.gg/nuke_game_radar_9276ffd1a4.webp", "w": 1558, "h": 848, "lower": "https://assets.csnades.gg/nuke_game_radar_lower_b42d4863bf.webp"},
    "t": {
     "spawnSets": [],
     "insta": [
-     {"type": "smoke", "slug": "outside-main-from-t-spawn", "to": "Outside Main", "from": "T Spawn", "click": "jump", "move": "running"},
-     {"type": "smoke", "slug": "front-garage-from-t-spawn", "to": "Front Garage", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "secret-close-from-t-spawn", "to": "Secret (tæt på)", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "secret-far-from-t-spawn", "to": "Secret (langt væk)", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "vent-from-t-spawn-a", "to": "Vent", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "top-a-main-from-t-spawn", "to": "Top A Main", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "lockers-from-t-spawn-a", "to": "Lockers", "from": "T Spawn", "click": "jump", "move": "running"}
+     {"type": "smoke", "slug": "outside-main-from-t-spawn", "click": "jump", "move": "running", "img": "nuke-smoke-jcmcyFHa9p", "to": "Outside Main", "from": "T Spawn", "a": [232, 588], "b": [607, 778]},
+     {"type": "smoke", "slug": "front-garage-from-t-spawn", "click": "jump", "move": "stationary", "img": "nuke-smoke-UqQ4ZNd5Wl", "to": "Front Garage", "from": "T Spawn", "a": [278, 604], "b": [634, 825]},
+     {"type": "smoke", "slug": "secret-close-from-t-spawn", "click": "jump", "move": "stationary", "img": "nuke-smoke-Ox2V20EXl2", "to": "Secret (tæt på)", "from": "T Spawn", "a": [278, 604], "b": [594, 887]},
+     {"type": "smoke", "slug": "secret-far-from-t-spawn", "click": "jump", "move": "stationary", "img": "nuke-smoke-EsLX408n4d", "to": "Secret (langt væk)", "from": "T Spawn", "a": [309, 600], "b": [628, 893]},
+     {"type": "smoke", "slug": "vent-from-t-spawn-a", "click": "jump", "move": "stationary", "img": "nuke-smoke-6T37K29Fos", "to": "Vent", "from": "T Spawn", "a": [336, 539], "b": [539, 645]},
+     {"type": "smoke", "slug": "top-a-main-from-t-spawn", "click": "jump", "move": "stationary", "img": "nuke-smoke-5bFhaOVLPr", "to": "Top A Main", "from": "T Spawn", "a": [210, 625], "b": [585, 735]},
+     {"type": "smoke", "slug": "lockers-from-t-spawn-a", "click": "jump", "move": "running", "img": "nuke-smoke-gTyE7QMmuZ", "to": "Lockers", "from": "T Spawn", "a": [269, 540], "b": [631, 520]}
     ],
-    "groups": [
-     {
-      "name": "A",
-      "lineups": [
-       {"type": "smoke", "slug": "a-main-from-t-roof", "to": "A Main", "from": "T Roof", "click": "jump-both", "move": "stationary"},
-       {"type": "molly", "slug": "hut-roof-from-silo", "to": "Hut Roof", "from": "Silo", "click": "left", "move": "stationary"}
-      ]
-     },
-     {
-      "name": "B",
-      "lineups": [
-       {"type": "smoke", "slug": "ramp-from-trophy-b", "to": "Ramp", "from": "Trophy", "click": "left", "move": "running"}
-      ]
-     },
-     {
-      "name": "Outside",
-      "lineups": [
-       {"type": "smoke", "slug": "secret-far-from-outside-t-spawn", "to": "Secret (langt væk)", "from": "Outside T Spawn", "click": "jump", "move": "stationary"},
-       {"type": "smoke", "slug": "garage-from-outside-t-spawn", "to": "Garage", "from": "Outside T Spawn", "click": "jump", "move": "stationary"}
-      ]
-     }
+    "other": [
+     {"type": "smoke", "slug": "a-main-from-t-roof", "click": "jump-both", "move": "stationary", "img": "nuke-smoke-EO2jbfxk5s", "to": "A Main", "from": "T Roof", "a": [440, 392], "b": [559, 711]},
+     {"type": "molly", "slug": "hut-roof-from-silo", "click": "left", "move": "stationary", "img": "nuke-molotov-eHZ28JYnl1", "to": "Hut Roof", "from": "Silo", "a": [455, 692], "b": [523, 572]},
+     {"type": "smoke", "slug": "ramp-from-trophy-b", "click": "left", "move": "running", "img": "nuke-smoke-PAOl9mzPQl", "to": "Ramp", "from": "Trophy", "a": [502, 391], "b": [533, 270]},
+     {"type": "smoke", "slug": "secret-far-from-outside-t-spawn", "click": "jump", "move": "stationary", "img": "nuke-smoke-faS2qYaA3o", "to": "Secret (langt væk)", "from": "Outside T Spawn", "a": [357, 647], "b": [628, 893]},
+     {"type": "smoke", "slug": "garage-from-outside-t-spawn", "click": "jump", "move": "stationary", "img": "nuke-smoke-0qZP5UcuWj", "to": "Garage", "from": "Outside T Spawn", "a": [331, 559], "b": [661, 805]}
     ]
    },
    "ct": {
     "spawnSets": [],
     "insta": [
-     {"type": "smoke", "slug": "top-silo-from-ct-spawn", "to": "Top Silo", "from": "CT Spawn", "click": "jump", "move": "stationary"}
+     {"type": "smoke", "slug": "top-silo-from-ct-spawn", "click": "jump", "move": "stationary", "img": "nuke-smoke-JDCgnyYtib", "to": "Top Silo", "from": "CT Spawn", "a": [751, 509], "b": [501, 730]}
     ],
-    "groups": [
-     {
-      "name": "A",
-      "lineups": [
-       {"type": "smoke", "slug": "squeaky-from-heaven", "to": "Squeaky", "from": "Heaven", "click": "left", "move": "stationary"},
-       {"type": "molly", "slug": "squeaky-from-heaven", "to": "Squeaky", "from": "Heaven", "click": "left", "move": "stationary"},
-       {"type": "molly", "slug": "a-site-from-heaven", "to": "A Site", "from": "Heaven", "click": "left", "move": "stationary"}
-      ]
-     },
-     {
-      "name": "B",
-      "lineups": [
-       {"type": "smoke", "slug": "double-doors-from-b-ramp", "to": "Double Doors", "from": "B Ramp", "click": "left", "move": "running"},
-       {"type": "molly", "slug": "dark-from-b-ramp", "to": "Dark", "from": "B Ramp", "click": "left", "move": "stationary"}
-      ]
-     },
-     {
-      "name": "Outside",
-      "lineups": [
-       {"type": "smoke", "slug": "t-red-from-ct-red", "to": "T Red", "from": "CT Red", "click": "left", "move": "running"},
-       {"type": "molly", "slug": "outside-from-outside-ct", "to": "Outside", "from": "Outside CT", "click": "jump", "move": "walking"},
-       {"type": "molly", "slug": "silo-from-ct-red", "to": "Silo", "from": "CT Red", "click": "jump", "move": "stationary"}
-      ]
-     }
+    "other": [
+     {"type": "smoke", "slug": "squeaky-from-heaven", "click": "left", "move": "stationary", "img": "nuke-smoke-QefmQzSwxJ", "to": "Squeaky", "from": "Heaven", "a": [613, 410], "b": [512, 630]},
+     {"type": "molly", "slug": "squeaky-from-heaven", "click": "left", "move": "stationary", "img": "nuke-molotov-HW6ILrNXaY", "to": "Squeaky", "from": "Heaven", "a": [616, 418], "b": [522, 645]},
+     {"type": "molly", "slug": "a-site-from-heaven", "click": "left", "move": "stationary", "img": "nuke-molotov-4XGlm57IfU", "to": "A Site", "from": "Heaven", "a": [655, 432], "b": [568, 441]},
+     {"type": "smoke", "slug": "double-doors-from-b-ramp", "click": "left", "move": "running", "img": "nuke-smoke-FHo8HsdYw3", "to": "Double Doors", "from": "B Ramp", "a": [522, 286], "b": [607, 557], "lower": true},
+     {"type": "molly", "slug": "dark-from-b-ramp", "click": "left", "move": "stationary", "img": "nuke-molotov-UEnv8DRtZ9", "to": "Dark", "from": "B Ramp", "a": [593, 273], "b": [598, 392], "lower": true},
+     {"type": "smoke", "slug": "t-red-from-ct-red", "click": "left", "move": "running", "img": "nuke-smoke-1uACe4vrWx", "to": "T Red", "from": "CT Red", "a": [651, 656], "b": [553, 802]},
+     {"type": "molly", "slug": "outside-from-outside-ct", "click": "jump", "move": "walking", "img": "nuke-molotov-Aox7KfuOVC", "to": "Outside", "from": "Outside CT", "a": [727, 566], "b": [498, 881]},
+     {"type": "molly", "slug": "silo-from-ct-red", "click": "jump", "move": "stationary", "img": "nuke-molotov-Q1ps8nB2qg", "to": "Silo", "from": "CT Red", "a": [681, 748], "b": [496, 731]}
     ]
    }
   },
   {
    "id": "cache",
    "name": "Cache",
+   "radar": {"src": "https://assets.csnades.gg/cache_game_radar_78bfffc917.webp", "w": 2048, "h": 1596},
    "t": {
     "spawnSets": [],
     "insta": [
-     {"type": "smoke", "slug": "connector-from-t-spawn", "to": "Connector", "from": "T Spawn", "click": "jump", "move": "running"}
+     {"type": "smoke", "slug": "connector-from-t-spawn", "click": "jump", "move": "running", "img": "cache-smoke-IAUCaCQh6J", "to": "Connector", "from": "T Spawn", "a": [869, 589], "b": [299, 593]}
     ],
-    "groups": [
-     {
-      "name": "A",
-      "lineups": [
-       {"type": "smoke", "slug": "nbk-from-outside-a-main", "to": "NBK", "from": "Outside A Main", "click": "jump", "move": "stationary"},
-       {"type": "smoke", "slug": "back-a-site-from-outside-garage", "to": "Back A Site", "from": "Outside Garage", "click": "jump", "move": "stationary"},
-       {"type": "smoke", "slug": "forklift-from-a-main", "to": "Forklift", "from": "A Main", "click": "left", "move": "running"},
-       {"type": "smoke", "slug": "forklift-from-squeaky", "to": "Forklift", "from": "Squeaky", "click": "left", "move": "stationary"},
-       {"type": "smoke", "slug": "back-a-site-from-outside-squeaky", "to": "Back A Site", "from": "Outside Squeaky", "click": "left", "move": "stationary"},
-       {"type": "smoke", "slug": "highway-from-truck", "to": "Highway", "from": "Truck", "click": "jump", "move": "stationary"},
-       {"type": "molly", "slug": "forklift-from-a-main", "to": "Forklift", "from": "A Main", "click": "left", "move": "running"}
-      ]
-     },
-     {
-      "name": "B",
-      "lineups": [
-       {"type": "smoke", "slug": "ct-from-sun-room", "to": "CT", "from": "Sun Room", "click": "jump-both", "move": "stationary"},
-       {"type": "smoke", "slug": "heaven-from-garbage", "to": "Heaven", "from": "Garbage", "click": "jump", "move": "stationary"},
-       {"type": "smoke", "slug": "ct-from-b-main", "to": "CT", "from": "B Main", "click": "left", "move": "running"},
-       {"type": "smoke", "slug": "heaven-from-b-main", "to": "Heaven", "from": "B Main", "click": "left", "move": "stationary"},
-       {"type": "smoke", "slug": "front-b-site-from-sun-room", "to": "Front B Site", "from": "Sun Room", "click": "left", "move": "stationary"},
-       {"type": "smoke", "slug": "b-main-from-b-halls", "to": "B Main", "from": "B Halls", "click": "left", "move": "running"},
-       {"type": "molly", "slug": "headshot-from-sun-room", "to": "Headshot", "from": "Sun Room", "click": "jump", "move": "stationary"},
-       {"type": "molly", "slug": "backsite-from-sun-room", "to": "Backsite", "from": "Sun Room", "click": "left", "move": "stationary"},
-       {"type": "molly", "slug": "newbox-from-sun-room", "to": "New Box", "from": "Sun Room", "click": "jump", "move": "stationary"}
-      ]
-     },
-     {
-      "name": "Mid",
-      "lineups": [
-       {"type": "smoke", "slug": "left-mid-from-garage", "to": "Left Mid", "from": "Garage", "click": "left", "move": "stationary"},
-       {"type": "smoke", "slug": "right-mid-from-garage", "to": "Right Mid", "from": "Garage", "click": "left", "move": "stationary"},
-       {"type": "molly", "slug": "sandbags-from-garage", "to": "Sandbags", "from": "Garage", "click": "left", "move": "stationary"}
-      ]
-     }
+    "other": [
+     {"type": "smoke", "slug": "nbk-from-outside-a-main", "click": "jump", "move": "stationary", "img": "cache-smoke-ACOsbzEdtx", "to": "NBK", "from": "Outside A Main", "a": [593, 467], "b": [368, 122]},
+     {"type": "smoke", "slug": "back-a-site-from-outside-garage", "click": "jump", "move": "stationary", "img": "cache-smoke-aZQOSRIALg", "to": "Back A Site", "from": "Outside Garage", "a": [676, 470], "b": [297, 220]},
+     {"type": "smoke", "slug": "forklift-from-a-main", "click": "left", "move": "running", "img": "cache-smoke-55kRlH53et", "to": "Forklift", "from": "A Main", "a": [478, 237], "b": [367, 230]},
+     {"type": "smoke", "slug": "forklift-from-squeaky", "click": "left", "move": "stationary", "img": "cache-smoke-mvHihqkWDa", "to": "Forklift", "from": "Squeaky", "a": [393, 87], "b": [367, 230]},
+     {"type": "smoke", "slug": "back-a-site-from-outside-squeaky", "click": "left", "move": "stationary", "img": "cache-smoke-mMK97AyqvZ", "to": "Back A Site", "from": "Outside Squeaky", "a": [600, 217], "b": [297, 220]},
+     {"type": "smoke", "slug": "highway-from-truck", "click": "jump", "move": "stationary", "img": "cache-smoke-YayxoQ4qxh", "to": "Highway", "from": "Truck", "a": [694, 414], "b": [331, 342]},
+     {"type": "molly", "slug": "forklift-from-a-main", "click": "left", "move": "running", "img": "cache-molotov-g13t86vkmg", "to": "Forklift", "from": "A Main", "a": [467, 252], "b": [434, 265]},
+     {"type": "smoke", "slug": "ct-from-sun-room", "click": "jump-both", "move": "stationary", "img": "cache-smoke-ORDvnr5ctw", "to": "CT", "from": "Sun Room", "a": [480, 936], "b": [261, 805]},
+     {"type": "smoke", "slug": "heaven-from-garbage", "click": "jump", "move": "stationary", "img": "cache-smoke-brLnKq1v6O", "to": "Heaven", "from": "Garbage", "a": [620, 636], "b": [283, 757]},
+     {"type": "smoke", "slug": "ct-from-b-main", "click": "left", "move": "running", "img": "cache-smoke-R29RAW6EHp", "to": "CT", "from": "B Main", "a": [428, 773], "b": [261, 805]},
+     {"type": "smoke", "slug": "heaven-from-b-main", "click": "left", "move": "stationary", "img": "cache-smoke-aHzkPliICo", "to": "Heaven", "from": "B Main", "a": [428, 773], "b": [283, 757]},
+     {"type": "smoke", "slug": "front-b-site-from-sun-room", "click": "left", "move": "stationary", "img": "cache-smoke-zJ91GUbvky", "to": "Front B Site", "from": "Sun Room", "a": [577, 930], "b": [365, 850]},
+     {"type": "smoke", "slug": "b-main-from-b-halls", "click": "left", "move": "running", "img": "cache-smoke-cLA5HHVtEQ", "to": "B Main", "from": "B Halls", "a": [602, 734], "b": [406, 744]},
+     {"type": "molly", "slug": "headshot-from-sun-room", "click": "jump", "move": "stationary", "img": "cache-molotov-T3MXIDeQHH", "to": "Headshot", "from": "Sun Room", "a": [559, 933], "b": [294, 861]},
+     {"type": "molly", "slug": "backsite-from-sun-room", "click": "left", "move": "stationary", "img": "cache-molotov-BGcoxAq4FX", "to": "Backsite", "from": "Sun Room", "a": [480, 936], "b": [363, 933]},
+     {"type": "molly", "slug": "newbox-from-sun-room", "click": "jump", "move": "stationary", "img": "cache-molotov-JBdUeWtGMW", "to": "New Box", "from": "Sun Room", "a": [480, 936], "b": [386, 871]},
+     {"type": "smoke", "slug": "left-mid-from-garage", "click": "left", "move": "stationary", "img": "cache-smoke-Q2aaUdfSnO", "to": "Left Mid", "from": "Garage", "a": [681, 536], "b": [415, 553]},
+     {"type": "smoke", "slug": "right-mid-from-garage", "click": "left", "move": "stationary", "img": "cache-smoke-0CRKYU9cDw", "to": "Right Mid", "from": "Garage", "a": [681, 513], "b": [415, 500]},
+     {"type": "molly", "slug": "sandbags-from-garage", "click": "left", "move": "stationary", "img": "cache-molotov-iBbtpo1PH0", "to": "Sandbags", "from": "Garage", "a": [512, 514], "b": [367, 605]}
     ]
    },
    "ct": {
     "spawnSets": [
      {
       "to": "Garage",
-      "guide": "cache-ct-instant-garage-smokes",
       "spawns": [
-       {"slug": "garage-from-ct-spawn-1", "x": -1488, "y": 707, "click": "jump-both", "move": "running"},
-       {"slug": "garage-from-ct-spawn-2", "x": -1400, "y": 707, "click": "jump-both", "move": "running"},
-       {"slug": "garage-from-ct-spawn-3", "x": -1488, "y": 875, "click": "jump-both", "move": "running"},
-       {"slug": "garage-from-ct-spawn-4", "x": -1400, "y": 875, "click": "jump-both", "move": "running"}
+       {"slug": "garage-from-ct-spawn-1", "click": "jump-both", "move": "running", "img": "cache-smoke-JkW6jPBKqe", "a": [107, 425], "b": [511, 526]},
+       {"slug": "garage-from-ct-spawn-2", "click": "jump-both", "move": "running", "img": "cache-smoke-OnpWxnVUhv", "a": [121, 425], "b": [511, 526]},
+       {"slug": "garage-from-ct-spawn-3", "click": "jump-both", "move": "running", "img": "cache-smoke-LXeM5mMuBB", "a": [107, 395], "b": [511, 526]},
+       {"slug": "garage-from-ct-spawn-4", "click": "jump-both", "move": "running", "img": "cache-smoke-n107yl6EXv", "a": [121, 395], "b": [511, 526]}
       ]
      }
     ],
     "insta": [
-     {"type": "smoke", "slug": "a-main-from-ct-spawn", "to": "A Main", "from": "CT Spawn", "click": "jump", "move": "walking"}
+     {"type": "smoke", "slug": "a-main-from-ct-spawn", "click": "jump", "move": "walking", "img": "cache-smoke-E9gJQRbXEN", "to": "A Main", "from": "CT Spawn", "a": [44, 618], "b": [451, 183]}
     ],
-    "groups": [
-     {
-      "name": "A",
-      "lineups": [
-       {"type": "smoke", "slug": "a-main-from-quad", "to": "A Main", "from": "Quad", "click": "left", "move": "stationary"},
-       {"type": "smoke", "slug": "a-main-from-truck", "to": "A Main", "from": "Truck", "click": "left", "move": "stationary"}
-      ]
-     },
-     {
-      "name": "B",
-      "lineups": [
-       {"type": "smoke", "slug": "b-main-from-heaven", "to": "B Main", "from": "Heaven", "click": "left", "move": "running"}
-      ]
-     },
-     {
-      "name": "Mid",
-      "lineups": [
-       {"type": "smoke", "slug": "garage-from-connector", "to": "Garage", "from": "Connector", "click": "left", "move": "running"},
-       {"type": "smoke", "slug": "garbage-from-connector", "to": "Garbage", "from": "Connector", "click": "jump", "move": "stationary"},
-       {"type": "molly", "slug": "boost-from-connector", "to": "Boost", "from": "Connector", "click": "jump", "move": "stationary"}
-      ]
-     }
+    "other": [
+     {"type": "smoke", "slug": "a-main-from-quad", "click": "left", "move": "stationary", "img": "cache-smoke-S08ZVVqf2I", "to": "A Main", "from": "Quad", "a": [281, 50], "b": [451, 183]},
+     {"type": "smoke", "slug": "a-main-from-truck", "click": "left", "move": "stationary", "img": "cache-smoke-B5bCYxZUEW", "to": "A Main", "from": "Truck", "a": [193, 329], "b": [451, 183]},
+     {"type": "smoke", "slug": "b-main-from-heaven", "click": "left", "move": "running", "img": "cache-smoke-jGQQKaFTMo", "to": "B Main", "from": "Heaven", "a": [294, 764], "b": [445, 796]},
+     {"type": "smoke", "slug": "garage-from-connector", "click": "left", "move": "running", "img": "cache-smoke-AnS1KivT8R", "to": "Garage", "from": "Connector", "a": [275, 583], "b": [511, 526]},
+     {"type": "smoke", "slug": "garbage-from-connector", "click": "jump", "move": "stationary", "img": "cache-smoke-cVpgfA6Qye", "to": "Garbage", "from": "Connector", "a": [309, 595], "b": [540, 690]},
+     {"type": "molly", "slug": "boost-from-connector", "click": "jump", "move": "stationary", "img": "cache-molotov-STd9RPKeUT", "to": "Boost", "from": "Connector", "a": [316, 576], "b": [529, 460]}
     ]
    }
   },
   {
    "id": "overpass",
    "name": "Overpass",
+   "radar": {"src": "https://assets.csnades.gg/overpass_game_radar_454d8227ee.webp", "w": 1274, "h": 1632},
    "t": {
     "spawnSets": [],
     "insta": [
-     {"type": "smoke", "slug": "bathroom-from-t-spawn", "to": "Bathroom", "from": "T Spawn", "click": "jump", "move": "walking"},
-     {"type": "smoke", "slug": "bridge-from-t-spawn", "to": "Bridge", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "top-connector-from-t-spawn", "to": "Top Connector", "from": "T Spawn", "click": "jump", "move": "running"}
+     {"type": "smoke", "slug": "bathroom-from-t-spawn", "click": "jump", "move": "walking", "img": "overpass-smoke-0fHKWItnNA", "to": "Bathroom", "from": "T Spawn", "a": [879, 785], "b": [328, 515]},
+     {"type": "smoke", "slug": "bridge-from-t-spawn", "click": "jump", "move": "stationary", "img": "overpass-smoke-jOpcXZNZdV", "to": "Bridge", "from": "T Spawn", "a": [879, 785], "b": [693, 372]},
+     {"type": "smoke", "slug": "top-connector-from-t-spawn", "click": "jump", "move": "running", "img": "overpass-smoke-mqAn7zsPYS", "to": "Top Connector", "from": "T Spawn", "a": [879, 841], "b": [432, 577]}
     ],
-    "groups": [
-     {
-      "name": "A",
-      "lineups": [
-       {"type": "smoke", "slug": "dumpster-from-divider-bench", "to": "Dumpster", "from": "Divider Bench", "click": "left", "move": "stationary"},
-       {"type": "smoke", "slug": "truck-from-divider-bench", "to": "Truck", "from": "Divider Bench", "click": "left", "move": "stationary"},
-       {"type": "smoke", "slug": "mid-a-site-from-divider-bench", "to": "Mid A Site", "from": "Divider Bench", "click": "left", "move": "stationary"}
-      ]
-     },
-     {
-      "name": "B",
-      "lineups": [
-       {"type": "smoke", "slug": "heaven-from-water", "to": "Heaven", "from": "Water", "click": "left", "move": "stationary"},
-       {"type": "smoke", "slug": "barrels-from-short-tunnel", "to": "Barrels", "from": "Short Tunnel", "click": "left", "move": "stationary"},
-       {"type": "smoke", "slug": "pit-from-water", "to": "Pit", "from": "Water", "click": "left", "move": "stationary"},
-       {"type": "molly", "slug": "barrels-from-water-b", "to": "Barrels", "from": "Water", "click": "jump", "move": "stationary"}
-      ]
-     },
-     {
-      "name": "Mid",
-      "lineups": [
-       {"type": "smoke", "slug": "bathroom-from-fountain", "to": "Bathroom", "from": "Fountain", "click": "left", "move": "stationary"}
-      ]
-     }
+    "other": [
+     {"type": "smoke", "slug": "dumpster-from-divider-bench", "click": "left", "move": "stationary", "img": "overpass-smoke-x4raBj1eU8", "to": "Dumpster", "from": "Divider Bench", "a": [407, 472], "b": [514, 151]},
+     {"type": "smoke", "slug": "truck-from-divider-bench", "click": "left", "move": "stationary", "img": "overpass-smoke-CPVEFs8irq", "to": "Truck", "from": "Divider Bench", "a": [407, 472], "b": [451, 235]},
+     {"type": "smoke", "slug": "mid-a-site-from-divider-bench", "click": "left", "move": "stationary", "img": "overpass-smoke-OES5ZH9MMl", "to": "Mid A Site", "from": "Divider Bench", "a": [407, 472], "b": [414, 209]},
+     {"type": "smoke", "slug": "heaven-from-water", "click": "left", "move": "stationary", "img": "overpass-smoke-EaPPLs012T", "to": "Heaven", "from": "Water", "a": [599, 471], "b": [561, 234]},
+     {"type": "smoke", "slug": "barrels-from-short-tunnel", "click": "left", "move": "stationary", "img": "overpass-smoke-NNVnTxgCrM", "to": "Barrels", "from": "Short Tunnel", "a": [823, 543], "b": [783, 291]},
+     {"type": "smoke", "slug": "pit-from-water", "click": "left", "move": "stationary", "img": "overpass-smoke-YsNXaYkg5B", "to": "Pit", "from": "Water", "a": [599, 471], "b": [702, 265]},
+     {"type": "molly", "slug": "barrels-from-water-b", "click": "jump", "move": "stationary", "img": "overpass-molotov-cvR02SLPH3", "to": "Barrels", "from": "Water", "a": [601, 475], "b": [775, 251]},
+     {"type": "smoke", "slug": "bathroom-from-fountain", "click": "left", "move": "stationary", "img": "overpass-smoke-zdTwxsOdgk", "to": "Bathroom", "from": "Fountain", "a": [407, 750], "b": [328, 515]}
     ]
    },
    "ct": {
     "spawnSets": [],
     "insta": [
-     {"type": "smoke", "slug": "monster-from-ct-spawn", "to": "Monster", "from": "CT Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "water-tunnel-from-ct-spawn", "to": "Water Tunnel", "from": "CT Spawn", "click": "jump", "move": "stationary"}
+     {"type": "smoke", "slug": "monster-from-ct-spawn", "click": "jump", "move": "stationary", "img": "overpass-smoke-llf0aMz8eZ", "to": "Monster", "from": "CT Spawn", "a": [468, 146], "b": [855, 455]},
+     {"type": "smoke", "slug": "water-tunnel-from-ct-spawn", "click": "jump", "move": "stationary", "img": "overpass-smoke-TpxNFOByEg", "to": "Water Tunnel", "from": "CT Spawn", "a": [468, 146], "b": [698, 513]}
     ],
-    "groups": [
-     {
-      "name": "A",
-      "lineups": [
-       {"type": "smoke", "slug": "fountain-from-bathroom", "to": "Fountain", "from": "Bathroom", "click": "left", "move": "running"},
-       {"type": "smoke", "slug": "t-ramp-from-a-main", "to": "T Ramp", "from": "A Main", "click": "jump", "move": "stationary"}
-      ]
-     },
-     {
-      "name": "B",
-      "lineups": [
-       {"type": "molly", "slug": "water-from-b-entry", "to": "Water", "from": "B Entry", "click": "left", "move": "stationary"},
-       {"type": "molly", "slug": "b-site-from-lower", "to": "B Site", "from": "Lower B", "click": "left", "move": "crouched"}
-      ]
-     }
+    "other": [
+     {"type": "smoke", "slug": "fountain-from-bathroom", "click": "left", "move": "running", "img": "overpass-smoke-yCiIfqviS2", "to": "Fountain", "from": "Bathroom", "a": [361, 504], "b": [323, 649]},
+     {"type": "smoke", "slug": "t-ramp-from-a-main", "click": "jump", "move": "stationary", "img": "overpass-smoke-eCO7Vtzsti", "to": "T Ramp", "from": "A Main", "a": [404, 306], "b": [509, 774]},
+     {"type": "molly", "slug": "water-from-b-entry", "click": "left", "move": "stationary", "img": "overpass-molotov-2X1Un44QM8", "to": "Water", "from": "B Entry", "a": [494, 301], "b": [688, 513]},
+     {"type": "molly", "slug": "b-site-from-lower", "click": "left", "move": "crouched", "img": "overpass-molotov-UjklTXK031", "to": "B Site", "from": "Lower B", "a": [478, 298], "b": [697, 316]}
     ]
    }
   }
