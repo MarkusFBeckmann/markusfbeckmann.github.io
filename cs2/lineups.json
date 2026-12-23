@@ -40,7 +40,19 @@
      {"type": "smoke", "slug": "right-arch-from-back-alley", "click": "left", "move": "stationary", "img": "mirage-smoke-MR4TqzEwYg", "to": "Right Arch", "from": "Back Alley", "a": [508, 105], "b": [295, 147]},
      {"type": "molly", "slug": "van-from-b-apts", "click": "left", "move": "running", "img": "mirage-molotov-vDmQZouxb7", "to": "Van", "from": "B Apts", "a": [395, 90], "b": [134, 66]},
      {"type": "smoke", "slug": "bottom-connector-from-apts-ramp", "click": "jump", "move": "stationary", "img": "mirage-smoke-gb1XEv9QbE", "to": "Bottom Connector", "from": "Apts Ramp", "a": [903, 96], "b": [486, 509]},
-     {"type": "molly", "slug": "window-from-top-mid-boxes", "click": "left", "move": "running", "img": "mirage-molotov-Ss3bxBr2bu", "to": "Window", "from": "Top Mid Boxes", "a": [738, 450], "b": [366, 440]}
+     {"type": "molly", "slug": "window-from-top-mid-boxes", "click": "left", "move": "running", "img": "mirage-molotov-Ss3bxBr2bu", "to": "Window", "from": "Top Mid Boxes", "a": [738, 450], "b": [366, 440]},
+     {"type": "flash", "slug": "b-site-from-back-alley", "click": "jump", "move": "running", "img": "mirage-flashbang-KBVOguqRaI", "to": "B Site", "from": "Back Alley", "a": [583, 120], "b": [249, 156]},
+     {"type": "flash", "slug": "b-site-from-back-apts", "click": "left", "move": "running", "img": "mirage-flashbang-4eQvQjgKMY", "to": "B Site", "from": "Back Apts", "a": [396, 98], "b": [254, 113]},
+     {"type": "flash", "slug": "b-site-from-apts", "click": "left", "move": "stationary", "img": "mirage-flashbang-bTqKSd1Y7e", "to": "B Site", "from": "Apts", "a": [312, 94], "b": [254, 113]},
+     {"type": "flash", "slug": "a-ramp-from-a-ramp", "click": "left", "move": "stationary", "img": "mirage-flashbang-xMEDBlgTNj", "to": "A Ramp", "from": "A Ramp", "a": [844, 553], "b": [665, 682]},
+     {"type": "flash", "slug": "balcony-from-palace", "click": "left", "move": "stationary", "img": "mirage-flashbang-P0Tq9UObMI", "to": "Balcony", "from": "Palace", "a": [727, 849], "b": [646, 852]},
+     {"type": "flash", "slug": "connector-from-top-mid-boxes", "click": "left", "move": "stationary", "img": "mirage-flashbang-cHsD4mVZQV", "to": "Connector", "from": "Top Mid Boxes", "a": [730, 459], "b": [488, 491]},
+     {"type": "flash", "slug": "mid-from-outside-t-apts", "click": "jump", "move": "stationary", "img": "mirage-flashbang-Ddqz27USlF", "to": "Mid", "from": "Outside T Apts", "a": [756, 111], "b": [613, 373]},
+     {"type": "flash", "slug": "underpass-from-back-alley-stairs", "click": "right", "move": "walking", "img": "mirage-flashbang-5xHexgp9TP", "to": "Underpass", "from": "Back Alley Stairs", "a": [531, 161], "b": [420, 153]},
+     {"type": "flash", "slug": "window-from-top-mid-boxes", "click": "left", "move": "running", "img": "mirage-flashbang-MvaMZHo60D", "to": "Window", "from": "Top Mid Boxes", "a": [740, 441], "b": [365, 444]},
+     {"type": "flash", "slug": "b-short-from-catwalk", "click": "left", "move": "running", "img": "mirage-flashbang-wwK0j3NQA5", "to": "B Short", "from": "Catwalk", "a": [552, 372], "b": [456, 252]},
+     {"type": "flash", "slug": "a-ramp-from-t-spawn", "click": "jump", "move": "running", "img": "mirage-flashbang-eCFe2nCBck", "to": "A Ramp", "from": "T Spawn", "a": [972, 510], "b": [665, 682]},
+     {"type": "flash", "slug": "underpass-from-connector", "click": "both", "move": "stationary", "img": "mirage-flashbang-FC2Nw5F8R2", "to": "Underpass", "from": "Connector", "a": [500, 518], "b": [406, 394]}
     ]
    },
    "ct": {
@@ -56,7 +68,14 @@
      {"type": "smoke", "slug": "back-apts-from-b-site", "click": "jump", "move": "running", "img": "mirage-smoke-gZA9I2y25z", "to": "Back Apts", "from": "B Site", "a": [115, 121], "b": [420, 120]},
      {"type": "molly", "slug": "b-apts-from-b-site", "click": "left", "move": "stationary", "img": "mirage-molotov-m50JGuV379", "to": "B Apts", "from": "B Site", "a": [160, 154], "b": [306, 74]},
      {"type": "smoke", "slug": "catwalk-from-b-short", "click": "left", "move": "stationary", "img": "mirage-smoke-EcLXg7YIUo", "to": "Catwalk", "from": "B Short", "a": [389, 195], "b": [511, 380]},
-     {"type": "molly", "slug": "top-mid-boxes-from-window-blind", "click": "left", "move": "running", "img": "mirage-molotov-CW6iMDLwWM", "to": "Top Mid Boxes", "from": "Window", "a": [352, 455], "b": [744, 450]}
+     {"type": "molly", "slug": "top-mid-boxes-from-window-blind", "click": "left", "move": "running", "img": "mirage-molotov-CW6iMDLwWM", "to": "Top Mid Boxes", "from": "Window", "a": [352, 455], "b": [744, 450]},
+     {"type": "flash", "slug": "mid-from-b-short", "click": "left", "move": "stationary", "img": "mirage-flashbang-mwvPZhhegV", "to": "Mid", "from": "B Short", "a": [424, 243], "b": [484, 371]},
+     {"type": "flash", "slug": "tetris-from-under-balcony", "click": "jump", "move": "stationary", "img": "mirage-flashbang-L9E11Vay0O", "to": "Tetris", "from": "Under Balcony", "a": [676, 792], "b": [635, 726]},
+     {"type": "flash", "slug": "a-ramp-from-jungle", "click": "left", "move": "walking", "img": "mirage-flashbang-tvqlMSnsX4", "to": "A Ramp", "from": "Jungle", "a": [407, 679], "b": [717, 697]},
+     {"type": "flash", "slug": "mid-window-from-jungle", "click": "left", "move": "stationary", "img": "mirage-flashbang-fIl9Flydas", "to": "Mid Window", "from": "Jungle", "a": [350, 519], "b": [387, 455]},
+     {"type": "flash", "slug": "stairs-from-stairs", "click": "jump", "move": "stationary", "img": "mirage-flashbang-zVUPtFxwSz", "to": "Stairs", "from": "Stairs", "a": [524, 625], "b": [525, 693]},
+     {"type": "flash", "slug": "top-mid-from-triple", "click": "jump", "move": "running", "img": "mirage-flashbang-PJ2w6dA0vs", "to": "Top Mid", "from": "Triple", "a": [474, 875], "b": [636, 502]},
+     {"type": "flash", "slug": "underpass-from-connector", "click": "both", "move": "stationary", "img": "mirage-flashbang-FC2Nw5F8R2", "to": "Underpass", "from": "Connector", "a": [500, 518], "b": [406, 394]}
     ]
    }
   },
@@ -87,7 +106,19 @@
      {"type": "smoke", "slug": "ct-spawn-from-xbox", "click": "left", "move": "stationary", "img": "dust2-smoke-XMJVOfP5Ca", "to": "CT Spawn", "from": "XBox", "a": [485, 417], "b": [500, 239]},
      {"type": "smoke", "slug": "ct-spawn-boost-from-xbox", "click": "jump", "move": "stationary", "img": "dust2-smoke-IkLU41rFxM", "to": "CT Spawn Boost", "from": "XBox", "a": [485, 417], "b": [500, 239]},
      {"type": "molly", "slug": "mid-doors-from-lower-tunnels", "click": "left", "move": "running", "img": "dust2-molotov-Bsq3la3Gmy", "to": "Mid Doors", "from": "Lower Tunnels", "a": [368, 420], "b": [451, 326]},
-     {"type": "molly", "slug": "short-from-lower-tunnel", "click": "jump", "move": "stationary", "img": "dust2-molotov-OgigK61NYl", "to": "Short", "from": "Lower Tunnels", "a": [424, 409], "b": [640, 381]}
+     {"type": "molly", "slug": "short-from-lower-tunnel", "click": "jump", "move": "stationary", "img": "dust2-molotov-OgigK61NYl", "to": "Short", "from": "Lower Tunnels", "a": [424, 409], "b": [640, 381]},
+     {"type": "flash", "slug": "b-site-from-upper-tunnels", "click": "jump", "move": "stationary", "img": "dust2-flashbang-xsMpaKKGvB", "to": "B Site", "from": "Upper Tunnels", "a": [161, 513], "b": [73, 301]},
+     {"type": "flash", "slug": "b-site-from-upper-tunnels-b", "click": "left", "move": "running", "img": "dust2-flashbang-la4c2Ujuhf", "to": "B Site", "from": "Upper Tunnels", "a": [130, 479], "b": [73, 301]},
+     {"type": "flash", "slug": "a-site-from-a-short", "click": "jump", "move": "stationary", "img": "dust2-flashbang-1H3gN2pWsa", "to": "A Site", "from": "A Short", "a": [607, 377], "b": [726, 225]},
+     {"type": "flash", "slug": "a-long-from-long-doors", "click": "left", "move": "stationary", "img": "dust2-flashbang-drgtAQpIBn", "to": "A Long", "from": "Long Doors", "a": [728, 595], "b": [716, 532]},
+     {"type": "flash", "slug": "short-from-catwalk", "click": "jump", "move": "running", "img": "dust2-flashbang-WZHm8M4lDM", "to": "Short", "from": "Catwalk", "a": [508, 497], "b": [624, 391]},
+     {"type": "flash", "slug": "a-long-from-outside-long", "click": "jump", "move": "stationary", "img": "dust2-flashbang-fxo3zoHNk1", "to": "A Long", "from": "Outside Long", "a": [634, 804], "b": [802, 637]},
+     {"type": "flash", "slug": "short-from-lower-tunnels", "click": "jump", "move": "stationary", "img": "dust2-flashbang-nfvsRi9mZy", "to": "Short", "from": "Lower Tunnels", "a": [423, 408], "b": [637, 346]},
+     {"type": "flash", "slug": "fence-from-upper-tunnels", "click": "left", "move": "running", "img": "dust2-flashbang-Vy77dPZOzC", "to": "Fence", "from": "Upper Tunnels", "a": [97, 429], "b": [30, 185]},
+     {"type": "flash", "slug": "mid-doors-from-xbox", "click": "left", "move": "stationary", "img": "dust2-flashbang-zEshp8bhmP", "to": "Mid Doors", "from": "XBox", "a": [485, 416], "b": [447, 346]},
+     {"type": "flash", "slug": "pit-from-long-doors", "click": "left", "move": "stationary", "img": "dust2-flashbang-sjvsIYy5Au", "to": "Pit", "from": "Long Doors", "a": [673, 534], "b": [867, 547]},
+     {"type": "flash", "slug": "a-site-from-short", "click": "left", "move": "stationary", "img": "dust2-flashbang-RjWY4iDvQy", "to": "A Site", "from": "Short", "a": [668, 283], "b": [606, 143]},
+     {"type": "flash", "slug": "long-doors-from-outside-long", "click": "left", "move": "crouched", "img": "dust2-flashbang-Tvnq9LcQJl", "to": "Long Doors", "from": "Outside Long", "a": [708, 759], "b": [716, 532]}
     ]
    },
    "ct": {
@@ -102,7 +133,14 @@
      {"type": "molly", "slug": "a-site-from-ct-spawn", "click": "left", "move": "stationary", "img": "dust2-molotov-flRAehR8VZ", "to": "A Site", "from": "CT Spawn", "a": [675, 255], "b": [823, 167]},
      {"type": "smoke", "slug": "b-tunnels-from-ct-mid", "click": "jump", "move": "walking", "img": "dust2-smoke-6dZH5zTBd9", "to": "B Tunnels", "from": "CT Mid", "a": [465, 176], "b": [74, 321]},
      {"type": "molly", "slug": "under-b-window-from-scaffolding", "click": "jump", "move": "stationary", "img": "dust2-molotov-LqvfCjoIgj", "to": "Under B Window", "from": "Scaffolding", "a": [243, 142], "b": [194, 104]},
-     {"type": "smoke", "slug": "bottom-mid-from-ct-mid", "click": "left", "move": "stationary", "img": "dust2-smoke-MrTSxptCeA", "to": "Bottom Mid", "from": "CT Mid", "a": [465, 176], "b": [457, 443]}
+     {"type": "smoke", "slug": "bottom-mid-from-ct-mid", "click": "left", "move": "stationary", "img": "dust2-smoke-MrTSxptCeA", "to": "Bottom Mid", "from": "CT Mid", "a": [465, 176], "b": [457, 443]},
+     {"type": "flash", "slug": "b-site-from-ct-mid", "click": "left", "move": "stationary", "img": "dust2-flashbang-hvcI73urxV", "to": "B Site", "from": "CT Mid", "a": [411, 255], "b": [198, 228]},
+     {"type": "flash", "slug": "bottom-mid-from-ct-mid", "click": "left", "move": "walking", "img": "dust2-flashbang-BonRi7C4NT", "to": "Bottom Mid", "from": "CT Mid", "a": [380, 225], "b": [451, 379]},
+     {"type": "flash", "slug": "long-doors-from-long-corner", "click": "left", "move": "stationary", "img": "dust2-flashbang-v3JlOnAaKJ", "to": "Long Doors", "from": "Long Corner", "a": [862, 423], "b": [862, 473]},
+     {"type": "flash", "slug": "a-site-from-ct-spawn", "click": "left", "move": "stationary", "img": "dust2-flashbang-e1cTNrW5F0", "to": "A Site", "from": "CT Spawn", "a": [663, 199], "b": [792, 260]},
+     {"type": "flash", "slug": "a-long-from-ct-cross", "click": "left", "move": "running", "img": "dust2-flashbang-zGlAo2SYvZ", "to": "A Long", "from": "CT Cross", "a": [800, 260], "b": [871, 260]},
+     {"type": "flash", "slug": "short-from-short", "click": "left", "move": "stationary", "img": "dust2-flashbang-uPDfUA9aOK", "to": "Short", "from": "Short", "a": [613, 174], "b": [624, 391]},
+     {"type": "flash", "slug": "long-doors-from-ct-cross", "click": "left", "move": "stationary", "img": "dust2-flashbang-QdybwmCUCl", "to": "Long Doors", "from": "CT Cross", "a": [845, 256], "b": [862, 473]}
     ]
    }
   },
@@ -129,7 +167,12 @@
      {"type": "molly", "slug": "oranges-from-car", "click": "left", "move": "stationary", "img": "inferno-molotov-UuliLgImkv", "to": "Oranges", "from": "Car", "a": [505, 371], "b": [488, 265]},
      {"type": "smoke", "slug": "boiler-from-alt-mid", "click": "left", "move": "stationary", "img": "inferno-smoke-M8clAgezGq", "to": "Boiler", "from": "Alt Mid", "a": [562, 758], "b": [707, 740]},
      {"type": "smoke", "slug": "arches-from-mid", "click": "jump", "move": "running", "img": "inferno-smoke-5qWZ8MUYZh", "to": "Arches", "from": "Mid", "a": [585, 654], "b": [714, 591]},
-     {"type": "molly", "slug": "quad-from-top-mid", "click": "left", "move": "running", "img": "inferno-molotov-T6cGtdwJ5q", "to": "Quad", "from": "Top Mid", "a": [650, 683], "b": [716, 812]}
+     {"type": "molly", "slug": "quad-from-top-mid", "click": "left", "move": "running", "img": "inferno-molotov-T6cGtdwJ5q", "to": "Quad", "from": "Top Mid", "a": [650, 683], "b": [716, 812]},
+     {"type": "flash", "slug": "top-mid-from-underpass", "click": "left", "move": "stationary", "img": "inferno-flashbang-DbbgaLj8Fy", "to": "Top Mid", "from": "Underpass", "a": [468, 677], "b": [691, 702]},
+     {"type": "flash", "slug": "balcony-from-apts", "click": "left", "move": "stationary", "img": "inferno-flashbang-pEiJokiX7m", "to": "Balcony", "from": "Apts", "a": [763, 895], "b": [856, 913]},
+     {"type": "flash", "slug": "banana-from-t-spawn", "click": "jump", "move": "stationary", "img": "inferno-flashbang-oTBicgHKcG", "to": "Banana", "from": "T Spawn", "a": [261, 704], "b": [419, 594]},
+     {"type": "flash", "slug": "boiler-from-apts", "click": "left", "move": "stationary", "img": "inferno-flashbang-4PVJrjNYQo", "to": "Boiler", "from": "Apts", "a": [680, 780], "b": [695, 743]},
+     {"type": "flash", "slug": "arches-from-safe-plant", "click": "left", "move": "crouched", "img": "inferno-flashbang-QUzqW1GaVB", "to": "Arches", "from": "Safe Plant", "a": [799, 771], "b": [859, 566]}
     ]
    },
    "ct": {
@@ -156,7 +199,11 @@
      {"type": "smoke", "slug": "front-graveyard-from-arch", "click": "jump-both", "move": "stationary", "img": "inferno-smoke-cNz4v6tVZQ", "to": "Front Graveyard", "from": "Arch", "a": [823, 542], "b": [902, 751]},
      {"type": "smoke", "slug": "b-entrance-from-ct", "click": "left", "move": "stationary", "img": "inferno-smoke-xW7r3rJT5R", "to": "B Entrance", "from": "CT", "a": [714, 156], "b": [571, 291]},
      {"type": "molly", "slug": "new-box-from-ct", "click": "left", "move": "running", "img": "inferno-molotov-CNovcLQrNr", "to": "New Box", "from": "CT", "a": [689, 235], "b": [410, 236]},
-     {"type": "molly", "slug": "banana-from-top-banana", "click": "left", "move": "running", "img": "inferno-molotov-MlqSqIhKzZ", "to": "Banana", "from": "Top Banana", "a": [560, 358], "b": [440, 529]}
+     {"type": "molly", "slug": "banana-from-top-banana", "click": "left", "move": "running", "img": "inferno-molotov-MlqSqIhKzZ", "to": "Banana", "from": "Top Banana", "a": [560, 358], "b": [440, 529]},
+     {"type": "flash", "slug": "top-banana-from-ct", "click": "left", "move": "stationary", "img": "inferno-flashbang-WKlPfFPtJo", "to": "Top Banana", "from": "CT", "a": [654, 203], "b": [494, 331]},
+     {"type": "flash", "slug": "banana-from-front-sandbags", "click": "left", "move": "stationary", "img": "inferno-flashbang-3hQF2KmW6X", "to": "Banana", "from": "Front Sandbags", "a": [537, 404], "b": [471, 416]},
+     {"type": "flash", "slug": "b-entrance-from-ct", "click": "left", "move": "stationary", "img": "inferno-flashbang-4Ix0wGm24R", "to": "B Entrance", "from": "CT", "a": [691, 235], "b": [582, 231]},
+     {"type": "flash", "slug": "short-from-pit", "click": "left", "move": "stationary", "img": "inferno-flashbang-mFpDfFG9me", "to": "Short", "from": "Pit", "a": [934, 862], "b": [724, 782]}
     ]
    }
   },
@@ -194,7 +241,14 @@
      {"type": "smoke", "slug": "b-alley-from-ruins", "click": "jump", "move": "stationary", "img": "ancient-smoke-8Crp5Fa7w0", "to": "B Alley", "from": "Ruins", "a": [916, 744], "b": [778, 319]},
      {"type": "molly", "slug": "wood-from-b-door", "click": "left", "move": "stationary", "img": "ancient-molotov-PvGJh1kYQe", "to": "Wood", "from": "B Door", "a": [901, 622], "b": [785, 479]},
      {"type": "molly", "slug": "pillar-from-b-doors", "click": "left", "move": "stationary", "img": "ancient-molotov-9FXNcZMXpS", "to": "Pillar", "from": "B Doors", "a": [901, 622], "b": [783, 388]},
-     {"type": "smoke", "slug": "donut-from-t-mid", "click": "left", "move": "stationary", "img": "ancient-smoke-4RX6fnru6x", "to": "Donut", "from": "T Mid", "a": [336, 672], "b": [371, 453]}
+     {"type": "smoke", "slug": "donut-from-t-mid", "click": "left", "move": "stationary", "img": "ancient-smoke-4RX6fnru6x", "to": "Donut", "from": "T Mid", "a": [336, 672], "b": [371, 453]},
+     {"type": "flash", "slug": "b-site-from-vent", "click": "jump-right", "move": "stationary", "img": "ancient-flashbang-tM7P2fmmUS", "to": "B Site", "from": "Vent", "a": [710, 488], "b": [782, 481]},
+     {"type": "flash", "slug": "mid-from-t-mid", "click": "left", "move": "stationary", "img": "ancient-flashbang-iBj71pjghV", "to": "Mid", "from": "T Mid", "a": [311, 654], "b": [474, 521]},
+     {"type": "flash", "slug": "b-pillar-from-b-doors", "click": "jump", "move": "stationary", "img": "ancient-flashbang-yrBpEco9Zb", "to": "B Pillar", "from": "B Doors", "a": [900, 624], "b": [785, 406]},
+     {"type": "flash", "slug": "jaguar-from-catwalk", "click": "left", "move": "stationary", "img": "ancient-flashbang-wifmAYdOQj", "to": "Jaguar", "from": "Catwalk", "a": [701, 583], "b": [664, 551]},
+     {"type": "flash", "slug": "a-site-from-a-main", "click": "left", "move": "crouched", "img": "ancient-flashbang-JkGrag9qfy", "to": "A Site", "from": "A Main", "a": [71, 519], "b": [107, 334]},
+     {"type": "flash", "slug": "b-site-from-ruins-box", "click": "jump", "move": "stationary", "img": "ancient-flashbang-qdG1w1Chub", "to": "B Site", "from": "Ruins Box", "a": [894, 717], "b": [897, 486]},
+     {"type": "flash", "slug": "mid-from-t-spawn", "click": "jump", "move": "stationary", "img": "ancient-flashbang-hs3iqxh2KC", "to": "Mid", "from": "T Spawn", "a": [434, 854], "b": [474, 609]}
     ]
    },
    "ct": {
@@ -235,7 +289,14 @@
      {"type": "smoke", "slug": "t-upper-from-b-site", "click": "left", "move": "walking", "img": "ancient-smoke-6XV43iP8Ov", "to": "T Upper", "from": "B Site", "a": [798, 331], "b": [749, 602]},
      {"type": "molly", "slug": "lower-catwalk-from-b-entry", "click": "jump", "move": "running", "img": "ancient-molotov-0nvGvhBinm", "to": "Lower Catwalk", "from": "B Entry", "a": [769, 255], "b": [860, 587]},
      {"type": "smoke", "slug": "elbow-from-top-mid", "click": "left", "move": "stationary", "img": "ancient-smoke-8lGFrrndCd", "to": "Elbow", "from": "Top Mid", "a": [504, 343], "b": [379, 585]},
-     {"type": "molly", "slug": "elbow-from-top-mid", "click": "jump", "move": "stationary", "img": "ancient-molotov-lTsgPwzQK4", "to": "Elbow", "from": "Top Mid", "a": [498, 375], "b": [350, 593]}
+     {"type": "molly", "slug": "elbow-from-top-mid", "click": "jump", "move": "stationary", "img": "ancient-molotov-lTsgPwzQK4", "to": "Elbow", "from": "Top Mid", "a": [498, 375], "b": [350, 593]},
+     {"type": "flash", "slug": "donut-from-donut", "click": "left", "move": "stationary", "img": "ancient-flashbang-JqaBShsi0M", "to": "Donut", "from": "Donut", "a": [243, 447], "b": [318, 448]},
+     {"type": "flash", "slug": "catwalk-from-jaguar", "click": "both", "move": "stationary", "img": "ancient-flashbang-Xlcd9EZcP3", "to": "Catwalk", "from": "Jaguar", "a": [742, 513], "b": [664, 600]},
+     {"type": "flash", "slug": "b-ramp-from-cave", "click": "left", "move": "stationary", "img": "ancient-flashbang-2KIRXvF5E1", "to": "B Ramp", "from": "Cave", "a": [699, 441], "b": [919, 464]},
+     {"type": "flash", "slug": "cat-from-donut", "click": "left", "move": "stationary", "img": "ancient-flashbang-gqL5sX043W", "to": "Cat", "from": "Donut", "a": [418, 472], "b": [571, 589]},
+     {"type": "flash", "slug": "mid-from-wood", "click": "jump", "move": "crouched", "img": "ancient-flashbang-UEyejeAiWX", "to": "Mid", "from": "Wood", "a": [794, 488], "b": [548, 473]},
+     {"type": "flash", "slug": "catwalk-from-jaguar-b", "click": "jump-right", "move": "stationary", "img": "ancient-flashbang-CyL9y1UwXa", "to": "Catwalk", "from": "Jaguar", "a": [642, 563], "b": [664, 600]},
+     {"type": "flash", "slug": "b-ramp-from-cave-b", "click": "left", "move": "stationary", "img": "ancient-flashbang-dAEUHexFf3", "to": "B Ramp", "from": "Cave", "a": [710, 488], "b": [919, 464]}
     ]
    }
   },
@@ -281,7 +342,13 @@
      {"type": "smoke", "slug": "b-site-from-ruins", "click": "jump", "move": "stationary", "img": "anubis-smoke-lhSKBRkXS1", "to": "B Site", "from": "Ruins", "a": [275, 694], "b": [277, 482]},
      {"type": "molly", "slug": "b-pillar-from-ruins-b", "click": "jump", "move": "stationary", "img": "anubis-molotov-Q7MyO6eFxS", "to": "B Pillar", "from": "Ruins", "a": [323, 638], "b": [314, 570]},
      {"type": "molly", "slug": "backsite-from-ebox", "click": "jump", "move": "running", "img": "anubis-molotov-364veKPW8Z", "to": "Backsite", "from": "EBox", "a": [403, 573], "b": [390, 516]},
-     {"type": "molly", "slug": "mid-doors-from-bridge", "click": "left", "move": "stationary", "img": "anubis-molotov-uuNskeXquK", "to": "Mid Doors", "from": "Bridge", "a": [477, 653], "b": [572, 529]}
+     {"type": "molly", "slug": "mid-doors-from-bridge", "click": "left", "move": "stationary", "img": "anubis-molotov-uuNskeXquK", "to": "Mid Doors", "from": "Bridge", "a": [477, 653], "b": [572, 529]},
+     {"type": "flash", "slug": "a-main-from-water", "click": "left", "move": "stationary", "img": "anubis-flashbang-TsN99mJyZ3", "to": "A Main", "from": "Water", "a": [666, 560], "b": [832, 453]},
+     {"type": "flash", "slug": "bridge-from-ruins", "click": "jump", "move": "stationary", "img": "anubis-flashbang-XTGPr4HM1o", "to": "Bridge", "from": "Ruins", "a": [382, 769], "b": [494, 599]},
+     {"type": "flash", "slug": "a-site-from-water", "click": "jump", "move": "stationary", "img": "anubis-flashbang-8KStAVU76C", "to": "A Site", "from": "Water", "a": [690, 481], "b": [773, 317]},
+     {"type": "flash", "slug": "b-site-from-ruins", "click": "left", "move": "stationary", "img": "anubis-flashbang-7tUUJ7tcuY", "to": "B Site", "from": "Ruins", "a": [322, 675], "b": [266, 560]},
+     {"type": "flash", "slug": "canals-from-t-mid", "click": "left", "move": "stationary", "img": "anubis-flashbang-Z4BvNaWprz", "to": "Canals", "from": "T Mid", "a": [467, 677], "b": [540, 604]},
+     {"type": "flash", "slug": "b-site-from-ruins-b", "click": "jump", "move": "stationary", "img": "anubis-flashbang-7Bn2gt5tLQ", "to": "B Site", "from": "Ruins", "a": [320, 711], "b": [260, 535]}
     ]
    },
    "ct": {
@@ -295,7 +362,11 @@
     "other": [
      {"type": "molly", "slug": "backsite-from-temple", "click": "left", "move": "running", "img": "anubis-molotov-CPtEsJWBVC", "to": "Backsite", "from": "Temple", "a": [397, 402], "b": [387, 471]},
      {"type": "molly", "slug": "b-default-from-sniper", "click": "left", "move": "stationary", "img": "anubis-molotov-ut2lTA4iP7", "to": "B Default", "from": "Sniper", "a": [299, 292], "b": [291, 518]},
-     {"type": "smoke", "slug": "bridge-from-mid", "click": "left", "move": "stationary", "img": "anubis-smoke-YJNUQ1gNxc", "to": "Bridge", "from": "Mid", "a": [546, 440], "b": [497, 623]}
+     {"type": "smoke", "slug": "bridge-from-mid", "click": "left", "move": "stationary", "img": "anubis-smoke-YJNUQ1gNxc", "to": "Bridge", "from": "Mid", "a": [546, 440], "b": [497, 623]},
+     {"type": "flash", "slug": "a-main-from-connector", "click": "left", "move": "walking", "img": "anubis-flashbang-UwM1VJva8I", "to": "A Main", "from": "Connector", "a": [658, 381], "b": [821, 307]},
+     {"type": "flash", "slug": "water-from-heaven", "click": "left", "move": "stationary", "img": "anubis-flashbang-YH8UBgnccd", "to": "Water", "from": "Heaven", "a": [667, 274], "b": [690, 453]},
+     {"type": "flash", "slug": "bridge-from-connector", "click": "jump", "move": "stationary", "img": "anubis-flashbang-BH8dveFz2t", "to": "Bridge", "from": "Connector", "a": [598, 398], "b": [498, 563]},
+     {"type": "flash", "slug": "b-long-from-ct", "click": "jump", "move": "stationary", "img": "anubis-flashbang-DZmlpbPcuJ", "to": "B Long", "from": "CT", "a": [301, 391], "b": [205, 574]}
     ]
    }
   },
@@ -319,7 +390,14 @@
      {"type": "molly", "slug": "hut-roof-from-silo", "click": "left", "move": "stationary", "img": "nuke-molotov-eHZ28JYnl1", "to": "Hut Roof", "from": "Silo", "a": [455, 692], "b": [523, 572]},
      {"type": "smoke", "slug": "ramp-from-trophy-b", "click": "left", "move": "running", "img": "nuke-smoke-PAOl9mzPQl", "to": "Ramp", "from": "Trophy", "a": [502, 391], "b": [533, 270]},
      {"type": "smoke", "slug": "secret-far-from-outside-t-spawn", "click": "jump", "move": "stationary", "img": "nuke-smoke-faS2qYaA3o", "to": "Secret (langt væk)", "from": "Outside T Spawn", "a": [357, 647], "b": [628, 893]},
-     {"type": "smoke", "slug": "garage-from-outside-t-spawn", "click": "jump", "move": "stationary", "img": "nuke-smoke-0qZP5UcuWj", "to": "Garage", "from": "Outside T Spawn", "a": [331, 559], "b": [661, 805]}
+     {"type": "smoke", "slug": "garage-from-outside-t-spawn", "click": "jump", "move": "stationary", "img": "nuke-smoke-0qZP5UcuWj", "to": "Garage", "from": "Outside T Spawn", "a": [331, 559], "b": [661, 805]},
+     {"type": "flash", "slug": "ramp-from-trophy", "click": "left", "move": "running", "img": "nuke-flashbang-fmO2wSpha8", "to": "Ramp", "from": "Trophy", "a": [502, 393], "b": [524, 272]},
+     {"type": "flash", "slug": "hut-from-lobby-a", "click": "left", "move": "running", "img": "nuke-flashbang-76fv0beqvt", "to": "Hut", "from": "Lobby", "a": [482, 522], "b": [528, 513]},
+     {"type": "flash", "slug": "hut-from-lobby", "click": "left", "move": "stationary", "img": "nuke-flashbang-rBEiGe14xy", "to": "Hut", "from": "Lobby", "a": [499, 598], "b": [528, 513]},
+     {"type": "flash", "slug": "a-main-from-a-main-roof", "click": "right", "move": "stationary", "img": "nuke-flashbang-yasa5t6dz9", "to": "A Main", "from": "A Main Roof", "a": [576, 736], "b": [599, 736]},
+     {"type": "flash", "slug": "a-site-from-t-roof-a", "click": "jump", "move": "stationary", "img": "nuke-flashbang-cho7PEwNEj", "to": "A Site", "from": "T Roof", "a": [459, 485], "b": [570, 475]},
+     {"type": "flash", "slug": "a-site-from-t-roof-b", "click": "left", "move": "stationary", "img": "nuke-flashbang-YNl0B4UNhN", "to": "A Site", "from": "T Roof", "a": [457, 403], "b": [570, 475]},
+     {"type": "flash", "slug": "t-red-from-under-silo", "click": "left", "move": "running", "img": "nuke-flashbang-9aDa27bn48", "to": "T Red", "from": "Under Silo", "a": [447, 814], "b": [520, 825]}
     ]
    },
    "ct": {
@@ -335,7 +413,11 @@
      {"type": "molly", "slug": "dark-from-b-ramp", "click": "left", "move": "stationary", "img": "nuke-molotov-UEnv8DRtZ9", "to": "Dark", "from": "B Ramp", "a": [593, 273], "b": [598, 392], "lower": true},
      {"type": "smoke", "slug": "t-red-from-ct-red", "click": "left", "move": "running", "img": "nuke-smoke-1uACe4vrWx", "to": "T Red", "from": "CT Red", "a": [651, 656], "b": [553, 802]},
      {"type": "molly", "slug": "outside-from-outside-ct", "click": "jump", "move": "walking", "img": "nuke-molotov-Aox7KfuOVC", "to": "Outside", "from": "Outside CT", "a": [727, 566], "b": [498, 881]},
-     {"type": "molly", "slug": "silo-from-ct-red", "click": "jump", "move": "stationary", "img": "nuke-molotov-Q1ps8nB2qg", "to": "Silo", "from": "CT Red", "a": [681, 748], "b": [496, 731]}
+     {"type": "molly", "slug": "silo-from-ct-red", "click": "jump", "move": "stationary", "img": "nuke-molotov-Q1ps8nB2qg", "to": "Silo", "from": "CT Red", "a": [681, 748], "b": [496, 731]},
+     {"type": "flash", "slug": "a-site-from-heaven", "click": "left", "move": "stationary", "img": "nuke-flashbang-mhpJ9kzQys", "to": "A Site", "from": "Heaven", "a": [630, 424], "b": [594, 399]},
+     {"type": "flash", "slug": "vent-from-tetris", "click": "jump", "move": "stationary", "img": "nuke-flashbang-q6kvJ9KSxD", "to": "Vent", "from": "Tetris", "a": [529, 620], "b": [530, 684]},
+     {"type": "flash", "slug": "a-site-from-ct-spawn", "click": "left", "move": "stationary", "img": "nuke-flashbang-Os0GsIcoUa", "to": "A Site", "from": "CT Spawn", "a": [727, 365], "b": [594, 399]},
+     {"type": "flash", "slug": "a-site-from-heaven-b", "click": "left", "move": "stationary", "img": "nuke-flashbang-dj98tahEvd", "to": "A Site", "from": "Heaven", "a": [630, 424], "b": [594, 399]}
     ]
    }
   },
@@ -367,7 +449,8 @@
      {"type": "molly", "slug": "newbox-from-sun-room", "click": "jump", "move": "stationary", "img": "cache-molotov-JBdUeWtGMW", "to": "New Box", "from": "Sun Room", "a": [480, 936], "b": [386, 871]},
      {"type": "smoke", "slug": "left-mid-from-garage", "click": "left", "move": "stationary", "img": "cache-smoke-Q2aaUdfSnO", "to": "Left Mid", "from": "Garage", "a": [681, 536], "b": [415, 553]},
      {"type": "smoke", "slug": "right-mid-from-garage", "click": "left", "move": "stationary", "img": "cache-smoke-0CRKYU9cDw", "to": "Right Mid", "from": "Garage", "a": [681, 513], "b": [415, 500]},
-     {"type": "molly", "slug": "sandbags-from-garage", "click": "left", "move": "stationary", "img": "cache-molotov-iBbtpo1PH0", "to": "Sandbags", "from": "Garage", "a": [512, 514], "b": [367, 605]}
+     {"type": "molly", "slug": "sandbags-from-garage", "click": "left", "move": "stationary", "img": "cache-molotov-iBbtpo1PH0", "to": "Sandbags", "from": "Garage", "a": [512, 514], "b": [367, 605]},
+     {"type": "flash", "slug": "a-main-from-a-main", "click": "both", "move": "stationary", "img": "cache-flashbang-o4olV7R8Ht", "to": "A Main", "from": "A Main", "a": [506, 318], "b": [451, 183]}
     ]
    },
    "ct": {
@@ -414,7 +497,15 @@
      {"type": "smoke", "slug": "barrels-from-short-tunnel", "click": "left", "move": "stationary", "img": "overpass-smoke-NNVnTxgCrM", "to": "Barrels", "from": "Short Tunnel", "a": [823, 543], "b": [783, 291]},
      {"type": "smoke", "slug": "pit-from-water", "click": "left", "move": "stationary", "img": "overpass-smoke-YsNXaYkg5B", "to": "Pit", "from": "Water", "a": [599, 471], "b": [702, 265]},
      {"type": "molly", "slug": "barrels-from-water-b", "click": "jump", "move": "stationary", "img": "overpass-molotov-cvR02SLPH3", "to": "Barrels", "from": "Water", "a": [601, 475], "b": [775, 251]},
-     {"type": "smoke", "slug": "bathroom-from-fountain", "click": "left", "move": "stationary", "img": "overpass-smoke-zdTwxsOdgk", "to": "Bathroom", "from": "Fountain", "a": [407, 750], "b": [328, 515]}
+     {"type": "smoke", "slug": "bathroom-from-fountain", "click": "left", "move": "stationary", "img": "overpass-smoke-zdTwxsOdgk", "to": "Bathroom", "from": "Fountain", "a": [407, 750], "b": [328, 515]},
+     {"type": "flash", "slug": "short-from-water", "click": "left", "move": "stationary", "img": "overpass-flashbang-ZVxJKLAtLH", "to": "Short", "from": "Water", "a": [602, 475], "b": [786, 347]},
+     {"type": "flash", "slug": "pillar-from-water", "click": "left", "move": "stationary", "img": "overpass-flashbang-sQSeZHBpwb", "to": "Pillar", "from": "Water", "a": [602, 475], "b": [717, 340]},
+     {"type": "flash", "slug": "water-from-alley", "click": "left", "move": "stationary", "img": "overpass-flashbang-nCZyodp0qK", "to": "Water", "from": "Alley", "a": [839, 628], "b": [660, 517]},
+     {"type": "flash", "slug": "pillar-from-outside-monster", "click": "jump", "move": "walking", "img": "overpass-flashbang-0KRizUMWw8", "to": "Pillar", "from": "Outside Monster", "a": [836, 534], "b": [726, 319]},
+     {"type": "flash", "slug": "a-long-from-playground", "click": "jump", "move": "stationary", "img": "overpass-flashbang-g6SGrRXmlv", "to": "A Long", "from": "Playground", "a": [348, 821], "b": [138, 711]},
+     {"type": "flash", "slug": "a-site-from-divider", "click": "jump", "move": "stationary", "img": "overpass-flashbang-PGeF0gU9aU", "to": "A Site", "from": "Divider", "a": [425, 445], "b": [408, 245]},
+     {"type": "flash", "slug": "monster-from-outside-monster", "click": "left", "move": "stationary", "img": "overpass-flashbang-tDGqVNvkGN", "to": "Monster", "from": "Outside Monster", "a": [836, 534], "b": [888, 371]},
+     {"type": "flash", "slug": "monster-from-outside-monster-b", "click": "jump", "move": "stationary", "img": "overpass-flashbang-tLdZ6xQgws", "to": "Monster", "from": "Outside Monster", "a": [872, 614], "b": [856, 410]}
     ]
    },
    "ct": {
@@ -427,7 +518,11 @@
      {"type": "smoke", "slug": "fountain-from-bathroom", "click": "left", "move": "running", "img": "overpass-smoke-yCiIfqviS2", "to": "Fountain", "from": "Bathroom", "a": [361, 504], "b": [323, 649]},
      {"type": "smoke", "slug": "t-ramp-from-a-main", "click": "jump", "move": "stationary", "img": "overpass-smoke-eCO7Vtzsti", "to": "T Ramp", "from": "A Main", "a": [404, 306], "b": [509, 774]},
      {"type": "molly", "slug": "water-from-b-entry", "click": "left", "move": "stationary", "img": "overpass-molotov-2X1Un44QM8", "to": "Water", "from": "B Entry", "a": [494, 301], "b": [688, 513]},
-     {"type": "molly", "slug": "b-site-from-lower", "click": "left", "move": "crouched", "img": "overpass-molotov-UjklTXK031", "to": "B Site", "from": "Lower B", "a": [478, 298], "b": [697, 316]}
+     {"type": "molly", "slug": "b-site-from-lower", "click": "left", "move": "crouched", "img": "overpass-molotov-UjklTXK031", "to": "B Site", "from": "Lower B", "a": [478, 298], "b": [697, 316]},
+     {"type": "flash", "slug": "a-site-from-back-of-a", "click": "jump", "move": "stationary", "img": "overpass-flashbang-mw7H49J0JB", "to": "A Site", "from": "Back of A", "a": [493, 116], "b": [448, 144]},
+     {"type": "flash", "slug": "bottom-connector-from-bottom-connector", "click": "right", "move": "stationary", "img": "overpass-flashbang-9ALS7hXYeY", "to": "Bottom Connector", "from": "Bottom Connector", "a": [489, 547], "b": [551, 534]},
+     {"type": "flash", "slug": "t-stairs-from-divider", "click": "jump", "move": "stationary", "img": "overpass-flashbang-bvhsMVxchB", "to": "T Stairs", "from": "Divider", "a": [425, 445], "b": [404, 662]},
+     {"type": "flash", "slug": "bottom-connector-from-construction", "click": "left", "move": "stationary", "img": "overpass-flashbang-1mTU956jaL", "to": "Bottom Connector", "from": "Construction", "a": [732, 426], "b": [551, 534]}
     ]
    }
   }
