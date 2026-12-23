@@ -13,6 +13,7 @@ Siden: https://<brugernavn>.github.io/fiskekort/
 - **Sæson** pr. art, farvand og måned står i `arter.json` (0 ikke ventet, 1 få, 2 almindelig, 3 højsæson). Scoren er halvt sted (sæson ± bund, dybde og ørredvandløb) og halvt forhold (vind, temperatur, lys).
 - **Arter** har hver deres grænser (se `SPECIES` øverst i `app.js`). "Generelt" har skydeknapper.
 - **Fredningsbælter** hentes fra Fiskeristyrelsens ArcGIS-lag. Zoner, hvor lagets periode er forkert eller uklar, er håndkontrolleret mod bekendtgørelserne i `pipeline/fredning_overrides.json`.
+- **Fiskepladser** beregnes af `pipeline/pladser.py` ud fra gangafstand i OpenStreetMap (via Overture Maps) og dybde. "Nær mig" sorterer dem efter farve, derefter score og lidt efter adgang.
 - **Torskeforbud** står i `artsregler.json`: datoer og kilder pr. farvand. Hvor torsk er forbudt eller reglen er ukendt, er kysten lilla for torsk. Fredning af havørred i Vadehavet og de vestjyske fjorde står samme sted. Skal kontrolleres hvert år i december.
 
 Scoren er en hypotese, der endnu ikke er kalibreret mod rigtige fangster.
@@ -30,7 +31,10 @@ Scoren er en hypotese, der endnu ikke er kalibreret mod rigtige fangster.
 | `data/meta.json` | Byggetidspunkt og antal |
 | `data/_build_log.json` | Log og fund fra datakilderne (til fejlfinding) |
 | `data/vand.geojson` | Økologisk tilstand pr. kystvand (VP3) |
+| `data/pladser.geojson` | Fiskepladser (ODbL). `n` = navn, `k` = kyststrækninger man kan nå, `gp`/`gv` = meter til fods fra P-plads/vej (`gp` null = ikke kortlagt), `t` = kysttype |
 | `pipeline/build.py` | Bygger data-filerne |
+| `pipeline/pladser.py` | Beregner fiskepladser, kører efter build.py |
+| `pipeline/pladser_overrides.json` | Håndkontrollerede rettelser til pladser |
 | `pipeline/fredning_overrides.json` | Håndkontrollerede rettelser til fredningszoner |
 
 ## Opdatering af data
