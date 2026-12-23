@@ -12,6 +12,7 @@ Siden: https://<brugernavn>.github.io/fiskekort/
 - **Havtemperatur** fra Open-Meteo Marine, **lys** (sol op/ned beregnes lokalt), **dybde** (EMODnet Bathymetry) og **bundtype** (EMODnet Geology) giver plus eller minus pr. art.
 - **Arter** har hver deres grænser (se `SPECIES` øverst i `app.js`). "Generelt" har skydeknapper.
 - **Fredningsbælter** hentes fra Fiskeristyrelsens ArcGIS-lag. Zoner, hvor lagets periode er forkert eller uklar, er håndkontrolleret mod bekendtgørelserne i `pipeline/fredning_overrides.json`.
+- **Torskeforbud** står i `artsregler.json`: datoer og kilder pr. farvand. Hvor torsk er forbudt eller reglen er ukendt, foreslås ingen torskepirk, og popup'en viser reglen. Skal kontrolleres hvert år i december.
 
 Scoren er en hypotese, der endnu ikke er kalibreret mod rigtige fangster.
 
@@ -20,7 +21,8 @@ Scoren er en hypotese, der endnu ikke er kalibreret mod rigtige fangster.
 | Fil | Indhold |
 |---|---|
 | `index.html`, `app.js` | Selve kortet (MapLibre GL) |
-| `data/coast.geojson` | Kyststrækninger. `i` = id, `b` = retning ud mod vandet i grader (-1 = uklar), `g` = vindpunkt, `f` = fredningszoner, `w` = kystvand, `d1`/`d2` = dybde 150/400 m ude, `s` = bundtype |
+| `artsregler.json` | Håndkontrollerede regler pr. art (nu kun torsk) |
+| `data/coast.geojson` | Kyststrækninger. `i` = id, `b` = retning ud mod vandet i grader (-1 = uklar), `g` = vindpunkt, `f` = fredningszoner, `w` = kystvand, `d1`/`d2` = dybde 150/400 m ude, `s` = bundtype, `oh`/`om` = ørredstationer inden for 10 km med god-høj/moderat yngeltæthed |
 | `data/fredning.geojson` | Fredningszoner. `t` = `hel` / `per` (perioder i `p`) / `omr` (særlige regler) / `ukendt`; `stang` = stangfiskeri tilladt; `v` = kontrolleret |
 | `data/windpoints.json` | Punkter `[lon, lat]`, som vinden hentes for |
 | `data/meta.json` | Byggetidspunkt og antal |
