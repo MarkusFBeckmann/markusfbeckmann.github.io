@@ -1,0 +1,64 @@
+{
+  "_om": "Håndkontrollerede artsregler. Kystvandene er navnene i data/vand.geojson. Et ukendt navn, og en dato efter sidste kendte regel, regnes som forbudt.",
+  "torsk": {
+    "kontrolleret": "2026-12-23",
+    "omraader": {
+      "ostersoen": {
+        "navn": "Østersøen, bælterne og Øresund",
+        "forbud": [
+          {
+            "fra": "2024-01-01",
+            "til": "2026-12-31",
+            "kilde": "EU's forbud i underområde 22-26 (Fisk & Fri, 16/12-2026; forordningen for 2026 er ikke læst)"
+          },
+          {
+            "fra": "2027-01-01",
+            "til": "2027-12-31",
+            "kilde": "Forordning (EU) 2026/2707, artikel 9",
+            "url": "https://eur-lex.europa.eu/eli/reg/2026/2707/oj"
+          }
+        ]
+      },
+      "kattegat": {
+        "navn": "Kattegat",
+        "forbud": [
+          {
+            "fra": "2027-01-01",
+            "til": "2028-12-31",
+            "kilde": "EU-Rådets tekst 17210/26, artikel 20, stk. 4, og betragtning 18a (vedtaget forordning ikke set endnu)",
+            "url": "https://data.consilium.europa.eu/doc/document/ST-17210-2026-INIT/en/pdf"
+          }
+        ]
+      },
+      "isefjord": {
+        "navn": "Isefjord og Roskilde Fjord",
+        "uafklaret": "Fjordene ligger uden for EU's afgrænsning af Kattegat, og reglerne nævner dem ikke. Kortet regner derfor for en sikkerheds skyld torsk som forbudt.",
+        "forbud": []
+      },
+      "aaben": {
+        "navn": "Nordsøen, Skagerrak og Limfjorden",
+        "forbud": []
+      }
+    },
+    "kystvande": {
+      "ostersoen": ["Aarhus Bugt og Begtrup Vig", "Aarhus Bugt syd, Samsø og Nordlige Bælthav", "Aborg Minde Nor", "Als Fjord", "Als Sund", "Augustenborg Fjord", "Avnø Fjord", "Avnø Vig", "Basnæs Nor", "Bredningen", "Det sydfynske Øhav", "Dybsø Fjord", "Ebeltoft Vig", "Faaborg Fjord", "Fakse Bugt", "Femerbælt", "Flensborg Fjord, indre", "Flensborg Fjord, ydre", "Gamborg Fjord", "Genner Bugt", "Grønsund", "Guldborgsund", "Haderslev Fjord", "Hejlsminde Nor", "Helnæs Bugt", "Hjelm Bugt", "Holckenhavn Fjord", "Holsteinborg Nor", "Horsens Fjord, indre", "Horsens Fjord, ydre", "Jammerland Bugt og Musholm Bugt", "Kalundborg Fjord", "Kalø Vig", "Karrebæk Fjord", "Kerteminde Fjord", "Kertinge Nor", "Kløven", "Knebel Vig", "Kolding Fjord, indre", "Kolding Fjord, ydre", "Korsør Nor", "Køge Bugt", "Langelandssund", "Lillebælt, Bredningen", "Lillebælt, Snævringen", "Lillebælt, syd", "Lillestrand", "Lindelse Nor", "Lunkebugten", "Nakskov Fjord", "Nordlige Lillebælt", "Nordlige Øresund", "Norsminde Fjord", "Nyborg Fjord", "Nybøl Nor", "Nærå Strand", "Odense Fjord, Seden Strand", "Odense Fjord, ydre", "Præstø Fjord", "Rødsand og Bredningen", "Sejerø Bugt", "Skælskør Fjord og Nor", "Smålandsfarvandet, syd", "Smålandsfarvandet, åbne del", "Stavns Fjord", "Stege Bugt", "Stege Nor", "Storebælt, NV", "Storebælt, SV", "Vejle Fjord, indre", "Vejle Fjord, ydre", "Åbenrå Fjord", "Østersøen, Bornholm", "Østersøen, Christiansø"],
+      "kattegat": ["Kattegat, Nordsjælland >20 m", "Anholt", "Randers Fjord, indre", "Randers Fjord, ydre", "Djursland Øst", "Kattegat, Læsø", "Kattegat, Nordsjælland", "Hevring Bugt", "Mariager Fjord, ydre", "Mariager Fjord, indre", "Nordlige Kattegat, Ålbæk Bugt", "Kattegat, Aalborg Bugt"],
+      "isefjord": ["Isefjord, ydre", "Isefjord, indre", "Roskilde Fjord, ydre", "Roskilde Fjord, indre"],
+      "aaben": ["Skagerrak", "Vesterhavet, nord", "Vesterhavet, syd", "Nissum Fjord, mellem", "Nissum Fjord, ydre", "Nissum Fjord, Felsted Kog", "Ringkøbing Fjord", "Knudedyb", "Grådyb", "Juvre Dyb", "Lister Dyb", "Halkær Bredning", "Nissum Bredning", "Kås Bredning og Venø Bugt", "Nibe Bredning og Langerak", "Bjørnholms Bugt, Riisgårde Bredning, Skive Fjord og Lovns Bredning", "Hjarbæk Fjord", "Løgstør Bredning", "Thisted Bredning"]
+    },
+    "_opdelt": "Kystvande, der krydser en ICES-grænse (forordning 218/2009, bilag III): øst for Gilbjerg Hoved er Øresund, vest for Hasenøre er Bælthavet.",
+    "opdelt": [
+      {
+        "kystvand": "Kattegat, Nordsjælland",
+        "minLon": 12.3,
+        "omraade": "ostersoen"
+      },
+      {
+        "kystvand": "Djursland Øst",
+        "maxLon": 10.785,
+        "maxLat": 56.2,
+        "omraade": "ostersoen"
+      }
+    ]
+  }
+}

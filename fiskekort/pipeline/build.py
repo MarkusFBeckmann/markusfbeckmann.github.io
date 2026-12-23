@@ -15,6 +15,7 @@ Kører i GitHub Actions (kræver internetadgang). Lokalt:
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import os
 import math
@@ -965,6 +966,23 @@ def oerred_class(d):
     return 0
 
 
+# GeoServer lægger felterne som en HTML-liste i <description>, ikke som ExtendedData.
+KML_ATTR = re.compile(r'atr-name">([^<]*)</span>:</strong>\s*<span class="atr-value">([^<]*)</span>')
+
+
+def oerred_year(s):
+    """Årstal fra "8/1/22, 12:00 AM" (KML) eller "2022-08-01..." (GeoJSON)."""
+    s = str(s or "")
+    m = re.match(r"(\d{4})-", s)
+    if m:
+        return m[1]
+    m = re.match(r"\d{1,2}/\d{1,2}/(\d{2})\b", s)
+    if not m:
+        return ""
+    yy = int(m[1])
+    return str(yy + (2000 if yy <= datetime.now(timezone.utc).year % 100 else 1900))
+
+
 def fetch_oerred_kml():
     """Hent alle stationer som KML via WMS GetMap (vektor-KML med attributter)."""
     import xml.etree.ElementTree as ET  # noqa: PLC0415
@@ -982,7 +1000,8 @@ def fetch_oerred_kml():
         if c is None or not c.text:
             continue
         lon, lat = [float(v) for v in c.text.strip().split(",")[:2]]
-        props = {}
+        desc = pm.find(q("description"), ns)
+        props = {n: html.unescape(v) for n, v in KML_ATTR.findall((desc.text or "") if desc is not None else "")}
         for sd in pm.iter(f"{{{ns['k']}}}SimpleData" if ns else "SimpleData"):
             props[sd.get("name")] = sd.text
         for d in pm.iter(f"{{{ns['k']}}}Data" if ns else "Data"):
@@ -1056,11 +1075,29 @@ def _oerred_from_features(feats, failed):
         p = f.get("properties") or {}
         lon, lat = TO_WGS.transform(x, y)
         k = oerred_class(p.get("dens_m2"))
-        out.append({"x": x, "y": y, "lon": lon, "lat": lat, "k": k, "d": p.get("dens_m2"),
-                    "n": str(p.get("vs_navn") or "")[:60], "yr": str(p.get("dato") or "")[:4], "w": p.get("bredde")})
+        dens = float(p["dens_m2"]) if k >= 0 else None
+        out.append({"x": x, "y": y, "lon": lon, "lat": lat, "k": k, "d": dens,
+                    "n": str(p.get("vs_navn") or "")[:60], "yr": oerred_year(p.get("dato")), "w": p.get("bredde")})
     DISCOVERY["oerred"] = {"features": len(feats), "kept": len(out), "failed_tiles": failed,
                            "classes": {k: sum(1 for o in out if o["k"] == k) for k in range(-1, 5)}}
     log(f"Ørredkort: {len(out)} stationer {DISCOVERY['oerred']['classes']}")
+    known = sum(1 for o in out if o["k"] >= 0)
+    if known < 0.8 * len(out):
+        raise RuntimeError(f"kun {known} af {len(out)} stationer har tæthed – formatet er nok ændret")
+    return out
+
+
+def previous_oerred(path):
+    """Stationerne fra sidste build, så kystens optælling (oh/om) ikke forsvinder, når DTU's server fejler."""
+    try:
+        feats = json.loads(path.read_text(encoding="utf-8"))["features"]
+    except Exception:  # noqa: BLE001
+        return []
+    out = []
+    for f in feats:
+        lon, lat = f["geometry"]["coordinates"]
+        x, y = TO_UTM.transform(lon, lat)
+        out.append({"x": x, "y": y, "lon": lon, "lat": lat, **f["properties"]})
     return out
 
 
@@ -1115,7 +1152,7 @@ def main():
             if len(oerred) < 1000:
                 raise RuntimeError(f"kun {len(oerred)} stationer")
         except Exception:  # noqa: BLE001
-            oerred = []
+            oerred = previous_oerred(out / "oerred.geojson")
             log("ADVARSEL ørredkort (beholder forrige data):\n" + traceback.format_exc())
 
     # 3) kyst

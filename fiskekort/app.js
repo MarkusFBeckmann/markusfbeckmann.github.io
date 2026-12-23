@@ -46,7 +46,7 @@ const state = {
   species: store.get("species", "havorred"),
   custom: Object.assign({ min: 3, max: 8, lim: 12, dir: "on" }, store.get("custom", {})),
   layers: Object.assign({ sat: false, fred: true, vand: false, cb: false, oerred: false }, store.get("layers", {})),
-  coast: null, fred: null, vand: null, points: null, meta: null, fredError: null,
+  coast: null, fred: null, vand: null, points: null, meta: null, rules: null, fredError: null,
   ts: [], keys: [], N: 0, T: 0, sp: null, dr: null, gu: null, missing: 0,
   sst: null, sstGroup: null, sstError: null,
   windAt: null, windError: null,
@@ -63,7 +63,7 @@ const fmt = (v, d = 1) => (Number.isFinite(v) ? v.toLocaleString("da-DK", { mini
 const pad = (n) => String(n).padStart(2, "0");
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ESC[c]);
-const SAFE_HOSTS = /(^|\.)(retsinformation\.dk|lovtidende\.dk|lfst\.dk|fiskeristyrelsen\.dk|fiskepleje\.dk)$/i;
+const SAFE_HOSTS = /(^|\.)(retsinformation\.dk|lovtidende\.dk|lfst\.dk|fiskeristyrelsen\.dk|fiskepleje\.dk|eur-lex\.europa\.eu|data\.consilium\.europa\.eu)$/i;
 function safeUrl(u) {
   try { const x = new URL(String(u)); return /^https?:$/.test(x.protocol) && SAFE_HOSTS.test(x.hostname) ? x.href : null; } catch { return null; }
 }
@@ -271,7 +271,7 @@ function evaluate(f, t, opts = {}) {
         if (cls > 2) cls = 2;
         res.notes.push(`${mh} timer med kraftig pålandsvind eller hård vind det seneste døgn og en halv – vandet er sandsynligvis uklart. Derfor højst gul.`);
       } else {
-        res.notes.push(`${mh} timer med kraftig vind det seneste døgn og en halv – vandet er sandsynligvis uklart, hvilket ofte er fint for fladfisk og torsk.`);
+        res.notes.push(`${mh} timer med kraftig vind det seneste døgn og en halv – vandet er sandsynligvis uklart, hvilket ofte er fint for bundfisk.`);
       }
     }
   }
@@ -284,6 +284,49 @@ function evaluate(f, t, opts = {}) {
   }
   res.score = s; res.cls = cls;
   return finish();
+}
+
+// ------------------------------------------------------------------ torskeforbud
+// Reglerne ligger i artsregler.json. Ved tvivl (ukendt kystvand, udløbet regel, manglende fil) regnes torsk som forbudt.
+function assignCodAreas() {
+  const cod = state.rules && state.rules.torsk;
+  if (!cod) return;
+  const byName = new Map();
+  for (const [area, names] of Object.entries(cod.kystvande)) for (const n of names) byName.set(n, area);
+  const missing = [], known = [];
+  for (const f of state.coast.features) {
+    const w = state.vand && f.properties.w != null ? state.vand.byId[f.properties.w] : null;
+    if (!w) { missing.push(f); continue; }
+    const [lon, lat] = f.geometry.coordinates[0];
+    const split = cod.opdelt.find((o) => o.kystvand === w.n && (o.minLon == null || lon >= o.minLon) && (o.maxLon == null || lon <= o.maxLon) && (o.maxLat == null || lat <= o.maxLat));
+    f.codArea = split ? split.omraade : byName.get(w.n);
+    known.push(f);
+  }
+  // Enkelte strækninger mangler kystvand: brug området fra den nærmeste strækning.
+  for (const f of state.vand ? missing : []) {
+    const [lon, lat] = f.geometry.coordinates[0];
+    let best = null, bd = Infinity;
+    for (const o of known) {
+      const [x, y] = o.geometry.coordinates[0];
+      const d = ((x - lon) * 0.56) ** 2 + (y - lat) ** 2;
+      if (d < bd) { bd = d; best = o; }
+    }
+    if (best) f.codArea = best.codArea;
+  }
+}
+const longDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString("da-DK", { day: "numeric", month: "long", year: "numeric" });
+function codStatus(f, dateStr) {
+  const cod = state.rules && state.rules.torsk;
+  const area = cod && f.codArea ? cod.omraader[f.codArea] : null;
+  if (!area) return { banned: true, title: "Torsk: regler ukendt her", text: "Reglerne for stedet kunne ikke slås op, så torsk regnes som forbudt. Tjek de gældende regler." };
+  if (area.uafklaret) return { banned: true, title: `Torsk: uafklaret i ${area.navn}`, text: area.uafklaret };
+  const rule = area.forbud.find((r) => r.fra <= dateStr && dateStr <= r.til);
+  if (rule) return { banned: true, title: `Torsk er forbudt i ${area.navn}`, text: "Lystfiskere må ikke fiske efter torsk. Fanger du en ved et uheld, skal den genudsættes med det samme.", src: rule.kilde, url: rule.url };
+  const last = area.forbud[area.forbud.length - 1];
+  if (last && dateStr > last.til) return { banned: true, title: `Torsk: regler efter ${longDate(last.til)} er ikke kontrolleret`, text: `Torsk var forbudt i ${area.navn} indtil da og regnes fortsat som forbudt. Tjek de gældende regler.` };
+  const next = area.forbud.find((r) => r.fra > dateStr);
+  if (next) return { banned: false, title: `Torsk bliver forbudt i ${area.navn} fra ${longDate(next.fra)}`, text: "Tjek mindstemålet, hvis du fanger en torsk før da.", src: next.kilde, url: next.url };
+  return { banned: false, title: "Torskeforbuddet gælder ikke her", text: `Det omfatter ikke ${area.navn}. Tjek mindstemålet.` };
 }
 
 // ------------------------------------------------------------------ blinkfarve (tommelfingerregler)
@@ -299,6 +342,7 @@ function lureAdvice(species, c) {
   const sunny = Number.isFinite(c.cloud) && c.cloud < 40;
   let a;
   if (species === "fladfisk") {
+    if (c.noCod) return { title: "Agn (gæt)", what: "Sandorm eller børsteorm ved bunden", sw: [], why: "Til fladfisk. Pirk foreslås ikke, fordi torsk ikke må fanges her." };
     if (c.light !== "day") a = { what: "Pirk i hvid eller selvlysende (glow)", sw: ["hvid", "glow"], why: "I mørke og skumring ses lyse og selvlysende pirke bedst." };
     else if (c.murky) a = { what: "Pirk i rød/orange eller selvlysende", sw: ["rød", "orange", "glow"], why: "Uklart vand: kraftige farver og selvlys giver kontrast." };
     else if (c.d2 >= 4) a = { what: "Pirk i hvid, rød/hvid eller sølv", sw: ["hvid", "rød", "sølv"], why: "Dybere vand mister rødt lys hurtigt – hvid og sølv står bedst." };
@@ -336,11 +380,12 @@ async function getJSON(url, optional = false) {
 }
 
 async function loadStatic() {
-  const [coast, points, meta, vand, oerred] = await Promise.all([
+  const [coast, points, meta, vand, oerred, rules] = await Promise.all([
     getJSON("data/coast.geojson"), getJSON("data/windpoints.json"),
     getJSON("data/meta.json", true), getJSON("data/vand.geojson", true), getJSON("data/oerred.geojson", true),
+    getJSON("artsregler.json", true).catch(() => null),
   ]);
-  state.coast = coast; state.points = points; state.meta = meta;
+  state.coast = coast; state.points = points; state.meta = meta; state.rules = rules;
   state.oerred = oerred && oerred.features && oerred.features.length ? oerred : null;
   try {
     const fred = await getJSON("data/fredning.geojson");
@@ -359,6 +404,7 @@ async function loadStatic() {
     $("tVand").disabled = true;
     $("tVand").closest(".toggle").style.opacity = 0.45;
   }
+  assignCodAreas();
   // Havtemperatur hentes for grove grupper af vindpunkter (temperaturen ændrer sig langsomt i rummet).
   const groups = new Map();
   state.sstGroup = points.map(([lon, lat]) => {
@@ -907,8 +953,6 @@ function speciesReminder(dateStr) {
   const m = +dateStr.slice(5, 7), day = +dateStr.slice(8, 10);
   if (state.species === "havorred" && ((m === 11 && day >= 16) || m === 12 || (m === 1 && day <= 15)))
     return "Husk: farvede havørreder er fredede i saltvand fra 16. november til 15. januar. Blanke fisk må tages.";
-  if (state.species === "fladfisk")
-    return "Torsk må ikke hjemtages eller er begrænset i flere farvande, bl.a. Bælthavet og Østersøen. Tjek de aktuelle regler.";
   return "";
 }
 
@@ -920,6 +964,9 @@ function renderCard() {
   const c = colors();
   const dateStr = dateOfT(t);
   const when = `${dayLabel(dateStr, true).toLowerCase()} kl. ${pad(state.hour)}`;
+
+  const cod = state.species === "fladfisk" || state.species === "custom" ? codStatus(sel, dateStr) : null;
+  const forName = state.species === "fladfisk" && cod.banned ? "fladfisk" : profile().name.toLowerCase();
 
   // Én sætning om hvorfor
   let why = "";
@@ -949,7 +996,7 @@ function renderCard() {
     const light = r.light || (t >= 0 && pt ? lightPhase(sunElevation(state.ts[t] * 1000, pt[1], pt[0])) : "day");
     const vq = r.vand;
     const a = lureAdvice(state.species, { light, cloud, murky: r.murky != null && r.murky >= 8,
-      green: !!(vq && (vq.fy === 1 || vq.fy === 2)) && [5, 6, 7, 8, 9].includes(+dateStr.slice(5, 7)), s: pr.s, sst: r.sst, d2: pr.d2 });
+      green: !!(vq && (vq.fy === 1 || vq.fy === 2)) && [5, 6, 7, 8, 9].includes(+dateStr.slice(5, 7)), s: pr.s, sst: r.sst, d2: pr.d2, noCod: !!(cod && cod.banned) });
     const sw = a.sw.map((k) => `<i title="${esc(k)}" style="background:${LURE_COLORS[k]}"></i>`).join("");
     lure = `<div class="lure">${sw ? `<div class="swatches">${sw}</div>` : ""}<div><b>${esc(a.what)}</b><span>${esc(a.why)}</span></div></div>`;
   }
@@ -973,6 +1020,11 @@ function renderCard() {
     if (src || url) txt += `<small>${esc(src)}${url ? `${src ? " – " : ""}<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">bekendtgørelsen</a>` : ""}</small>`;
     rules.push(`<div class="rule${active ? " ban" : ""}">${txt}</div>`);
   }
+  if (cod) {
+    const url = safeUrl(cod.url);
+    const src = [cod.src ? esc(cod.src) : "", url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">reglen</a>` : ""].filter(Boolean).join(" – ");
+    rules.push(`<div class="rule${cod.banned ? " ban" : " info"}"><b>${esc(cod.title)}.</b> ${esc(cod.text)}${src ? `<small>${src}</small>` : ""}</div>`);
+  }
   for (const n of r.notes) rules.push(`<div class="rule info">${esc(n)}</div>`);
   const rem = speciesReminder(dateStr);
   if (rem) rules.push(`<div class="rule info">${esc(rem)}</div>`);
@@ -988,7 +1040,7 @@ function renderCard() {
   const details = rows.length ? `<details${detailsOpen ? " open" : ""}><summary>Detaljer</summary><dl>${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl></details>` : "";
 
   const html = `<div class="pop" aria-live="polite"><div class="card-head"><div><div class="verdict" style="color:${c[r.cls]}">${LABELS[r.cls]}</div>` +
-    `<div class="for">for ${esc(profile().name.toLowerCase())}, ${esc(when)}</div></div>` +
+    `<div class="for">for ${esc(forName)}, ${esc(when)}</div></div>` +
     `<button class="close" id="closeCard" aria-label="Luk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>` +
     `<p class="why">${esc(why)}</p>${near}${lure}${chips}${rules.length ? `<div class="rules">${rules.join("")}</div>` : ""}${details}</div>`;
   const old = popup.getElement() && popup.getElement().querySelector(".pop");
