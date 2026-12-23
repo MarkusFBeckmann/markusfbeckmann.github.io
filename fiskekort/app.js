@@ -49,8 +49,8 @@ const store = {
 const state = {
   species: store.get("species", "havorred"),
   custom: Object.assign({ min: 3, max: 8, lim: 12, dir: "on" }, store.get("custom", {})),
-  layers: Object.assign({ sat: false, fred: true, vand: false, cb: false, oerred: false }, store.get("layers", {})),
-  coast: null, fred: null, vand: null, points: null, meta: null, rules: null, arter: null, fredError: null,
+  layers: Object.assign({ sat: false, fred: true, pladser: true, vand: false, cb: false, oerred: false }, store.get("layers", {})),
+  coast: null, fred: null, vand: null, points: null, meta: null, rules: null, arter: null, places: null, near: Object.assign({ radius: 25 }, store.get("near", {})), fredError: null,
   ts: [], keys: [], N: 0, T: 0, sp: null, dr: null, gu: null, missing: 0,
   sst: null, sstGroup: null, sstError: null,
   windAt: null, windError: null,
@@ -325,6 +325,113 @@ function evaluate(f, t, opts = {}) {
   return finish();
 }
 
+// ------------------------------------------------------------------ fiskepladser
+// Pladserne er beregnet ud fra adgang (pipeline/pladser.py). k = id på de kyststrækninger, man kan nå.
+const placeOf = new Map(), reachOf = new Map(); // strækning -> plads, plads -> strækninger
+function linkPlaces(fc) {
+  if (!fc || !fc.features || !fc.features.length) return;
+  const byId = new Map(state.coast.features.map((f) => [f.properties.i, f]));
+  // Koblingerne ligger uden for GeoJSON-objekterne, som MapLibre skal kunne serialisere.
+  const dist = new Map();
+  for (const pl of fc.features) {
+    const reach = pl.properties.k.map((i) => byId.get(i)).filter(Boolean);
+    reachOf.set(pl, reach);
+    for (const f of reach) {
+      const d = distKm(pl.geometry.coordinates, f.geometry.coordinates[0]);
+      if (!dist.has(f) || d < dist.get(f)) { placeOf.set(f, pl); dist.set(f, d); }
+    }
+  }
+  fc.features = fc.features.filter((pl) => reachOf.get(pl).length);
+  state.places = fc;
+}
+function distKm([lon1, lat1], [lon2, lat2]) {
+  const r = Math.PI / 180, x = (lon2 - lon1) * r * Math.cos(((lat1 + lat2) / 2) * r), y = (lat2 - lat1) * r;
+  return 6371 * Math.hypot(x, y);
+}
+const walkMin = (m) => Math.max(1, Math.round(m / 75));
+function accessText(p) {
+  if (p.gp != null) return `Ca. ${walkMin(p.gp)} min. gang fra P-plads`;
+  return `P-plads ikke kortlagt${p.gv != null ? `, ca. ${walkMin(p.gv)} min. gang fra vej` : ""}`;
+}
+const accessScore = (p) => 1 - Math.min(1, Math.max(0, Math.min(p.gp ?? Infinity, (p.gv ?? Infinity) + 200) - 100) / 1400);
+const routeUrl = (pl) => `https://www.google.com/maps/dir/?api=1&destination=${pl.geometry.coordinates[1]},${pl.geometry.coordinates[0]}`;
+
+// De bedste pladser på det valgte tidspunkt: først farve, så score, hvor adgang og afstand kun tæller lidt.
+function bestNear(center, radius, t, max = 5) {
+  const list = [];
+  let closed = 0, off = 0, total = 0;
+  for (const pl of state.places.features) {
+    const km = distKm(center, pl.geometry.coordinates);
+    if (km > radius) continue;
+    total++;
+    let best = null, seg = null, isOff = false;
+    for (const f of reachOf.get(pl)) {
+      const r = evaluate(f, t);
+      if (r.cls === 4) isOff = true;
+      if (r.score == null || r.cls < 1 || r.cls > 3) continue;
+      if (!best || r.cls > best.cls || (r.cls === best.cls && r.score > best.score)) { best = r; seg = f; }
+    }
+    if (best) list.push({ pl, km, r: best, seg, rank: best.cls * 10 + best.score * (0.6 + 0.4 * accessScore(pl.properties)) * (1 - 0.2 * km / radius) });
+    else if (isOff) off++;
+    else closed++;
+  }
+  list.sort((x, y) => y.rank - x.rank || x.km - y.km);
+  const out = [];
+  for (const c of list) {
+    if (out.length === max) break;
+    if (out.every((o) => distKm(o.pl.geometry.coordinates, c.pl.geometry.coordinates) >= 2)) out.push(c);
+  }
+  return { list: out, total, closed, off };
+}
+function whyGood(r) {
+  const wind = r.v < 1.5 ? "næsten vindstille" : `${r.delta != null ? windKind(r.delta).toLowerCase() : "vind"} ${fmt(r.v, 0)} m/s`;
+  const plus = r.factors.filter(([ff]) => ff > 1).slice(0, 2).map(([, l]) => l);
+  return [wind, ...plus].join(", ");
+}
+
+let nearOpen = false, nearAt = null; // positionen gemmes ikke
+function renderNear() {
+  if (!nearOpen) return;
+  const el = $("nearList"), t = currentT();
+  for (const b of document.querySelectorAll("#nearRadius button")) b.setAttribute("aria-pressed", +b.dataset.km === state.near.radius);
+  $("nearFor").textContent = `${profile().name}, ${dayLabel(state.day, true).toLowerCase()} kl. ${pad(state.hour)}`;
+  if (!nearAt) { el.innerHTML = `<p>Finder din position …</p>`; return; }
+  $("nearFrom").textContent = nearAt.label;
+  if (!state.sp) { el.innerHTML = `<p>${state.windError ? "Vinden kunne ikke hentes, så pladserne kan ikke sorteres." : "Henter vind …"}</p>`; return; }
+  const { list, total, off } = bestNear(nearAt.c, state.near.radius, t);
+  if (!list.length) {
+    el.innerHTML = `<p>${!total ? "Ingen pladser inden for afstanden. Prøv en større." : off ? `${esc(profile().name)} er ikke i sæson her på datoen.` : "Alle pladser inden for afstanden er forbudt eller fredet for arten på datoen, eller mangler vinddata."}</p>`;
+    return;
+  }
+  const c = colors();
+  el.innerHTML = list.map(({ pl, km, r }, i) => `<div class="spot"><button data-i="${i}"><i style="background:${c[r.cls]}"></i><span><b>${esc(pl.properties.n)}</b>` +
+    `<small>${LABELS[r.cls]}: ${esc(whyGood(r))}</small><small>Ca. ${fmt(km, km < 10 ? 1 : 0)} km. ${esc(accessText(pl.properties))}.</small>${pl.properties.note ? `<small class="warn">${esc(pl.properties.note)}</small>` : ""}</span></button>` +
+    `<a href="${routeUrl(pl)}" target="_blank" rel="noopener noreferrer" aria-label="Rute til ${esc(pl.properties.n)}">Rute</a></div>`).join("");
+  el.querySelectorAll("button[data-i]").forEach((b) => { b.onclick = () => {
+    const { pl, seg } = list[+b.dataset.i];
+    closeNear();
+    map.jumpTo({ center: pl.geometry.coordinates, zoom: Math.max(map.getZoom(), 12) });
+    select(seg, null, true, pl);
+  }; });
+}
+function openNear() {
+  nearOpen = true;
+  $("near").classList.add("open"); $("near").setAttribute("aria-hidden", "false");
+  $("closeNear").focus();
+  if (!nearAt) locateMe();
+  renderNear();
+}
+function closeNear() { nearOpen = false; $("near").classList.remove("open"); $("near").setAttribute("aria-hidden", "true"); }
+function nearFromMap(label) { const c = map.getCenter(); nearAt = { c: [c.lng, c.lat], label }; renderNear(); }
+function locateMe() {
+  const fail = () => nearFromMap("fra kortets midte, fordi din position ikke kunne hentes");
+  if (!navigator.geolocation) { fail(); return; }
+  nearAt = null; renderNear();
+  navigator.geolocation.getCurrentPosition(
+    (p) => { nearAt = { c: [p.coords.longitude, p.coords.latitude], label: "fra din position" }; renderNear(); },
+    fail, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+}
+
 // ------------------------------------------------------------------ artsregler
 // Reglerne ligger i artsregler.json. Ved tvivl (ukendt kystvand, udløbet regel, manglende fil) regnes torsk som forbudt.
 function assignAreas() {
@@ -436,10 +543,10 @@ async function getJSON(url, optional = false) {
 }
 
 async function loadStatic() {
-  const [coast, points, meta, vand, oerred, rules, arter] = await Promise.all([
+  const [coast, points, meta, vand, oerred, rules, arter, places] = await Promise.all([
     getJSON("data/coast.geojson"), getJSON("data/windpoints.json"),
     getJSON("data/meta.json", true), getJSON("data/vand.geojson", true), getJSON("data/oerred.geojson", true),
-    getJSON("artsregler.json", true).catch(() => null), getJSON("arter.json", true).catch(() => null),
+    getJSON("artsregler.json", true).catch(() => null), getJSON("arter.json", true).catch(() => null), getJSON("data/pladser.geojson", true).catch(() => null),
   ]);
   state.coast = coast; state.points = points; state.meta = meta; state.rules = rules; state.arter = arter;
   state.oerred = oerred && oerred.features && oerred.features.length ? oerred : null;
@@ -461,6 +568,7 @@ async function loadStatic() {
     $("tVand").closest(".toggle").style.opacity = 0.45;
   }
   assignAreas();
+  linkPlaces(places);
   // Havtemperatur hentes for grove grupper af vindpunkter (temperaturen ændrer sig langsomt i rummet).
   const groups = new Map();
   state.sstGroup = points.map(([lon, lat]) => {
@@ -753,8 +861,15 @@ function addLayers() {
     paint: { "line-color": SEL_COLOR, "line-width": W((w) => w + 7), "line-opacity": ["case", on, 0.9, 0] } });
   map.addLayer({ id: "coast-casing", type: "line", source: "coast", layout: { "line-cap": "round", "line-join": "round" },
     paint: { "line-color": ["case", reg, REG_COLOR, "#ffffff"], "line-width": W((w) => ["case", reg, w + 4, w + 2]), "line-opacity": 0.95 } });
+  if (state.places) {
+    map.addSource("pladser", { type: "geojson", data: state.places, attribution: "Pladser: © OpenStreetMap via Overture Maps" });
+  }
   map.addLayer({ id: "coast", type: "line", source: "coast", layout: { "line-cap": "round", "line-join": "round" },
     paint: { "line-width": width, "line-color": coastColorExpr() } });
+  if (state.places) {
+    map.addLayer({ id: "pladser", type: "circle", source: "pladser", minzoom: 9.5, layout: { visibility: state.layers.pladser ? "visible" : "none" },
+      paint: { "circle-color": "#ffffff", "circle-stroke-color": SEL_COLOR, "circle-stroke-width": 2, "circle-radius": ["interpolate", ["linear"], ["zoom"], 9.5, 2.5, 12, 5, 15, 7] } });
+  }
 }
 
 function setVis(id, on) { if (map && map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none"); }
@@ -775,8 +890,9 @@ function syncDockHeight() {
 }
 
 // ------------------------------------------------------------------ valg af strækning
-let popup = null, popAt = null, detailsOpen = false;
-function select(f, lngLat, fit = true) {
+let popup = null, popAt = null, detailsOpen = false, selPlace = null;
+function select(f, lngLat, fit = true, place = null) {
+  selPlace = place || (f && placeOf.get(f)) || null; // valgt fra listen, ellers den nærmeste
   if (sel && map.getSource("coast")) map.setFeatureState({ source: "coast", id: sel.properties.i }, { sel: false });
   sel = f;
   if (sel) {
@@ -849,6 +965,7 @@ function update() {
     }
   }
   renderCard();
+  renderNear();
 }
 
 function renderWhen(t) {
@@ -1048,6 +1165,15 @@ function renderCard() {
     near = `<p class="near">Gydevandløb inden for 10 km: ${parts.join(", ")} (DTU Aqua).</p>`;
   }
 
+  // Adgang
+  let access = "";
+  const place = selPlace;
+  if (place) {
+    const q = place.properties;
+    access = `<div class="access"><div><b>${esc(q.n)}</b><span>${esc(accessText(q))}. Tjek skiltning.</span>${q.note ? `<span class="warn">${esc(q.note)}</span>` : ""}</div>` +
+      `<a href="${routeUrl(place)}" target="_blank" rel="noopener noreferrer">Rute</a></div>`;
+  }
+
   // Blink
   let lure = "";
   if (r.v != null && !r.banned && r.cls !== 4) {
@@ -1109,7 +1235,7 @@ function renderCard() {
   const html = `<div class="pop" aria-live="polite"><div class="card-head"><div><div class="verdict" style="color:${c[r.cls]}">${LABELS[r.cls]}</div>` +
     `<div class="for">for ${esc(profile().name.toLowerCase())}, ${esc(when)}</div></div>` +
     `<button class="close" id="closeCard" aria-label="Luk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>` +
-    `<p class="why">${esc(why)}</p>${seasonLine}${near}${lure}${chips}${rules.length ? `<div class="rules">${rules.join("")}</div>` : ""}${details}</div>`;
+    `<p class="why">${esc(why)}</p>${access}${seasonLine}${near}${lure}${chips}${rules.length ? `<div class="rules">${rules.join("")}</div>` : ""}${details}</div>`;
   const old = popup.getElement() && popup.getElement().querySelector(".pop");
   const scroll = old ? old.scrollTop : 0;
   const wrap = document.createElement("div");
@@ -1147,9 +1273,16 @@ function bindUI() {
   $("openSettings").onclick = openSheet;
   $("closeSettings").onclick = closeSheet;
   $("sheet").addEventListener("click", (e) => { if (e.target === $("sheet")) closeSheet(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { if ($("sheet").classList.contains("open")) closeSheet(); else if (sel) select(null); } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { if ($("sheet").classList.contains("open")) closeSheet(); else if (nearOpen) closeNear(); else if (sel) select(null); } });
 
-  const toggles = { tSat: ["sat", ["sat"]], tFred: ["fred", ["fred-fill", "fred-line", "fred-omr"]], tVand: ["vand", ["vand"]], tOerred: ["oerred", ["oerred"]] };
+  $("nearBtn").onclick = openNear;
+  $("closeNear").onclick = closeNear;
+  $("near").addEventListener("click", (e) => { if (e.target === $("near")) closeNear(); });
+  $("nearMe").onclick = locateMe;
+  $("nearMap").onclick = () => nearFromMap("fra kortets midte");
+  for (const b of document.querySelectorAll("#nearRadius button")) b.onclick = () => { state.near.radius = +b.dataset.km; store.set("near", { radius: state.near.radius }); renderNear(); };
+
+  const toggles = { tSat: ["sat", ["sat"]], tFred: ["fred", ["fred-fill", "fred-line", "fred-omr"]], tVand: ["vand", ["vand"]], tOerred: ["oerred", ["oerred"]], tPladser: ["pladser", ["pladser"]] };
   for (const [id, [key, layers]] of Object.entries(toggles)) {
     $(id).checked = !!state.layers[key];
     $(id).addEventListener("change", (e) => { state.layers[key] = e.target.checked; store.set("layers", state.layers); layers.forEach((l) => setVis(l, e.target.checked)); });
@@ -1190,6 +1323,8 @@ async function main() {
     return;
   }
   if (!state.vand) $("tVandRow").classList.add("off");
+  if (state.places) $("nearBtn").hidden = false;
+  else { $("tPladserRow").classList.add("off"); $("tPladser").disabled = true; }
   if (!state.oerred) { $("tOerredRow").classList.add("off"); $("tOerred").disabled = true; }
   const m = state.meta;
   if (m) $("metaInfo").textContent = `Kortdata er bygget ${new Date(m.built).toLocaleDateString("da-DK", { day: "numeric", month: "long", year: "numeric" })} og dækker ${(m.counts.segments || 0).toLocaleString("da-DK")} kyststrækninger og ${m.counts.fredning || 0} fredningszoner.`;

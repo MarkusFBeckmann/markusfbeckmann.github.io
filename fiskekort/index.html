@@ -105,6 +105,26 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin-top:8px;font-
 dt{color:var(--dim)}
 dd{text-align:right;font-weight:600}
 
+/* ---------- fiskepladser ---------- */
+.when-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.when-row .when{margin-top:0}
+.near-btn{flex:none;background:var(--navy);color:#fff;border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:700}
+.near-btn[hidden]{display:none}
+.access{display:flex;align-items:center;gap:10px;margin-top:10px;padding:9px 11px;border-radius:var(--r-sm);background:var(--panel-2);font-size:13.5px}
+.access div{flex:1;min-width:0}
+.access span{display:block;color:var(--soft)}
+.access a,.spot a{flex:none;font-weight:700;font-size:13.5px;color:var(--navy);border:1px solid var(--navy);border-radius:999px;padding:6px 12px;text-decoration:none}
+.warn{color:#9a3412!important;font-weight:600}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+.seg button{border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600;color:var(--dim)}
+.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.spot{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.spot button{flex:1;min-width:0;display:flex;gap:11px;text-align:left}
+.spot i{flex:none;width:12px;height:12px;border-radius:50%;margin-top:5px}
+.spot b{font-size:15.5px;font-weight:700}
+.spot small{display:block;font-size:13px;color:var(--soft)}
+#nearList{margin-top:6px;min-height:120px}
+
 /* ---------- indstillinger ---------- */
 .sheet{position:fixed;inset:0;z-index:20;background:rgba(15,23,42,.35);display:none;justify-content:flex-end}
 .sheet.open{display:flex}
@@ -165,10 +185,22 @@ select{font:inherit;color:var(--text);background:#fff;padding:6px 8px;border-rad
         <div class="days" id="days" role="group" aria-label="Vælg dag"></div>
         <button class="now" id="now">Nu</button>
       </div>
-      <div class="when" id="when">I dag</div>
+      <div class="when-row"><div class="when" id="when">I dag</div><button class="near-btn" id="nearBtn" hidden>Nær mig</button></div>
       <div class="tl" id="tl" role="slider" tabindex="0" aria-label="Vælg tidspunkt" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></div>
       <div class="caption" id="caption"></div>
     </div>
+  </div>
+</div>
+
+<div class="sheet" id="near" aria-hidden="true">
+  <div class="panel" role="dialog" aria-labelledby="nearTitle">
+    <button class="close" id="closeNear" aria-label="Luk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 id="nearTitle">Bedste pladser nær dig</h2>
+    <p><b id="nearFor"></b><br>Afstand i luftlinje <span id="nearFrom">fra din position</span>.</p>
+    <div class="seg" id="nearRadius" role="group" aria-label="Afstand"><button data-km="10">10 km</button><button data-km="25">25 km</button><button data-km="50">50 km</button></div>
+    <div id="nearList" aria-live="polite"></div>
+    <div class="seg"><button id="nearMe">Brug min position</button><button id="nearMap">Brug kortets midte</button></div>
+    <p class="fine">Pladserne er beregnet ud fra adgang og dybde, ikke fangster. Tjek skiltning, især ved moler og private veje. Din position sendes ikke videre af kortet og gemmes ikke.</p>
   </div>
 </div>
 
@@ -192,6 +224,7 @@ select{font:inherit;color:var(--text);background:#fff;padding:6px 8px;border-rad
     <h3>Kortlag</h3>
     <label class="toggle">Luftfoto <input type="checkbox" id="tSat"></label>
     <label class="toggle">Fredningszoner <input type="checkbox" id="tFred" checked></label>
+    <label class="toggle" id="tPladserRow">Fiskepladser <input type="checkbox" id="tPladser" checked></label>
     <label class="toggle" id="tVandRow">Vandkvalitet <input type="checkbox" id="tVand"></label>
     <label class="toggle" id="tOerredRow">Havørred-vandløb <input type="checkbox" id="tOerred"></label>
     <div class="legend small" id="oerredLegend">
@@ -225,6 +258,7 @@ select{font:inherit;color:var(--text);background:#fff;padding:6px 8px;border-rad
       <li><b>Vind</b> fra DMI's model sammenlignes med kystens retning. Pålandsvind i den rette styrke er bedst for havørred, men fralandsvind giver ikke længere rødt alene.</li>
       <li><b>Uklart vand:</b> efter mindst 8 timers kraftig pålandsvind eller hård vind det seneste halvandet døgn bliver havørred og hornfisk højst gule.</li>
       <li><b>Havtemperatur og lys</b> trækker op eller ned for hver art.</li>
+      <li><b>Fiskepladser</b> (hvide prikker, når du zoomer ind) er steder med højst 1,5 km gang fra P-plads eller vej og mindst 2 m dybde 400 m ude, eller en mole eller bro. De er beregnet ud fra OpenStreetMap og viser adgang, ikke om der er fisk. "P-plads ikke kortlagt" betyder, at kortet ikke kender en.</li>
       <li><b>Vandkvalitet:</b> kystvande i dårlig økologisk tilstand bliver højst gule.</li>
       <li><b>Fredningsbælter</b> gælder på den valgte dato og overstyrer alt. Store og uklare zoner er kontrolleret mod bekendtgørelserne.</li>
       <li><b>Torsk:</b> hvor lystfiskeri efter torsk er forbudt, er kysten lilla, når du vælger torsk. Forbuddet dækker Østersøen, bælterne og Øresund, og Kattegat fra 1. januar 2027. Isefjord og Roskilde Fjord er uafklarede og regnes som forbudt.</li>
@@ -233,7 +267,7 @@ select{font:inherit;color:var(--text);background:#fff;padding:6px 8px;border-rad
     </ul>
     <h3>Vigtigt</h3>
     <p>Kortet er et planlægningsværktøj. Det erstatter ikke de gældende regler, og vurderingerne er endnu ikke prøvet af mod fangster.</p>
-    <p class="fine">Data: OpenStreetMap-bidragydere (ODbL), Fiskeristyrelsen, Miljøstyrelsen, DTU Aqua (Ørredkortet), EMODnet Bathymetry og Geology (CC BY 4.0), Open-Meteo.com og DMI (CC BY 4.0), OpenFreeMap.</p>
+    <p class="fine">Data: OpenStreetMap-bidragydere (ODbL), også via Overture Maps, Fiskeristyrelsen, Miljøstyrelsen, DTU Aqua (Ørredkortet), EMODnet Bathymetry og Geology (CC BY 4.0), Open-Meteo.com og DMI (CC BY 4.0), OpenFreeMap.</p>
   </div>
 </div>
 

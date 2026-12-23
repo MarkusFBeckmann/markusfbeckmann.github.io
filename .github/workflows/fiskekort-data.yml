@@ -48,6 +48,10 @@ jobs:
         id: build
         run: python -u fiskekort/pipeline/build.py --out fiskekort/data --cache ~/.cache/fiskekort
 
+      # Fiskepladser: fejler hentningen, beholder scriptet de gamle pladser og kobler dem til den nye kyst.
+      - name: Beregn fiskepladser
+        run: python -u fiskekort/pipeline/pladser.py --data fiskekort/data --cache /tmp/overture
+
       # Ved fejl skriver build.py kun _build_log.json (data røres ikke), så loggen kan ses i repoet.
       - name: Commit data
         if: always()

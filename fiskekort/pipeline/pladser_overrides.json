@@ -1,0 +1,31 @@
+{
+  "_om": "Håndkontrollerede rettelser til de beregnede pladser. Brug koordinater, ikke strækningernes id, for de kan skifte. skjul: fjern alle pladser inden for radius (m). ret: ret nærmeste plads (n, note, gp, gv). tilfoej: ny plads (n, lat, lon, evt. note).",
+  "skjul": [],
+  "ret": [
+    {
+      "lat": 55.28502,
+      "lon": 10.82778,
+      "radius": 300,
+      "n": "Slipshavn",
+      "note": "Den yderste spids er militært område med adgang forbudt.",
+      "kilde": "VisitDenmark"
+    },
+    {
+      "lat": 55.23846,
+      "lon": 10.8091,
+      "radius": 300,
+      "n": "Tårup Strand",
+      "note": "Grusvejen til sommerhusene er privat. Kør og parkér ikke på den.",
+      "kilde": "VisitDenmark"
+    },
+    {
+      "lat": 56.00177,
+      "lon": 11.28665,
+      "radius": 300,
+      "n": "Gniben",
+      "note": "Ligger ved militært område. P-pladsen på spidsen kan være lukket ved øvelser.",
+      "kilde": "VisitOdsherred"
+    }
+  ],
+  "tilfoej": []
+}
