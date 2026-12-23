@@ -14,7 +14,7 @@
   /* Lyst tema: hvidt kort og hvide paneler som i den første version. */
   --bg:#f8fafc; --panel:#ffffff; --panel-2:#f1f5f9; --line:#e2e8f0;
   --text:#0f172a; --soft:#475569; --dim:#64748b; --navy:#0f2a3a;
-  --good:#16a34a; --ok:#eab308; --bad:#dc2626; --ban:#6d28d9; --none:#94a3b8; --reg:#ea580c;
+  --good:#16a34a; --ok:#eab308; --bad:#dc2626; --ban:#6d28d9; --off:#475569; --none:#94a3b8; --reg:#ea580c;
   --r-lg:18px; --r-md:12px; --r-sm:8px;
   --shadow:0 6px 24px rgba(15,23,42,.18);
   --font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -55,7 +55,7 @@ a{color:inherit}
 .tday{flex:none}
 .bars{display:flex;align-items:flex-end;gap:1px;height:46px}
 .bars i{display:block;width:4px;border-radius:2px 2px 1px 1px;background:var(--none);min-height:3px;transition:height .25s ease}
-.bars i.c3{background:var(--good)} .bars i.c2{background:var(--ok)} .bars i.c1{background:var(--bad)} .bars i.c9{background:var(--ban)}
+.bars i.c3{background:var(--good)} .bars i.c2{background:var(--ok)} .bars i.c1{background:var(--bad)} .bars i.c9{background:var(--ban)} .bars i.c4{background:var(--off)}
 .bars i.past{opacity:.3}
 .bars i.on{box-shadow:0 0 0 2px var(--navy);width:6px}
 .dl{font-size:12px;color:var(--dim);margin-top:5px;white-space:nowrap}
@@ -79,6 +79,7 @@ a{color:inherit}
 .close svg{width:14px;height:14px}
 .why{margin-top:10px;font-size:15px;line-height:1.45}
 .near{margin-top:8px;font-size:13.5px;color:var(--soft);padding-left:10px;border-left:3px solid #3b82f6}
+.near.season{border-left-color:var(--navy)}
 .lure{display:flex;gap:10px;align-items:center;margin-top:10px;padding:9px 10px;border:1px solid var(--line);border-radius:var(--r-sm)}
 .swatches{display:flex;flex:none}
 .swatches i{display:block;width:20px;height:20px;border-radius:50%;border:2px solid #fff;margin-left:-6px;box-shadow:0 0 0 1px rgba(15,23,42,.25)}
@@ -182,7 +183,8 @@ select{font:inherit;color:var(--text);background:#fff;padding:6px 8px;border-rad
       <span><i style="background:var(--good)"></i>Gode forhold</span>
       <span><i style="background:var(--ok)"></i>Middel</span>
       <span><i style="background:var(--bad)"></i>Dårlige forhold</span>
-      <span><i style="background:var(--ban)"></i>Fiskeri forbudt</span>
+      <span><i style="background:var(--off)"></i>Ikke i sæson</span>
+      <span><i style="background:var(--ban)"></i>Forbudt eller fredet</span>
       <span><i class="ring"></i>Særlige regler</span>
       <span><i style="background:var(--none)"></i>Ingen vinddata</span>
     </div>
@@ -198,7 +200,7 @@ select{font:inherit;color:var(--text);background:#fff;padding:6px 8px;border-rad
       <span><b class="dot" style="background:#93c5fd"></b>Moderat</span>
       <span><b class="dot" style="background:#cbd5e1"></b>Dårlig</span>
     </div>
-    <p class="fine" style="margin-top:6px">Havørred-vandløb er DTU Aquas Ørredkort: tætheden af ørredyngel ved ca. 5.600 målestationer i vandløb. Det påvirker ikke kystens farve.</p>
+    <p class="fine" style="margin-top:6px">Havørred-vandløb er DTU Aquas Ørredkort: tætheden af ørredyngel ved ca. 5.600 målestationer i vandløb. Mange gode stationer tæt på trækker havørred lidt op.</p>
     <label class="toggle">Farver for farveblinde <input type="checkbox" id="tCb"></label>
 
     <div id="customBox">
@@ -218,13 +220,15 @@ select{font:inherit;color:var(--text);background:#fff;padding:6px 8px;border-rad
 
     <h3>Sådan vurderes kysten</h3>
     <ul>
-      <li><b>Vind</b> fra DMI's model sammenlignes med kystens retning. Pålandsvind i den rette styrke er bedst for havørred.</li>
+      <li><b>Sted og forhold tæller lige meget.</b> Stedet er artens sæson i farvandet, som bund, dybde og ørredvandløb kan flytte lidt. Forholdene er vind, havtemperatur og lys.</li>
+      <li><b>Sæson</b> er et skøn pr. farvand og måned ud fra Fiskeatlasset og DTU Aqua. Med få fisk i farvandet bliver kysten højst gul.</li>
+      <li><b>Vind</b> fra DMI's model sammenlignes med kystens retning. Pålandsvind i den rette styrke er bedst for havørred, men fralandsvind giver ikke længere rødt alene.</li>
       <li><b>Uklart vand:</b> efter mindst 8 timers kraftig pålandsvind eller hård vind det seneste halvandet døgn bliver havørred og hornfisk højst gule.</li>
-      <li><b>Havtemperatur, lys, dybde og bund</b> trækker op eller ned for hver art.</li>
+      <li><b>Havtemperatur og lys</b> trækker op eller ned for hver art.</li>
       <li><b>Vandkvalitet:</b> kystvande i dårlig økologisk tilstand bliver højst gule.</li>
       <li><b>Fredningsbælter</b> gælder på den valgte dato og overstyrer alt. Store og uklare zoner er kontrolleret mod bekendtgørelserne.</li>
-      <li><b>Torsk:</b> hvor lystfiskeri efter torsk er forbudt, står det i popup'en, og farven gælder kun fladfisk. Forbuddet dækker Østersøen, bælterne og Øresund, og Kattegat fra 1. januar 2027. Isefjord og Roskilde Fjord er uafklarede og regnes som forbudt.</li>
-      <li><b>Havørred-vandløb</b> (DTU Aquas Ørredkort) vises som et lag og som en linje i popup'en: hvor mange målestationer med god eller høj ørredyngel, der ligger inden for 10 km. Det er en indikator for, hvor havørreden kommer fra, ikke en optælling af fisk ved kysten, og det ændrer ikke kystens farve.</li>
+      <li><b>Torsk:</b> hvor lystfiskeri efter torsk er forbudt, er kysten lilla, når du vælger torsk. Forbuddet dækker Østersøen, bælterne og Øresund, og Kattegat fra 1. januar 2027. Isefjord og Roskilde Fjord er uafklarede og regnes som forbudt.</li>
+      <li><b>Havørred-vandløb</b> (DTU Aquas Ørredkort) vises som et lag og som en linje i popup'en: hvor mange målestationer med god eller høj ørredyngel, der ligger inden for 10 km. Det er en indikator for, hvor havørreden kommer fra, ikke en optælling af fisk ved kysten, og tæller kun lidt i farven.</li>
       <li><b>Blink og pirk</b> er et forslag ud fra lys, skydække, uklart vand og bund. Det er lystfiskertradition, ikke målt viden.</li>
     </ul>
     <h3>Vigtigt</h3>
