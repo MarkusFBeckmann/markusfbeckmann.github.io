@@ -266,7 +266,7 @@ function drawInsta() {
   }).join("") + (rest.length ? `<section class="rest"><h3>${sets.length || mine.length ? "Andre insta smokes" : "Insta smokes"} fra spawn</h3><div class="thumbs">${rest.map(thumb).join("")}</div></section>` : "");
 }
 
-const AIM = `<svg class="aim" viewBox="0 0 44 44" aria-hidden="true">${'<path d="M22 3v11M22 30v11M3 22h11M30 22h11"/>'.repeat(2)}</svg>`;
+const AIM = `<svg class="aim" viewBox="0 0 44 44" aria-hidden="true">${'<path d="M22 8v11M22 25v11M8 22h11M25 22h11"/>'.repeat(2)}</svg>`;
 
 function drawView(video) {
   const n = items[cur], title = `${n.to} fra ${n.from}`;
