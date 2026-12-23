@@ -1,6 +1,6 @@
 # CS2 lineups
 
-Smokes og mollies til det map og den side, der spilles. Vises på https://<brugernavn>.github.io/cs2/.
+Smokes, mollies og flashes til det map og den side, der spilles. Vises på https://<brugernavn>.github.io/cs2/.
 
 - `index.html`: siden. T/CT vælges med knappen. Map kommer fra Faceit, når serveren er sat op, ellers vælges det manuelt.
 - `lineups.json`: data. Lineup-billeder, video og radarkort hentes direkte fra csnades.gg, når siden vises. Intet af det ligger i repoet.
@@ -20,7 +20,7 @@ Felter pr. lineup:
 
 - `slug`: sidste del af adressen på csnades.gg. `img`: mappen med lineup-billedet på assets.csnades.gg.
 - `a` og `b`: hvor man står, og hvor den lander, i promille af radarbilledets bredde og højde. `lower: true`, hvis den lander på nederste etage.
-- `type`: `smoke` eller `molly`. `click`: `left`, `jump`, `jump-both`. `move`: `stationary`, `running`, `walking`, `crouched`, `crouch-walking`.
+- `type`: `smoke`, `molly` eller `flash`. `click`: `left`, `right`, `both`, `jump`, `jump-right`, `jump-both`. `move`: `stationary`, `running`, `walking`, `crouched`, `crouch-walking`.
 
 ## Opsætning af Faceit
 
