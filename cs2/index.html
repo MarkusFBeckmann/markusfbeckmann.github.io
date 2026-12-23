@@ -96,6 +96,12 @@
   .shot .lens { position:absolute; z-index:2; right:0; top:0; width:30%; aspect-ratio:1; overflow:hidden; border:solid var(--bg); border-width:0 0 4px 4px; border-bottom-left-radius:12px; }
   .shot .lens img { position:absolute; left:50%; top:50%; width:calc(400% / .3); max-width:none; height:auto; transform:translate(-50%,-50%); }
   .shot.zoom .lens { display:none; }
+  /* Sådan kastes den: bevægelse, evt. hop, og museknap */
+  .throw { position:absolute; z-index:3; right:0; top:0; display:flex; gap:clamp(3px,1cqw,8px); padding:clamp(3px,.8cqw,6px) clamp(5px,1.2cqw,10px); border-bottom-left-radius:10px; background:rgb(14 16 17 / .82); }
+  .throw svg { display:block; width:clamp(20px,4.6cqw,34px); aspect-ratio:1; fill:none; stroke:#fff; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  .throw .head-dot { fill:#fff; stroke:none; }
+  .throw .btn { fill:#3dff6e; stroke:none; }
+  .view { container-type:inline-size; }
   .view iframe { display:block; width:100%; height:520px; border:0; border-radius:12px; background:var(--deep); }
 
   /* Insta smokes under lineuppet */
@@ -285,15 +291,32 @@ function drawInsta() {
   }).join("") + (rest.length ? `<section class="rest"><h3>${sets.length || mine.length ? "Andre insta smokes" : "Insta smokes"} fra spawn</h3><div class="thumbs">${rest.map(thumb).join("")}</div></section>` : "");
 }
 
+// Ikoner til kastet. Ordene står som tooltip.
+const CROUCH = '<circle class="head-dot" cx="13" cy="7.5" r="2.7"/><path d="M11.5 11.5L7.5 16.5H13.5L12.5 21.5M7.5 16.5L6 21.5M11.5 12L16 14.5"/>';
+const MOVE_ICON = {
+  stationary: '<circle class="head-dot" cx="12" cy="4" r="2.7"/><path d="M7.5 14.5V9.5Q7.5 8.5 8.5 8.5H15.5Q16.5 8.5 16.5 9.5V14.5M10.6 9V22M13.4 9V22"/>',
+  walking: '<circle class="head-dot" cx="12.5" cy="4" r="2.7"/><path d="M12 8.5L11.5 14.5L15 18L15.5 22M11.5 14.5L10 18.5L7 22M12 9L16 12.5M12 9L8 13"/>',
+  running: '<circle class="head-dot" cx="16.5" cy="4" r="2.7"/><path d="M14 8.5L11 14.5L15.5 17L14 22M11 14.5L8.5 18.5H4M14 9L17 12.5L20.5 11.5M14 8.5L9.5 8.5L7.5 12M1.5 8H5M1 12H4"/>',
+  crouched: CROUCH,
+  "crouch-walking": CROUCH + '<path d="M17 20H22.5M20.2 17.7L22.5 20L20.2 22.3"/>',
+};
+const JUMP_ICON = '<path d="M12 17V3.5M6 9.5L12 3.5L18 9.5M5 21.5H19"/>';
+const mouse = (l, r) => `${l ? '<path class="btn" d="M12 2A6 6 0 0 0 6 8V10H12Z"/>' : ""}${r ? '<path class="btn" d="M12 2A6 6 0 0 1 18 8V10H12Z"/>' : ""}<rect x="6" y="2" width="12" height="20" rx="6"/><path d="M6 10H18M12 2V10"/>`;
+function throwIcons(n) {
+  const both = /both/.test(n.click), right = /right/.test(n.click), words = `${MOVE[n.move]}, ${CLICK[n.click]}`;
+  const icons = [MOVE_ICON[n.move], ...(/^jump/.test(n.click) ? [JUMP_ICON] : []), mouse(!right, right || both)];
+  return `<span class="throw" title="${words}">${icons.map(i => `<svg viewBox="0 0 24 24">${i}</svg>`).join("")}</span>`;
+}
+
 const AIM = `<svg class="aim" viewBox="0 0 44 44" aria-hidden="true">${'<path d="M22 8v11M22 25v11M8 22h11M25 22h11"/>'.repeat(2)}</svg>`;
 
 function drawView(video) {
   const n = items[cur], title = `${n.to} fra ${n.from}`;
-  $(".view").innerHTML = `<div class="head"><div><h2>${title}</h2><p class="how">${TYPES[n.type][0]}: ${MOVE[n.move]}, ${CLICK[n.click]}</p></div>
+  $(".view").innerHTML = `<div class="head"><div><h2>${title}</h2><p class="how">${TYPES[n.type][0]}${video ? `: ${MOVE[n.move]}, ${CLICK[n.click]}` : ""}</p></div>
     <div class="tools"><button class="star" aria-label="Mine nades" title="Gem i Mine nades" aria-pressed="${starred(n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR}"/></svg><span>Mine nades</span></button>
     <div class="seg" role="group" aria-label="Visning"><button data-video="0" aria-pressed="${!video}">Lineup</button><button data-video="1" aria-pressed="${!!video}">Video</button></div></div></div>
     ${video ? `<iframe src="${n.url}" title="${title}" allow="autoplay; fullscreen; clipboard-write"></iframe>`
-      : `<button class="shot" aria-label="Zoom ind på sigtepunktet"><img src="https://assets.csnades.gg/nades/${n.img}/lineup.webp" alt="Sigtepunkt: ${title}">${AIM}<span class="lens"><img src="https://assets.csnades.gg/nades/${n.img}/lineup.webp" alt="">${AIM}</span></button>`}`;
+      : `<button class="shot" aria-label="${MOVE[n.move]}, ${CLICK[n.click]}. Zoom ind på sigtepunktet"><img src="https://assets.csnades.gg/nades/${n.img}/lineup.webp" alt="Sigtepunkt: ${title}">${AIM}<span class="lens"><img src="https://assets.csnades.gg/nades/${n.img}/lineup.webp" alt="">${AIM}</span>${throwIcons(n)}</button>`}`;
   // Kan billedet ikke hentes, vises videoen i stedet.
   const img = $(".shot img");
   if (img) img.onerror = () => drawView(true);
