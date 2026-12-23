@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-23",
   "places": [
     {
       "id": "bar-solis",
@@ -8283,6 +8283,60 @@
       ],
       "hoursSrc": "google",
       "hoursDate": "2026-12-18"
+    },
+    {
+      "id": "bistro-boheme",
+      "name": "Bistro Boheme",
+      "type": "Fransk",
+      "address": "Esplanaden 8, 1263 København K",
+      "note": "Klassisk fransk bistro ved kokken Per Thøstesen.",
+      "lat": 55.687356,
+      "lon": 12.591383,
+      "approx": false,
+      "price": 3,
+      "priceSrc": "google",
+      "hours": [
+        [],
+        [
+          [
+            690,
+            1500
+          ]
+        ],
+        [
+          [
+            690,
+            1500
+          ]
+        ],
+        [
+          [
+            690,
+            1500
+          ]
+        ],
+        [
+          [
+            690,
+            1500
+          ]
+        ],
+        [
+          [
+            690,
+            1500
+          ]
+        ],
+        [
+          [
+            690,
+            1500
+          ]
+        ]
+      ],
+      "hoursSrc": "google",
+      "hoursDate": "2026-12-23",
+      "website": "https://bistroboheme.dk"
     }
   ]
 }
