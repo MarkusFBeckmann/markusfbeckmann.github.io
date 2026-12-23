@@ -8,8 +8,10 @@ Siden: https://<brugernavn>.github.io/fiskekort/
 
 - **Kysten** (OpenStreetMap) er delt op i stykker. Hvert stykke kender sin retning ud mod vandet (tjekkes mod Miljøstyrelsens vandpolygoner ved hvert build).
 - **Vind** hentes i browseren fra Open-Meteo (DMI HARMONIE de første ~2,5 døgn, derefter ECMWF): 2 døgn bagud og 12 frem. Gemmes 45 min i browseren.
-- **Uklart vand:** mindst 8 timer med kraftig pålandsvind (≥ 9 m/s) eller hård vind (≥ 13 m/s) de seneste 36 timer → højst gul for havørred og hornfisk.
-- **Havtemperatur** fra Open-Meteo Marine, **lys** (sol op/ned beregnes lokalt), **dybde** (EMODnet Bathymetry) og **bundtype** (EMODnet Geology) giver plus eller minus pr. art.
+- **Havdata** (temperatur, bølger, vandstand, is) fra DMI's modeller DKSS og WAM. `hav/hav.py` kører fire gange i døgnet i `.github/workflows/fiskekort-hav.yml` og lægger `hav.json` på grenen `fiskekort-hav` (ét commit, overskrives). Rækker 5 døgn; derefter holdes temperaturen fast. Mangler filen, bruges Open-Meteo Marine og vindreglen.
+- **Stopgrænser** (`limits()` i `app.js`): én faktor kan alene give rød eller højst gul. Temperaturgrænserne `stop` og `koldt` står i `SPECIES`.
+- **Uklart vand:** mindst 8 timer med bølger ≥ 0,6 m. Uden bølgedata: kraftig pålandsvind (≥ 9 m/s) eller hård vind (≥ 13 m/s) de seneste 36 timer → højst gul for havørred og hornfisk.
+- **Havtemperatur**, **lys** (sol op/ned beregnes lokalt), **dybde** (EMODnet Bathymetry) og **bundtype** (EMODnet Geology) giver plus eller minus pr. art.
 - **Sæson** pr. art, farvand og måned står i `arter.json` (0 ikke ventet, 1 få, 2 almindelig, 3 højsæson). Scoren er halvt sted (sæson ± bund, dybde og ørredvandløb) og halvt forhold (vind, temperatur, lys).
 - **Arter** har hver deres grænser (se `SPECIES` øverst i `app.js`). "Generelt" har skydeknapper.
 - **Fredningsbælter** hentes fra Fiskeristyrelsens ArcGIS-lag. Zoner, hvor lagets periode er forkert eller uklar, er håndkontrolleret mod bekendtgørelserne i `pipeline/fredning_overrides.json`.
@@ -32,6 +34,7 @@ Scoren er en hypotese, der endnu ikke er kalibreret mod rigtige fangster.
 | `data/_build_log.json` | Log og fund fra datakilderne (til fejlfinding) |
 | `data/vand.geojson` | Økologisk tilstand pr. kystvand (VP3) |
 | `data/pladser.geojson` | Fiskepladser (ODbL). `n` = navn, `k` = kyststrækninger man kan nå, `gp`/`gv` = meter til fods fra P-plads/vej (`gp` null = ikke kortlagt), `t` = kysttype |
+| `hav/hav.py` | Henter DMI's havdata |
 | `pipeline/build.py` | Bygger data-filerne |
 | `pipeline/pladser.py` | Beregner fiskepladser, kører efter build.py |
 | `pipeline/pladser_overrides.json` | Håndkontrollerede rettelser til pladser |
