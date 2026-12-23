@@ -27,7 +27,12 @@
      {"type": "smoke", "slug": "window-from-t-spawn-c", "to": "Window", "from": "T Spawn", "click": "jump", "move": "running"},
      {"type": "smoke", "slug": "mid-window-from-t-spawn-a", "to": "Mid Window", "from": "T Spawn", "click": "jump", "move": "crouch-walking"},
      {"type": "smoke", "slug": "top-mid-from-t-spawn", "to": "Top Mid", "from": "T Spawn", "click": "left", "move": "stationary"},
-     {"type": "smoke", "slug": "connector-from-t-spawn", "to": "Connector", "from": "T Spawn", "click": "jump", "move": "stationary"}
+     {"type": "smoke", "slug": "connector-from-t-spawn", "to": "Connector", "from": "T Spawn", "click": "jump", "move": "stationary"},
+     {"type": "smoke", "slug": "stairs-from-t-spawn", "to": "Stairs", "from": "T Spawn", "click": "jump", "move": "stationary"},
+     {"type": "smoke", "slug": "jungle-from-t-spawn", "to": "Jungle", "from": "T Spawn", "click": "jump", "move": "stationary"},
+     {"type": "smoke", "slug": "catwalk-from-t-spawn", "to": "Catwalk", "from": "T Spawn", "click": "jump", "move": "stationary"},
+     {"type": "smoke", "slug": "deep-stairs-from-t-spawn", "to": "Deep Stairs", "from": "T Spawn", "click": "jump", "move": "walking"},
+     {"type": "smoke", "slug": "ticket-booth-from-t-spawn-fence", "to": "Ticket Booth", "from": "T Spawn Fence", "click": "jump", "move": "stationary"}
     ],
     "groups": [
      {
@@ -62,7 +67,7 @@
     "insta": [
      {"type": "smoke", "slug": "palace-from-ct-spawn", "to": "Palace", "from": "CT Spawn", "click": "jump", "move": "stationary"},
      {"type": "smoke", "slug": "a-ramp-from-ct-spawn", "to": "A Ramp", "from": "CT Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "apts-from-ct-spawn", "to": "Apts", "from": "CT Spawn"}
+     {"type": "smoke", "slug": "apts-from-ct-spawn", "to": "Apts", "from": "CT Spawn", "click": "jump", "move": "running"}
     ],
     "groups": [
      {
@@ -99,9 +104,11 @@
      {"type": "smoke", "slug": "mid-doors-from-t-spawn", "to": "Mid Doors", "from": "T Spawn", "click": "jump", "move": "stationary"},
      {"type": "smoke", "slug": "long-corner-from-t-spawn", "to": "Long Corner", "from": "T Spawn", "click": "jump", "move": "stationary"},
      {"type": "smoke", "slug": "xbox-from-t-spawn-corner", "to": "XBox", "from": "T Spawn Corner", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "xbox-from-t-spawn-railing-a", "to": "XBox", "from": "T Spawn Railing"},
-     {"type": "smoke", "slug": "mid-doors-from-t-spawn-railing", "to": "Mid Doors", "from": "T Spawn Railing"},
-     {"type": "smoke", "slug": "window-from-t-spawn", "to": "Window", "from": "T Spawn"}
+     {"type": "smoke", "slug": "xbox-from-t-spawn-railing-a", "to": "XBox", "from": "T Spawn Railing", "click": "jump", "move": "stationary"},
+     {"type": "smoke", "slug": "mid-doors-from-t-spawn-railing", "to": "Mid Doors", "from": "T Spawn Railing", "click": "jump", "move": "stationary"},
+     {"type": "smoke", "slug": "window-from-t-spawn", "to": "Window", "from": "T Spawn", "click": "jump", "move": "walking"},
+     {"type": "smoke", "slug": "b-doors-from-t-spawn", "to": "B Doors", "from": "T Spawn", "click": "jump", "move": "running"},
+     {"type": "smoke", "slug": "long-doors-anti-molly-from-t-spawn", "to": "Long Doors (anti-molly)", "from": "T Spawn", "click": "jump", "move": "stationary"}
     ],
     "groups": [
      {
@@ -143,7 +150,7 @@
       "lineups": [
        {"type": "smoke", "slug": "long-doors-from-elevator", "to": "Long Doors", "from": "Elevator", "click": "jump", "move": "stationary"},
        {"type": "molly", "slug": "dumpster-from-long-corner", "to": "Dumpster", "from": "Long Corner", "click": "left", "move": "running"},
-       {"type": "molly", "slug": "a-site-from-ct-spawn", "to": "A Site", "from": "CT Spawn"}
+       {"type": "molly", "slug": "a-site-from-ct-spawn", "to": "A Site", "from": "CT Spawn", "click": "left", "move": "stationary"}
       ]
      },
      {
@@ -171,8 +178,8 @@
      {"type": "smoke", "slug": "library-from-t-spawn", "to": "Library", "from": "T Spawn", "click": "jump", "move": "running"},
      {"type": "smoke", "slug": "ct-from-t-spawn", "to": "CT", "from": "T Spawn", "click": "jump", "move": "walking"},
      {"type": "smoke", "slug": "top-mid-from-t-spawn", "to": "Top Mid", "from": "T Spawn", "click": "left", "move": "stationary"},
-     {"type": "smoke", "slug": "arch-from-t-spawn", "to": "Arch", "from": "T Spawn"},
-     {"type": "smoke", "slug": "boiler-from-t-spawn", "to": "Boiler", "from": "T Spawn"}
+     {"type": "smoke", "slug": "arch-from-t-spawn", "to": "Arch", "from": "T Spawn", "click": "jump", "move": "running"},
+     {"type": "smoke", "slug": "boiler-from-t-spawn", "to": "Boiler", "from": "T Spawn", "click": "jump", "move": "walking"}
     ],
     "groups": [
      {
@@ -219,7 +226,8 @@
     ],
     "insta": [
      {"type": "smoke", "slug": "top-mid-from-ct-spawn", "to": "Top Mid", "from": "CT Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "half-wall-from-ct-spawn", "to": "Half Wall", "from": "CT Spawn", "click": "jump", "move": "stationary"}
+     {"type": "smoke", "slug": "half-wall-from-ct-spawn", "to": "Half Wall", "from": "CT Spawn", "click": "jump", "move": "stationary"},
+     {"type": "smoke", "slug": "stairs-from-ct-spawn", "to": "Stairs", "from": "CT Spawn", "click": "jump", "move": "stationary"}
     ],
     "groups": [
      {
@@ -259,8 +267,11 @@
     ],
     "insta": [
      {"type": "smoke", "slug": "top-mid-from-t-spawn", "to": "Top Mid", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "cat-from-t-spawn", "to": "Cat", "from": "T Spawn"},
-     {"type": "smoke", "slug": "cubby-from-t-spawn", "to": "Cubby", "from": "T Spawn"}
+     {"type": "smoke", "slug": "cat-from-t-spawn", "to": "Cat", "from": "T Spawn", "click": "jump", "move": "stationary"},
+     {"type": "smoke", "slug": "cubby-from-t-spawn", "to": "Cubby", "from": "T Spawn", "click": "jump", "move": "stationary"},
+     {"type": "smoke", "slug": "ct-from-t-spawn", "to": "CT", "from": "T Spawn", "click": "jump", "move": "running"},
+     {"type": "smoke", "slug": "donut-from-t-spawn", "to": "Donut", "from": "T Spawn", "click": "jump", "move": "stationary"},
+     {"type": "smoke", "slug": "jaguar-from-t-spawn", "to": "Jaguar", "from": "T Spawn", "click": "jump", "move": "stationary"}
     ],
     "groups": [
      {
@@ -318,7 +329,10 @@
      {"type": "smoke", "slug": "elbow-from-ct-spawn", "to": "Elbow", "from": "CT Spawn", "click": "jump", "move": "stationary"},
      {"type": "smoke", "slug": "b-doors-from-ct-spawn", "to": "B Doors", "from": "CT Spawn", "click": "jump", "move": "running"},
      {"type": "smoke", "slug": "a-stairs-from-ct-spawn", "to": "A Stairs", "from": "CT Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "b-ramp-from-ct-spawn", "to": "B Ramp", "from": "CT Spawn", "click": "jump", "move": "stationary"}
+     {"type": "smoke", "slug": "b-ramp-from-ct-spawn", "to": "B Ramp", "from": "CT Spawn", "click": "jump", "move": "stationary"},
+     {"type": "smoke", "slug": "a-main-from-ct-spawn", "to": "A Main", "from": "CT Spawn", "click": "jump", "move": "stationary"},
+     {"type": "smoke", "slug": "a-site-from-ct-spawn", "to": "A Site", "from": "CT Spawn", "click": "jump", "move": "stationary"},
+     {"type": "smoke", "slug": "donut-tunnel-from-ct-spawn", "to": "Donut Tunnel", "from": "CT Spawn", "click": "jump-both", "move": "walking"}
     ],
     "groups": [
      {
@@ -371,7 +385,10 @@
     "insta": [
      {"type": "smoke", "slug": "top-mid-from-t-spawn-b", "to": "Top Mid", "from": "T Spawn", "click": "jump", "move": "stationary"},
      {"type": "smoke", "slug": "canals-from-t-spawn", "to": "EBox", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "mid-from-t-spawn", "to": "Mid", "from": "T Spawn"}
+     {"type": "smoke", "slug": "mid-from-t-spawn", "to": "Mid", "from": "T Spawn", "click": "jump", "move": "stationary"},
+     {"type": "smoke", "slug": "b-site-from-t-spawn", "to": "B Site", "from": "T Spawn", "click": "jump", "move": "stationary"},
+     {"type": "smoke", "slug": "temple-from-t-spawn", "to": "Temple", "from": "T Spawn", "click": "jump", "move": "stationary"},
+     {"type": "smoke", "slug": "window-from-t-spawn", "to": "Window", "from": "T Spawn", "click": "jump", "move": "stationary"}
     ],
     "groups": [
      {
@@ -407,7 +424,8 @@
     "insta": [
      {"type": "smoke", "slug": "a-main-from-ct-spawn", "to": "A Main", "from": "CT Spawn", "click": "jump", "move": "stationary"},
      {"type": "smoke", "slug": "b-main-from-ct-spawn", "to": "B Main", "from": "CT Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "bridge-from-ct-spawn", "to": "Bridge", "from": "CT Spawn", "click": "jump", "move": "stationary"}
+     {"type": "smoke", "slug": "bridge-from-ct-spawn", "to": "Bridge", "from": "CT Spawn", "click": "jump", "move": "stationary"},
+     {"type": "smoke", "slug": "canals-from-ct-spawn", "to": "Canals", "from": "CT Spawn", "click": "jump", "move": "stationary"}
     ],
     "groups": [
      {
@@ -435,9 +453,10 @@
      {"type": "smoke", "slug": "outside-main-from-t-spawn", "to": "Outside Main", "from": "T Spawn", "click": "jump", "move": "running"},
      {"type": "smoke", "slug": "front-garage-from-t-spawn", "to": "Front Garage", "from": "T Spawn", "click": "jump", "move": "stationary"},
      {"type": "smoke", "slug": "secret-close-from-t-spawn", "to": "Secret (tæt på)", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "secret-far-from-t-spawn", "to": "Secret (langt væk)", "from": "T Spawn"},
+     {"type": "smoke", "slug": "secret-far-from-t-spawn", "to": "Secret (langt væk)", "from": "T Spawn", "click": "jump", "move": "stationary"},
      {"type": "smoke", "slug": "vent-from-t-spawn-a", "to": "Vent", "from": "T Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "top-a-main-from-t-spawn", "to": "Top A Main", "from": "T Spawn"}
+     {"type": "smoke", "slug": "top-a-main-from-t-spawn", "to": "Top A Main", "from": "T Spawn", "click": "jump", "move": "stationary"},
+     {"type": "smoke", "slug": "lockers-from-t-spawn-a", "to": "Lockers", "from": "T Spawn", "click": "jump", "move": "running"}
     ],
     "groups": [
      {
@@ -506,8 +525,13 @@
      {
       "name": "A",
       "lineups": [
-       {"type": "smoke", "slug": "nbk-from-outside-a-main", "to": "NBK", "from": "Outside A Main"},
-       {"type": "smoke", "slug": "back-a-site-from-outside-garage", "to": "Back A Site", "from": "Outside Garage"}
+       {"type": "smoke", "slug": "nbk-from-outside-a-main", "to": "NBK", "from": "Outside A Main", "click": "jump", "move": "stationary"},
+       {"type": "smoke", "slug": "back-a-site-from-outside-garage", "to": "Back A Site", "from": "Outside Garage", "click": "jump", "move": "stationary"},
+       {"type": "smoke", "slug": "forklift-from-a-main", "to": "Forklift", "from": "A Main", "click": "left", "move": "running"},
+       {"type": "smoke", "slug": "forklift-from-squeaky", "to": "Forklift", "from": "Squeaky", "click": "left", "move": "stationary"},
+       {"type": "smoke", "slug": "back-a-site-from-outside-squeaky", "to": "Back A Site", "from": "Outside Squeaky", "click": "left", "move": "stationary"},
+       {"type": "smoke", "slug": "highway-from-truck", "to": "Highway", "from": "Truck", "click": "jump", "move": "stationary"},
+       {"type": "molly", "slug": "forklift-from-a-main", "to": "Forklift", "from": "A Main", "click": "left", "move": "running"}
       ]
      },
      {
@@ -515,9 +539,21 @@
       "lineups": [
        {"type": "smoke", "slug": "ct-from-sun-room", "to": "CT", "from": "Sun Room", "click": "jump-both", "move": "stationary"},
        {"type": "smoke", "slug": "heaven-from-garbage", "to": "Heaven", "from": "Garbage", "click": "jump", "move": "stationary"},
-       {"type": "molly", "slug": "headshot-from-sun-room", "to": "Headshot", "from": "Sun Room"},
-       {"type": "molly", "slug": "backsite-from-sun-room", "to": "Backsite", "from": "Sun Room"},
-       {"type": "molly", "slug": "newbox-from-sun-room", "to": "New Box", "from": "Sun Room"}
+       {"type": "smoke", "slug": "ct-from-b-main", "to": "CT", "from": "B Main", "click": "left", "move": "running"},
+       {"type": "smoke", "slug": "heaven-from-b-main", "to": "Heaven", "from": "B Main", "click": "left", "move": "stationary"},
+       {"type": "smoke", "slug": "front-b-site-from-sun-room", "to": "Front B Site", "from": "Sun Room", "click": "left", "move": "stationary"},
+       {"type": "smoke", "slug": "b-main-from-b-halls", "to": "B Main", "from": "B Halls", "click": "left", "move": "running"},
+       {"type": "molly", "slug": "headshot-from-sun-room", "to": "Headshot", "from": "Sun Room", "click": "jump", "move": "stationary"},
+       {"type": "molly", "slug": "backsite-from-sun-room", "to": "Backsite", "from": "Sun Room", "click": "left", "move": "stationary"},
+       {"type": "molly", "slug": "newbox-from-sun-room", "to": "New Box", "from": "Sun Room", "click": "jump", "move": "stationary"}
+      ]
+     },
+     {
+      "name": "Mid",
+      "lineups": [
+       {"type": "smoke", "slug": "left-mid-from-garage", "to": "Left Mid", "from": "Garage", "click": "left", "move": "stationary"},
+       {"type": "smoke", "slug": "right-mid-from-garage", "to": "Right Mid", "from": "Garage", "click": "left", "move": "stationary"},
+       {"type": "molly", "slug": "sandbags-from-garage", "to": "Sandbags", "from": "Garage", "click": "left", "move": "stationary"}
       ]
      }
     ]
@@ -538,7 +574,29 @@
     "insta": [
      {"type": "smoke", "slug": "a-main-from-ct-spawn", "to": "A Main", "from": "CT Spawn", "click": "jump", "move": "walking"}
     ],
-    "groups": []
+    "groups": [
+     {
+      "name": "A",
+      "lineups": [
+       {"type": "smoke", "slug": "a-main-from-quad", "to": "A Main", "from": "Quad", "click": "left", "move": "stationary"},
+       {"type": "smoke", "slug": "a-main-from-truck", "to": "A Main", "from": "Truck", "click": "left", "move": "stationary"}
+      ]
+     },
+     {
+      "name": "B",
+      "lineups": [
+       {"type": "smoke", "slug": "b-main-from-heaven", "to": "B Main", "from": "Heaven", "click": "left", "move": "running"}
+      ]
+     },
+     {
+      "name": "Mid",
+      "lineups": [
+       {"type": "smoke", "slug": "garage-from-connector", "to": "Garage", "from": "Connector", "click": "left", "move": "running"},
+       {"type": "smoke", "slug": "garbage-from-connector", "to": "Garbage", "from": "Connector", "click": "jump", "move": "stationary"},
+       {"type": "molly", "slug": "boost-from-connector", "to": "Boost", "from": "Connector", "click": "jump", "move": "stationary"}
+      ]
+     }
+    ]
    }
   },
   {
@@ -546,7 +604,11 @@
    "name": "Overpass",
    "t": {
     "spawnSets": [],
-    "insta": [],
+    "insta": [
+     {"type": "smoke", "slug": "bathroom-from-t-spawn", "to": "Bathroom", "from": "T Spawn", "click": "jump", "move": "walking"},
+     {"type": "smoke", "slug": "bridge-from-t-spawn", "to": "Bridge", "from": "T Spawn", "click": "jump", "move": "stationary"},
+     {"type": "smoke", "slug": "top-connector-from-t-spawn", "to": "Top Connector", "from": "T Spawn", "click": "jump", "move": "running"}
+    ],
     "groups": [
      {
       "name": "A",
@@ -577,7 +639,7 @@
     "spawnSets": [],
     "insta": [
      {"type": "smoke", "slug": "monster-from-ct-spawn", "to": "Monster", "from": "CT Spawn", "click": "jump", "move": "stationary"},
-     {"type": "smoke", "slug": "water-tunnel-from-ct-spawn", "to": "Water Tunnel", "from": "CT Spawn"}
+     {"type": "smoke", "slug": "water-tunnel-from-ct-spawn", "to": "Water Tunnel", "from": "CT Spawn", "click": "jump", "move": "stationary"}
     ],
     "groups": [
      {

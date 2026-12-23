@@ -16,7 +16,7 @@ Hvert map har `t` og `ct` med:
 - `insta`: øvrige smokes, der kastes fra spawnområdet.
 - `groups`: resten, delt op i A, B, Mid osv.
 
-`slug` er sidste del af adressen på csnades.gg. `type` er `smoke` eller `molly`. `click` (`left`, `jump`, `jump-both`) og `move` (`stationary`, `running`, `walking`, `crouched`, `crouch-walking`) udelades, hvis de ikke er slået op.
+`slug` er sidste del af adressen på csnades.gg. `type` er `smoke` eller `molly`. `click` (`left`, `jump`, `jump-both`) og `move` (`stationary`, `running`, `walking`, `crouched`, `crouch-walking`) er kastet, som csnades angiver det.
 
 ## Opsætning af Faceit
 
