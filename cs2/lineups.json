@@ -15,11 +15,7 @@
        {"slug": "window-from-t-spawn-3", "click": "jump", "move": "running", "img": "mirage-smoke-JTmyfQvWVe", "a": [929, 273], "b": [369, 439]},
        {"slug": "window-from-t-spawn-4", "click": "jump", "move": "running", "img": "mirage-smoke-S7EHNmGtcB", "a": [929, 296], "b": [369, 439]},
        {"slug": "window-from-t-spawn-5", "click": "jump", "move": "running", "img": "mirage-smoke-eecQjUYFsz", "a": [929, 323], "b": [369, 439]},
-       {"slug": "window-from-t-spawn-6", "click": "jump", "move": "running", "img": "mirage-smoke-9QreZ6rRWh", "a": [929, 351], "b": [369, 439]},
-       {"slug": "window-from-t-spawn-7", "click": "jump", "move": "running", "img": "mirage-smoke-C2ojbNdjhI", "a": [911, 256], "b": [369, 439]},
-       {"slug": "window-from-t-spawn-8", "click": "jump", "move": "running", "img": "mirage-smoke-1Kjpo0OZ8H", "a": [911, 282], "b": [369, 439]},
-       {"slug": "window-from-t-spawn-9", "click": "jump", "move": "running", "img": "mirage-smoke-0wGowh8mOq", "a": [911, 309], "b": [369, 439]},
-       {"slug": "window-from-t-spawn-10", "click": "jump", "move": "running", "img": "mirage-smoke-DQssWxjcaY", "a": [911, 335], "b": [369, 439]}
+       {"slug": "window-from-t-spawn-6", "click": "jump", "move": "running", "img": "mirage-smoke-9QreZ6rRWh", "a": [929, 351], "b": [369, 439]}
       ]
      }
     ],
