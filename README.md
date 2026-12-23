@@ -7,6 +7,7 @@ Personligt site på `https://<brugernavn>.github.io/` med små apps, hver i sin 
 | Spisekort | `spisekort/` | https://<brugernavn>.github.io/spisekort/ |
 | Filmliste | `filmliste/` | https://<brugernavn>.github.io/filmliste/ |
 | Fiskekort | `fiskekort/` | https://<brugernavn>.github.io/fiskekort/ |
+| CS2 lineups | `cs2/` | https://<brugernavn>.github.io/cs2/ |
 
 - `index.html` i roden er forsiden med links til alle apps.
 - Hver app har sin egen `README.md` med dataformat og regler.
