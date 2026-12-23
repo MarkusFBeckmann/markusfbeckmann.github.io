@@ -3,107 +3,142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14171a">
+<meta name="theme-color" content="#17191b">
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-title" content="CS2">
 <title>CS2 lineups</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap">
 <style>
-  :root { --bg:#14171a; --card:#1e2327; --line:#323a40; --fg:#eef1f2; --mut:#a3adb3; --smoke:#c3ccd1; --molly:#ff7d4d; --side:#a3adb3; --on:#14171a; }
-  body[data-side=t] { --side:#e8b64a; }
-  body[data-side=ct] { --side:#7db4f0; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-         padding:max(12px,env(safe-area-inset-top)) 16px 40px; }
-  main, header { max-width:1280px; margin:0 auto; }
+  :root { --bg:#17191b; --card:#24272a; --deep:#0e1011; --fg:#f3f3f1; --mut:#abaeb0; --smoke:#d3d8da; --molly:#ff7043; --side:#8d9294; --on:#15171a;
+          --head:"Barlow Condensed","Arial Narrow",sans-serif; --gap:16px; --bar:64px; }
+  body[data-side=t] { --side:#e3b04b; }
+  body[data-side=ct] { --side:#79aeea; }
+  * { box-sizing:border-box; min-width:0; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.4 Barlow,-apple-system,"Segoe UI",Roboto,sans-serif; }
   a { color:inherit; text-decoration:none; }
   button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
   :focus-visible { outline:2px solid var(--fg); outline-offset:2px; }
   [hidden] { display:none !important; }
+  h1, h2, h3 { font-family:var(--head); font-weight:700; line-height:1.1; margin:0; }
 
-  .top { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
-  h1 { font-size:20px; margin:0; }
-  #status { color:var(--mut); font-size:14px; margin:0; flex:1; min-width:160px; }
-  .sides { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:12px 0; }
-  .sides button { min-height:56px; border:2px solid var(--line); border-radius:10px; font-size:20px; font-weight:700; color:var(--mut); }
-  .sides button[aria-pressed=true] { background:var(--side); border-color:var(--side); color:var(--on); }
-  .maps { display:flex; gap:6px; overflow-x:auto; padding:2px 0 6px; scrollbar-width:none; }
+  /* Topbjælken har sidens farve, så man altid kan se, om der står T eller CT */
+  header { background:var(--side); color:var(--on); padding:env(safe-area-inset-top) var(--gap) 0; }
+  .bar { max-width:1560px; min-height:var(--bar); margin:0 auto; display:flex; align-items:center; gap:8px 24px; }
+  h1 { font-size:26px; white-space:nowrap; }
+  header :focus-visible { outline-color:var(--on); }
+  .maps { flex:1; display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; }
   .maps::-webkit-scrollbar { display:none; }
-  .maps button { flex:none; min-height:44px; padding:0 14px; border-radius:8px; color:var(--mut); font-weight:600; }
-  .maps button[aria-pressed=true] { background:var(--card); color:var(--fg); box-shadow:inset 0 -3px var(--side); }
-  #ask { padding:40px 0; font-size:20px; text-align:center; color:var(--mut); }
+  .maps button { flex:none; min-height:44px; padding:0 14px; border-radius:8px; font:600 20px var(--head); }
+  .maps button:hover { background:rgb(0 0 0 / .1); }
+  .maps button[aria-pressed=true] { background:var(--on); color:var(--fg); }
+  .sides { flex:none; display:flex; padding:3px; border-radius:10px; background:rgb(0 0 0 / .16); }
+  .sides button { min-width:64px; min-height:44px; border-radius:8px; font:700 22px var(--head); }
+  .sides button[aria-pressed=true] { background:var(--on); color:var(--side); }
 
-  h2 { font-size:18px; margin:0 0 8px; }
-  main { margin-top:14px; }
-  #out { display:grid; gap:16px; align-items:start; }
-  @media (min-width:900px) { #out { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
-  .side { display:grid; gap:16px; min-width:0; }
+  main { max-width:calc(1560px + 2 * var(--gap)); margin:0 auto; padding:var(--gap) var(--gap) 32px; }
+  #ask { padding:80px 0; font:700 36px var(--head); text-align:center; }
+  #out { display:grid; gap:24px var(--gap); align-items:start; }
+  .head { min-height:52px; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; gap:8px 16px; }
+  h2 { font-size:30px; }
+  h3 { font-size:22px; margin-bottom:10px; }
+  .seg { flex:none; display:flex; padding:3px; border-radius:10px; background:var(--card); }
+  .seg button { min-height:40px; padding:0 16px; border-radius:8px; color:var(--mut); font-weight:600; }
+  .seg button[aria-pressed=true] { background:var(--fg); color:var(--on); }
 
   /* Kort */
-  .map svg { display:block; width:100%; max-height:max(420px,calc(100vh - 240px)); background:#0f1214; border-radius:12px; }
-  .m circle { r:24px; stroke:#0f1214; stroke-width:4; }
-  .m text { font-size:26px; font-weight:700; fill:#14171a; text-anchor:middle; dominant-baseline:central; pointer-events:none; }
+  .map svg { display:block; width:100%; background:var(--deep); border-radius:12px; }
+  .m circle { r:20px; stroke:var(--deep); stroke-width:4; }
+  .m text { font:700 25px var(--head); fill:var(--on); text-anchor:middle; dominant-baseline:central; pointer-events:none; }
   .m.smoke circle { fill:var(--smoke); }
   .m.molly circle { fill:var(--molly); }
   .m.insta circle { fill:var(--side); }
-  .m:hover circle, .m[aria-current] circle { stroke:#fff; }
-  .o circle { r:11px; fill:#fff; stroke:#0f1214; stroke-width:3; }
+  .m:hover circle { stroke:#fff; }
+  .m[aria-current] circle { stroke:#fff; stroke-width:6; }
+  .o circle { r:10px; fill:#fff; stroke:var(--deep); stroke-width:3; }
   .o[aria-current] circle { fill:var(--side); stroke:#fff; }
-  a:focus-visible { outline:none; }
-  a:focus-visible circle { stroke:#fff; stroke-width:7; }
-  .path { stroke:var(--side); stroke-width:4; opacity:.35; pointer-events:none; }
-  .path.on { stroke:#fff; stroke-width:5; opacity:.9; }
-  .tip { font-size:28px; font-weight:700; fill:#fff; stroke:#0f1214; stroke-width:7; paint-order:stroke; text-anchor:middle; pointer-events:none; }
-  @media (max-width:899px) { .m circle { r:32px; } .m text { font-size:34px; } .o circle { r:17px; } .tip { font-size:42px; } }
-  .key { display:flex; flex-wrap:wrap; gap:6px 16px; margin:8px 0 0; color:var(--mut); font-size:14px; }
-  .key i { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:6px; vertical-align:-1px; }
-  .floors { display:flex; gap:6px; margin-bottom:8px; }
-  .floors button, .tabs button { min-height:44px; padding:0 16px; border-radius:8px; color:var(--mut); font-weight:600; }
-  .floors button[aria-pressed=true], .tabs button[aria-pressed=true] { background:var(--card); color:var(--fg); }
+  svg a:focus-visible { outline:none; }
+  svg a:focus-visible circle { stroke:#fff; stroke-width:7; }
+  .path { stroke:var(--side); stroke-width:2.5; opacity:.4; pointer-events:none; }
+  .path.on { stroke:#fff; stroke-width:4; opacity:1; }
+  .tip { font:700 32px var(--head); fill:#fff; stroke:var(--deep); stroke-width:8; paint-order:stroke; text-anchor:middle; pointer-events:none; }
+  .key { display:flex; flex-wrap:wrap; gap:4px 18px; margin:0; font-weight:600; }
+  .key span { white-space:nowrap; }
+  .key i { display:inline-block; width:13px; height:13px; border-radius:50%; margin-right:7px; vertical-align:-1px; }
 
   /* Lineup */
-  .view h2 { font-size:22px; margin:0; }
-  .view .how { margin:2px 0 8px; color:var(--mut); }
-  .tabs { display:flex; align-items:center; gap:6px; margin-bottom:8px; }
-  .tabs a { margin-left:auto; color:var(--mut); font-size:14px; text-decoration:underline; text-underline-offset:3px; }
-  .shot { position:relative; display:block; width:100%; padding:0; aspect-ratio:16/9; overflow:hidden; border-radius:12px; background:var(--card); cursor:zoom-in; }
+  .how { margin:2px 0 0; color:var(--mut); }
+  .shot { position:relative; display:block; width:100%; padding:0; aspect-ratio:16/9; overflow:hidden; border-radius:12px; background:var(--deep); cursor:zoom-in; }
   .shot img { width:100%; height:100%; display:block; }
   .shot.zoom { cursor:zoom-out; }
   .shot.zoom img { transform:scale(4); }
   .shot::before, .shot::after { content:""; position:absolute; z-index:1; left:50%; top:50%; background:#3dff6e; box-shadow:0 0 0 1px rgb(0 0 0 / .7); transform:translate(-50%,-50%); }
-  .shot::before { width:16px; height:2px; }
-  .shot::after { width:2px; height:16px; }
-  .view iframe { display:block; width:100%; height:480px; border:0; border-radius:12px; background:var(--card); }
-  @media (min-width:900px) { .view iframe { height:min(640px,75vh); } }
+  .shot::before { width:18px; height:2px; }
+  .shot::after { width:2px; height:18px; }
+  .view iframe { display:block; width:100%; height:520px; border:0; border-radius:12px; background:var(--deep); }
 
-  /* Spawnkort */
-  .sets { display:grid; gap:12px; }
-  @media (min-width:900px) { .sets { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-  .set svg { display:block; width:100%; background:#0f1214; border-radius:12px; }
-  .set circle { r:6.6px; fill:var(--side); stroke:#0f1214; stroke-width:1; }
-  .set text { font-size:7.5px; font-weight:700; fill:var(--on); text-anchor:middle; dominant-baseline:central; pointer-events:none; }
-  .set a:hover circle, .set [aria-current] circle { fill:#fff; }
-  .set a:focus-visible circle { stroke:#fff; stroke-width:2; }
-  .set .path { stroke-width:1.2; }
-  .set .path.on { stroke-width:1.8; }
-  footer { margin-top:32px; color:var(--mut); font-size:13px; }
-  footer a { text-decoration:underline; }
+  /* Insta smokes under lineuppet */
+  .side { display:grid; gap:24px; }
+  .quick { display:grid; gap:24px var(--gap); }
+  /* Spawnkort og et billede pr. spawn: samme nummer begge steder */
+  .pick { display:grid; grid-template-columns:210px minmax(0,1fr); gap:12px; }
+  .pick svg { display:block; width:100%; height:100%; min-height:190px; background:var(--deep); border-radius:8px; }
+  .pick circle { r:7.6px; fill:var(--side); stroke:var(--deep); stroke-width:1.4; }
+  .pick text { font:700 10.5px var(--head); fill:var(--on); text-anchor:middle; dominant-baseline:central; pointer-events:none; }
+  .pick a:hover circle, .pick .hot circle, .pick [aria-current] circle { fill:#fff; }
+  .pick a:focus-visible circle { stroke:#fff; stroke-width:2; }
+  .shots { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; align-content:start; }
+  .shots a { position:relative; display:block; border-radius:8px; }
+  .shots img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:8px; background:var(--deep); }
+  .shots b { position:absolute; left:6px; top:6px; min-width:28px; height:28px; padding:0 6px; border-radius:14px; background:var(--side); color:var(--on); font:700 19px/28px var(--head); text-align:center; }
+  .shots a:hover, .shots .hot { outline:2px solid var(--mut); }
+  .shots [aria-current] { outline:3px solid var(--side); }
+  .shots [aria-current] b { background:#fff; }
+  .thumbs { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px; }
+  .thumbs a { display:block; font:600 18px/1.2 var(--head); }
+  .thumbs img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; margin-bottom:6px; border-radius:8px; background:var(--deep); }
+  .thumbs a:hover img { outline:2px solid var(--mut); }
+  .thumbs [aria-current] img { outline:3px solid var(--side); }
+  footer { max-width:calc(1560px + 2 * var(--gap)); margin:0 auto; padding:0 var(--gap) 24px; color:var(--mut); font-size:14px; }
+  footer a { text-decoration:underline; text-underline-offset:3px; }
+  #status { margin:0 0 4px; }
+
+  @media (min-width:900px) {
+    #out { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+    .head { height:56px; }
+    .map { position:sticky; top:var(--gap); }
+    .map svg { max-height:max(420px,calc(100vh - var(--bar) - 112px)); }
+    .view iframe { height:min(680px,75vh); }
+  }
+  @media (max-width:899px) {
+    .bar { flex-wrap:wrap; justify-content:space-between; padding:8px 0; }
+    .maps { order:1; flex:1 0 100%; }
+    .m circle { r:30px; } .m text { font-size:38px; } .o circle { r:17px; } .tip { font-size:50px; } .path { stroke-width:4; } .path.on { stroke-width:6; }
+    .head { min-height:0; }
+    .thumbs { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .pick { grid-template-columns:minmax(0,1fr); }
+    .pick svg { height:220px; }
+    .shots { gap:8px; }
+  }
 </style>
 </head>
 <body>
 <header>
-  <div class="top"><h1>CS2 lineups</h1><p id="status" role="status"></p></div>
-  <div class="sides" role="group" aria-label="Side">
-    <button data-side="t" aria-pressed="false">T</button>
-    <button data-side="ct" aria-pressed="false">CT</button>
+  <div class="bar">
+    <h1>CS2 lineups</h1>
+    <div class="maps" id="maps" role="group" aria-label="Map"></div>
+    <div class="sides" role="group" aria-label="Side">
+      <button data-side="t" aria-pressed="false">T</button>
+      <button data-side="ct" aria-pressed="false">CT</button>
+    </div>
   </div>
-  <div class="maps" id="maps" role="group" aria-label="Map"></div>
 </header>
 <main>
   <p id="ask">Vælg T eller CT.</p>
   <div id="out" hidden></div>
-  <footer>Lineups, video og kort vises direkte fra <a href="https://csnades.gg/" target="csnades" rel="noopener">csnades.gg</a>.</footer>
 </main>
+<footer><p id="status" role="status"></p>Lineups, video og kort vises direkte fra <a href="https://csnades.gg/" target="csnades" rel="noopener">csnades.gg</a>.</footer>
 <script>
 // Adressen på serveren i worker/ (fx "https://cs2-map.<konto>.workers.dev"). Tom = map vælges manuelt.
 const API = "";
@@ -144,7 +179,7 @@ function load(side) {
 
 // Skubber mærker, der ligger oven i hinanden, fra hinanden, så alle kan rammes.
 function spread(points) {
-  const gap = matchMedia("(max-width:899px)").matches ? 68 : 52;
+  const gap = matchMedia("(max-width:899px)").matches ? 66 : 46;
   for (let round = 0; round < 60; round++) {
     let moved = false;
     points.forEach((p, i) => points.slice(i + 1).forEach(q => {
@@ -176,36 +211,37 @@ function drawMap() {
     return link(`m ${n.type}${insta ? " insta" : ""}`, i, label, `<circle cx="${pos[k].x}" cy="${pos[k].y}"/>${s.length > 1 ? `<text x="${pos[k].x}" y="${pos[k].y}">${s.length}</text>` : ""}`);
   });
   const twoFloors = items.some(n => n.lower);
-  $(".map").innerHTML = `${twoFloors ? `<div class="floors" role="group" aria-label="Etage">
-      <button data-floor="0" aria-pressed="${!lower}">Øverst</button><button data-floor="1" aria-pressed="${lower}">Nederst</button></div>` : ""}
+  $(".map").innerHTML = `<div class="head"><p class="key"><span><i style="background:var(--side)"></i>Insta fra spawn</span><span><i style="background:var(--smoke)"></i>Smoke</span><span><i style="background:var(--molly)"></i>Molly</span></p>
+    ${twoFloors ? `<div class="seg" role="group" aria-label="Etage"><button data-floor="0" aria-pressed="${!lower}">Øverst</button><button data-floor="1" aria-pressed="${lower}">Nederst</button></div>` : ""}</div>
     <svg viewBox="0 0 1000 ${1000 * map.radar.h / map.radar.w}">${radar(lower ? map.radar.lower : map.radar.src)}
       ${spots.map(s => s.find(x => x.n.insta)).filter(Boolean).map(x => line(x.n)).join("")}
       ${active.length ? line(sel, true) : ""}
       ${marks.join("")}
-      ${active.map(({ n, i }) => link("o", i, `${n.to} fra ${n.from}`, `<circle ${at(n.a)}/>`)).join("")}
-      <text class="tip"></text></svg>
-    <p class="key"><span><i style="background:var(--side)"></i>Insta smoke fra spawn</span><span><i style="background:var(--smoke)"></i>Smoke</span><span><i style="background:var(--molly)"></i>Molly</span></p>`;
+      ${active.filter(x => x.n.set === undefined || x.i === cur).map(({ n, i }) => link("o", i, `${n.to} fra ${n.from}`, `<circle ${at(n.a)}/>`)).join("")}
+      <text class="tip"></text></svg>`;
 }
 
-// Udsnit af kortet omkring spawn, så man kan se, hvilket spawnpunkt man står på.
-function drawSets() {
+// Insta smokes: spawnpunkterne på et udsnit af kortet, og de øvrige som billeder.
+function drawInsta() {
   const sets = map[state.side].spawnSets;
-  $(".sets").innerHTML = sets.map((s, k) => {
+  const rest = items.map((n, i) => ({ n, i })).filter(x => x.n.insta && x.n.set === undefined);
+  $(".quick").innerHTML = sets.map((s, k) => {
     const own = items.map((n, i) => ({ n, i })).filter(x => x.n.set === k);
     const xs = own.map(o => X(o.n.a)), ys = own.map(o => Y(o.n.a));
     const lo = a => Math.min(...a), hi = a => Math.max(...a);
-    const w = Math.max(150, hi(xs) - lo(xs) + 60), h = Math.max(105, hi(ys) - lo(ys) + 40);
-    return `<section class="set"><h2>${s.to}: vælg dit spawn</h2>
+    const w = Math.max(90, hi(xs) - lo(xs) + 30), h = Math.max(90, hi(ys) - lo(ys) + 30);
+    return `<section class="set"><h3>${s.to}: vælg dit spawn</h3><div class="pick">
       <svg viewBox="${(lo(xs) + hi(xs) - w) / 2} ${(lo(ys) + hi(ys) - h) / 2} ${w} ${h}">${radar(map.radar.src)}
-      ${own.map(o => line(o.n, o.i === cur)).join("")}
-      ${own.map(o => link("sp", o.i, `${s.to} fra spawn ${o.n.no}`, `<circle ${at(o.n.a)}/><text x="${X(o.n.a)}" y="${Y(o.n.a)}">${o.n.no}</text>`)).join("")}</svg></section>`;
-  }).join("");
+      ${own.map(o => link("sp", o.i, `${s.to} fra spawn ${o.n.no}`, `<circle ${at(o.n.a)}/><text x="${X(o.n.a)}" y="${Y(o.n.a)}">${o.n.no}</text>`)).join("")}</svg>
+      <div class="shots">${own.map(o => link("spawn", o.i, `${s.to} fra spawn ${o.n.no}`, `<img src="https://assets.csnades.gg/nades/${o.n.img}/thumbnail_small.webp" alt="" loading="lazy"><b>${o.n.no}</b>`)).join("")}</div></div></section>`;
+  }).join("") + (rest.length ? `<section class="rest"><h3>${sets.length ? "Andre insta smokes" : "Insta smokes"} fra spawn</h3><div class="thumbs">${rest.map(({ n, i }) =>
+    link("thumb", i, `${n.to} fra ${n.from}`, `<img src="https://assets.csnades.gg/nades/${n.img}/thumbnail_small.webp" alt="" loading="lazy">${n.to}${/^C?T Spawn$/.test(n.from) ? "" : ` (${n.from.replace(/^C?T Spawn /, "").toLowerCase()})`}`)).join("")}</div></section>` : "");
 }
 
 function drawView(video) {
   const n = items[cur], title = `${n.to} fra ${n.from}`;
-  $(".view").innerHTML = `<h2>${title}</h2><p class="how">${n.type === "molly" ? "Molly" : "Smoke"}: ${MOVE[n.move]}, ${CLICK[n.click]}</p>
-    <div class="tabs"><button data-video="0" aria-pressed="${!video}">Lineup</button><button data-video="1" aria-pressed="${!!video}">Video</button><a href="${n.url}" ${ext}>Åbn hos csnades.gg</a></div>
+  $(".view").innerHTML = `<div class="head"><div><h2>${title}</h2><p class="how">${n.type === "molly" ? "Molly" : "Smoke"}: ${MOVE[n.move]}, ${CLICK[n.click]}</p></div>
+    <div class="seg" role="group" aria-label="Visning"><button data-video="0" aria-pressed="${!video}">Lineup</button><button data-video="1" aria-pressed="${!!video}">Video</button></div></div>
     ${video ? `<iframe src="${n.url}" title="${title}" allow="autoplay; fullscreen; clipboard-write"></iframe>`
       : `<button class="shot" aria-label="Zoom ind på sigtepunktet"><img src="https://assets.csnades.gg/nades/${n.img}/lineup.webp" alt="Sigtepunkt: ${title}"></button>`}`;
   // Kan billedet ikke hentes, vises videoen i stedet.
@@ -217,7 +253,7 @@ function pick(i) {
   cur = i;
   lower = !!items[i].lower;
   drawMap();
-  drawSets();
+  drawInsta();
   drawView();
 }
 
@@ -231,7 +267,7 @@ function render() {
   $("#ask").hidden = !!side;
   $("#out").hidden = !side;
   if (!side) return;
-  $("#out").innerHTML = `<div class="map"></div><div class="side"><div class="view" aria-live="polite"></div><div class="sets"></div></div>`;
+  $("#out").innerHTML = `<div class="map"></div><div class="side"><div class="view" aria-live="polite"></div><div class="quick"></div></div>`;
   load(side);
   pick(0);
 }
@@ -269,6 +305,11 @@ function tip(e) {
   t.setAttribute("y", y < 70 ? y + 60 : y - 36);
 }
 document.addEventListener("mouseover", tip);
+// Mus over et spawn fremhæver det både på spawnkortet og i billederne.
+document.addEventListener("mouseover", e => {
+  const a = e.target.closest?.(".pick a[data-i]");
+  document.querySelectorAll(".pick a[data-i]").forEach(x => x.classList.toggle("hot", !!a && x.dataset.i === a.dataset.i));
+});
 document.addEventListener("focusin", tip);
 
 async function poll() {
