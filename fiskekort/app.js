@@ -7,12 +7,16 @@
 // ideal/ok: vindstyrke i m/s. dir: vægt for pålands-, side- og fralandsvind.
 // temp: havtemperatur i °C. light: faktor for skumring, nat og dag. murky: om uklart vand trækker ned.
 const SPECIES = {
-  havorred: { name: "Havørred", short: "Havørred", ideal: [3, 8], ok: [1.5, 11], gust: 16, dir: { on: 1, side: 0.85, off: 0.35 },
-    temp: { ideal: [6, 12], ok: [2, 17] }, light: { dusk: 1.12, night: 0.85, nightWarm: 1.05, day: 1, dayWarm: 0.8 }, murky: true },
-  hornfisk: { name: "Hornfisk", short: "Hornfisk", ideal: [1, 6], ok: [0, 9], gust: 13, dir: { on: 0.85, side: 1, off: 0.7 }, months: [4, 5, 6],
+  havorred: { name: "Havørred", short: "Ørred", ideal: [3, 8], ok: [1.5, 11], gust: 16, dir: { on: 1, side: 0.9, off: 0.6, offCold: 0.75 },
+    temp: { ideal: [6, 15], ok: [2, 17] }, light: { dusk: 1.1, night: 1, nightWarm: 1.05, day: 1, dayWarm: 0.8 }, murky: true },
+  hornfisk: { name: "Hornfisk", short: "Hornfisk", ideal: [1, 6], ok: [0, 9], gust: 13, dir: { on: 0.9, side: 1, off: 0.8 },
     temp: { ideal: [12, 18], ok: [9, 21] }, light: { dusk: 0.9, night: 0.4, nightWarm: 0.4, day: 1, dayWarm: 1 }, murky: true },
-  fladfisk: { name: "Fladfisk/torsk", short: "Fladfisk", ideal: [0, 8], ok: [0, 12], gust: 17, dir: { on: 1, side: 1, off: 0.85 },
-    temp: { ideal: [4, 14], ok: [1, 18] }, light: { dusk: 1.1, night: 1.1, nightWarm: 1.1, day: 0.95, dayWarm: 0.95 }, murky: false },
+  skrubbe: { name: "Skrubbe", short: "Skrubbe", ideal: [0, 8], ok: [0, 12], gust: 17, dir: { on: 1, side: 1, off: 0.9 },
+    temp: { ideal: [10, 18], ok: [4, 21] }, light: { dusk: 1.1, night: 1.1, nightWarm: 1.1, day: 0.9, dayWarm: 0.9 }, murky: false },
+  rodspaette: { name: "Rødspætte", short: "Rødspætte", ideal: [0, 8], ok: [0, 12], gust: 17, dir: { on: 1, side: 1, off: 0.9 },
+    temp: { ideal: [6, 15], ok: [2, 18] }, light: { dusk: 1.1, night: 1.05, nightWarm: 1.05, day: 0.95, dayWarm: 0.95 }, murky: false },
+  torsk: { name: "Torsk", short: "Torsk", ideal: [0, 8], ok: [0, 12], gust: 17, dir: { on: 1, side: 1, off: 0.9 },
+    temp: { ideal: [4, 12], ok: [1, 15] }, light: { dusk: 1.1, night: 1.1, nightWarm: 1.1, day: 0.9, dayWarm: 0.9 }, murky: false },
   custom: { name: "Generelt", short: "Egen" },
 };
 const DIR_PRESETS = {
@@ -22,12 +26,12 @@ const DIR_PRESETS = {
   off: { on: 0.4, side: 0.8, off: 1 },
 };
 const PALETTES = {
-  std: { 3: "#16a34a", 2: "#eab308", 1: "#dc2626", 9: "#6d28d9", 0: "#94a3b8" },
-  cb: { 3: "#0072B2", 2: "#E69F00", 1: "#D55E00", 9: "#000000", 0: "#999999" }, // Okabe-Ito
+  std: { 3: "#16a34a", 2: "#eab308", 1: "#dc2626", 4: "#475569", 9: "#6d28d9", 0: "#94a3b8" },
+  cb: { 3: "#0072B2", 2: "#E69F00", 1: "#D55E00", 4: "#56657a", 9: "#000000", 0: "#999999" }, // Okabe-Ito
 };
 const REG_COLOR = "#ea580c", BAN_COLOR = "#6d28d9", SEL_COLOR = "#0f2a3a";
 const OERRED_COLORS = { 4: "#1d4ed8", 3: "#3b82f6", 2: "#93c5fd", 1: "#cbd5e1" };
-const LABELS = { 3: "God", 2: "Middel", 1: "Dårlig", 9: "Forbudt", 0: "Ukendt" };
+const LABELS = { 3: "God", 2: "Middel", 1: "Dårlig", 4: "Ikke i sæson", 9: "Forbudt", 0: "Ukendt" };
 const DK_BOUNDS = [[8.0, 54.5], [15.2, 57.8]];
 const PAST_DAYS = 2, FORECAST_DAYS = 12; // i alt 14 døgn = ét Open-Meteo-kald pr. sted
 const BATCH = 80;
@@ -46,12 +50,13 @@ const state = {
   species: store.get("species", "havorred"),
   custom: Object.assign({ min: 3, max: 8, lim: 12, dir: "on" }, store.get("custom", {})),
   layers: Object.assign({ sat: false, fred: true, vand: false, cb: false, oerred: false }, store.get("layers", {})),
-  coast: null, fred: null, vand: null, points: null, meta: null, rules: null, fredError: null,
+  coast: null, fred: null, vand: null, points: null, meta: null, rules: null, arter: null, fredError: null,
   ts: [], keys: [], N: 0, T: 0, sp: null, dr: null, gu: null, missing: 0,
   sst: null, sstGroup: null, sstError: null,
   windAt: null, windError: null,
   day: null, hour: new Date().getHours(),
 };
+if (state.species === "fladfisk") state.species = "skrubbe"; // gammelt navn i gemte indstillinger
 if (!SPECIES[state.species]) state.species = "havorred";
 
 // ------------------------------------------------------------------ hjælpere
@@ -59,11 +64,12 @@ const lerp = (a, b, t) => a + (b - a) * Math.max(0, Math.min(1, t));
 function angDiff(a, b) { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; }
 const COMPASS = ["N", "NNØ", "NØ", "ØNØ", "Ø", "ØSØ", "SØ", "SSØ", "S", "SSV", "SV", "VSV", "V", "VNV", "NV", "NNV"];
 const compass = (deg) => (Number.isFinite(deg) ? COMPASS[Math.round(((deg % 360) + 360) % 360 / 22.5) % 16] : "–");
-const fmt = (v, d = 1) => (Number.isFinite(v) ? v.toLocaleString("da-DK", { minimumFractionDigits: d, maximumFractionDigits: d }) : "–");
+const NUM_FMT = [0, 1].map((d) => new Intl.NumberFormat("da-DK", { minimumFractionDigits: d, maximumFractionDigits: d }));
+const fmt = (v, d = 1) => (Number.isFinite(v) ? NUM_FMT[d].format(v) : "–");
 const pad = (n) => String(n).padStart(2, "0");
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ESC[c]);
-const SAFE_HOSTS = /(^|\.)(retsinformation\.dk|lovtidende\.dk|lfst\.dk|fiskeristyrelsen\.dk|fiskepleje\.dk|eur-lex\.europa\.eu|data\.consilium\.europa\.eu)$/i;
+const SAFE_HOSTS = /(^|\.)(retsinformation\.dk|lovtidende\.dk|lfst\.dk|fiskeristyrelsen\.dk|fiskepleje\.dk|mst\.dk|eur-lex\.europa\.eu|data\.consilium\.europa\.eu)$/i;
 function safeUrl(u) {
   try { const x = new URL(String(u)); return /^https?:$/.test(x.protocol) && SAFE_HOSTS.test(x.hostname) ? x.href : null; } catch { return null; }
 }
@@ -92,8 +98,8 @@ function speedScore(p, v) {
   if (v < i0) return v <= o0 ? 0.3 : lerp(0.45, 1, (v - o0) / (i0 - o0 || 1));
   return v >= o1 ? 0.15 : lerp(1, 0.45, (v - i1) / (o1 - i1 || 1));
 }
-function dirWeight(p, delta) {
-  const d = p.dir;
+function dirWeight(p, delta, cold) {
+  const d = cold && p.dir.offCold ? { ...p.dir, off: p.dir.offCold } : p.dir;
   if (delta <= 35) return d.on;
   if (delta < 55) return lerp(d.on, d.side, (delta - 35) / 20);
   if (delta <= 105) return d.side;
@@ -174,22 +180,43 @@ function tempFactor(p, sst) {
   if (sst < o0 || sst > o1) return 0.6;
   return sst < i0 ? lerp(0.75, 1, (sst - o0) / (i0 - o0)) : lerp(1, 0.75, (sst - i1) / (o1 - i1));
 }
-function placeFactor(species, pr) {
+// Stedet: sæsonen i farvandet giver grundkarakteren, og levestedet på strækningen flytter den lidt.
+const SEASON_BASE = { 1: 0.35, 2: 0.6, 3: 0.8 };
+const SEASON_TEXT = { 0: "ikke ventet", 1: "få fisk", 2: "almindelig", 3: "højsæson" };
+function season(species, f, dateStr) {
+  const region = state.arter && f.region ? state.arter.arter[species] && state.arter.arter[species][f.region] : null;
+  if (!region) return null;
+  if (region.start && dateStr.slice(5) < region.start) return 0;
+  return region.m[+dateStr.slice(5, 7) - 1];
+}
+function habitat(species, pr, month) {
   const out = [];
-  const d2 = pr.d2, s = pr.s;
+  const d2 = pr.d2, s = pr.s, deep = d2 != null, winter = month === 12 || month <= 3;
   if (species === "havorred") {
-    if (s === 3 || s === 4 || s === 5) out.push([1.08, "sten/grus i bunden"]);
-    else if (s === 1) out.push([0.92, "mudderbund"]);
-    if (d2 != null && d2 < 0.8) out.push([0.9, "meget lavt vand"]);
-    else if (d2 != null && d2 >= 2) out.push([1.05, "dybt vand tæt på land"]);
+    if (s === 3 || s === 4 || s === 5) out.push([0.08, "sten/grus i bunden"]);
+    else if (s === 1 && !winter) out.push([-0.06, "mudderbund"]);
+    if (deep && d2 < 0.8 && !winter && month !== 4) out.push([-0.06, "meget lavt vand"]);
+    else if (deep && d2 >= 2) out.push([0.04, "dybt vand tæt på land"]);
+    // Ørreden vandrer langt, så vandløbene tæller kun lidt og mest fra efterår til forår.
+    const near = pr.oh >= 10 ? 0.08 : pr.oh >= 3 ? 0.04 : 0;
+    if (near) out.push([month >= 9 || month <= 3 ? near : near / 2, "gode ørredvandløb i nærheden"]);
   } else if (species === "hornfisk") {
-    if (d2 != null && d2 >= 1.5) out.push([1.04, "dybt vand tæt på land"]);
-    if (s === 1) out.push([0.95, "mudderbund"]);
-  } else if (species === "fladfisk") {
-    if (s === 2) out.push([1.08, "sandbund"]);
-    else if (s === 5) out.push([0.95, "stenbund"]);
-    if (d2 != null && d2 < 1.5) out.push([0.85, "lavt vand"]);
-    else if (d2 != null && d2 >= 4) out.push([1.08, "dybt vand tæt på land"]);
+    if (deep && d2 >= 1.5) out.push([0.04, "dybt vand tæt på land"]);
+    if (s === 1) out.push([-0.03, "mudderbund"]);
+  } else if (species === "skrubbe") {
+    if (s === 1 || s === 2 || s === 4) out.push([0.05, "blød eller blandet bund"]);
+    else if (s === 5) out.push([-0.08, "stenbund"]);
+    if (winter) { if (deep && d2 < 5) out.push([-0.1, "for lavt om vinteren"]); }
+    else if (deep && d2 < 0.5) out.push([-0.05, "meget lavt vand"]);
+  } else if (species === "rodspaette") {
+    if (s === 2) out.push([0.06, "sandbund"]);
+    else if (s === 1 || s === 5) out.push([-0.08, s === 1 ? "mudderbund" : "stenbund"]);
+    if (deep && d2 >= 4) out.push([0.08, "dybt vand tæt på land"]);
+    else if (deep && d2 < 1.5) out.push([-0.12, "lavt vand"]);
+  } else if (species === "torsk") {
+    if (s === 3 || s === 4 || s === 5) out.push([0.06, "sten/grus i bunden"]);
+    if (deep && d2 >= 5) out.push([0.1, "dybt vand tæt på land"]);
+    else if (deep && d2 < 2.5) out.push([-0.15, "lavt vand"]);
   }
   return out;
 }
@@ -223,29 +250,35 @@ function evaluate(f, t, opts = {}) {
       if (z.t === "omr" || z.stang) res.reg = true;
     }
   }
+  const fixed = state.species !== "custom";
+  if (fixed && speciesRule(state.species, f, dateStr)) res.banned = true;
+  const level = fixed ? season(state.species, f, dateStr) : null;
+  res.season = level;
   const finish = () => { if (res.banned) res.cls = 9; return res; };
+  if (level === 0) { res.cls = 4; res.score = 0; return finish(); }
   if (!state.sp || t < 0 || pr.g == null) return finish();
   const k = pr.g * state.T + t;
   const v = state.sp[k], dir = state.dr[k], gust = state.gu[k];
   if (!Number.isFinite(v)) return finish();
   res.v = v; res.dir = dir; res.gust = gust;
 
+  const gi = state.sstGroup ? state.sstGroup[pr.g] : -1;
+  const sst = fixed && state.sst && gi >= 0 ? state.sst[gi * state.T + t] : NaN;
+  const month = +dateStr.slice(5, 7);
   let s = speedScore(p, v);
   if (Number.isFinite(gust) && gust > p.gust) { s = Math.min(s, 0.3); res.notes.push(`Kraftige vindstød (${fmt(gust)} m/s).`); }
   let w = 0.8;
   if (pr.b >= 0 && Number.isFinite(dir)) {
     res.delta = angDiff(dir, pr.b);
-    w = v < 1 ? 1 : dirWeight(p, res.delta);
+    w = v < 1 ? 1 : dirWeight(p, res.delta, sst < 6);
   }
   s *= w;
   res.base = s;
 
   // Tillægsfaktorer (kun for de faste arter)
   let mod = 1;
-  if (state.species !== "custom") {
+  if (fixed) {
     const pt = state.points[pr.g];
-    const gi = state.sstGroup ? state.sstGroup[pr.g] : -1;
-    const sst = state.sst && gi >= 0 ? state.sst[gi * state.T + t] : NaN;
     res.sst = sst;
     const tf = tempFactor(p, sst);
     if (tf != null && tf !== 1) { mod *= tf; res.factors.push([tf, `havtemperatur ${fmt(sst)} °C`]); }
@@ -254,15 +287,21 @@ function evaluate(f, t, opts = {}) {
     res.light = lightPhase(elev);
     const lf = res.light === "dusk" ? p.light.dusk : res.light === "night" ? (warm ? p.light.nightWarm : p.light.night) : (warm ? p.light.dayWarm : p.light.day);
     if (lf !== 1) { mod *= lf; res.factors.push([lf, LIGHT_LABEL[res.light].toLowerCase() + (warm && res.light !== "dusk" ? " (varmt vand)" : "")]); }
-    for (const [ff, label] of placeFactor(state.species, pr)) { mod *= ff; res.factors.push([ff, label]); }
   }
   mod = Math.max(0.5, Math.min(1.25, mod));
   s = Math.min(1, s * mod);
-  let cls = s >= 0.7 ? 3 : s >= 0.45 ? 2 : 1;
+  if (fixed) {
+    // Sted og forhold tæller lige meget. Levestedet må højst flytte stedkarakteren 0,15.
+    let h = 0;
+    for (const [d, label] of habitat(state.species, pr, month)) { h += d; res.factors.push([1 + d, label]); }
+    const place = (SEASON_BASE[level] || SEASON_BASE[2]) + Math.max(-0.15, Math.min(0.15, h));
+    s = 0.5 * place + 0.5 * s;
+  }
+  let cls = s >= (fixed ? 0.75 : 0.7) ? 3 : s >= 0.45 ? 2 : 1;
 
   // Lofter
-  const month = +dateStr.slice(5, 7);
-  if (p.months && !p.months.includes(month)) { cls = Math.min(cls, 2); res.notes.push("Hornfisk er primært under kysten april–juni."); }
+  if (fixed && (v >= p.ok[1] || gust > p.gust)) cls = 1; // for hård vind, uanset hvor godt stedet er
+  if (level === 1) cls = Math.min(cls, 2);
   if (!opts.fast || state.species !== "custom") {
     const mh = murkyHours(pr.g, pr.b, t);
     res.murky = mh;
@@ -280,17 +319,18 @@ function evaluate(f, t, opts = {}) {
     res.vand = vq;
     // Kun "dårlig" giver loft: 80 af 109 kystvande er ringe eller dårlige.
     if (vq.sm === 1 && cls > 2) { cls = 2; res.notes.push(`Dårlig økologisk tilstand i ${vq.n || "kystvandet"} – derfor højst gul.`); }
-    else if (state.species === "fladfisk" && vq.bb === 1 && cls > 2) { cls = 2; res.notes.push("Dårlig bundfauna i området – tegn på iltsvind ved bunden. Derfor højst gul for bundfisk."); }
+    else if ((state.species === "skrubbe" || state.species === "rodspaette") && vq.bb === 1 && cls > 2) { cls = 2; res.notes.push("Dårlig bundfauna i området – tegn på iltsvind ved bunden. Derfor højst gul for bundfisk."); }
   }
   res.score = s; res.cls = cls;
   return finish();
 }
 
-// ------------------------------------------------------------------ torskeforbud
+// ------------------------------------------------------------------ artsregler
 // Reglerne ligger i artsregler.json. Ved tvivl (ukendt kystvand, udløbet regel, manglende fil) regnes torsk som forbudt.
-function assignCodAreas() {
-  const cod = state.rules && state.rules.torsk;
-  if (!cod) return;
+function assignAreas() {
+  const cod = (state.rules && state.rules.torsk) || { kystvande: {}, opdelt: [] };
+  const regionOf = new Map();
+  for (const [id, r] of Object.entries((state.arter && state.arter.farvande) || {})) for (const n of r.kystvande) regionOf.set(n, id);
   const byName = new Map();
   for (const [area, names] of Object.entries(cod.kystvande)) for (const n of names) byName.set(n, area);
   const missing = [], known = [];
@@ -300,6 +340,7 @@ function assignCodAreas() {
     const [lon, lat] = f.geometry.coordinates[0];
     const split = cod.opdelt.find((o) => o.kystvand === w.n && (o.minLon == null || lon >= o.minLon) && (o.maxLon == null || lon <= o.maxLon) && (o.maxLat == null || lat <= o.maxLat));
     f.codArea = split ? split.omraade : byName.get(w.n);
+    f.region = regionOf.get(w.n);
     known.push(f);
   }
   // Enkelte strækninger mangler kystvand: brug området fra den nærmeste strækning.
@@ -311,11 +352,25 @@ function assignCodAreas() {
       const d = ((x - lon) * 0.56) ** 2 + (y - lat) ** 2;
       if (d < bd) { bd = d; best = o; }
     }
-    if (best) f.codArea = best.codArea;
+    if (best) { f.codArea = best.codArea; f.region = best.region; }
   }
 }
 const longDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString("da-DK", { day: "numeric", month: "long", year: "numeric" });
+const codCache = new Map(); // samme svar for hele farvandet på en dato
 function codStatus(f, dateStr) {
+  const key = `${f.codArea}|${dateStr}`;
+  if (!codCache.has(key)) codCache.set(key, codLookup(f, dateStr));
+  return codCache.get(key);
+}
+// Artens egne regler, der lukker for fiskeri efter den på datoen (null = ingen).
+function speciesRule(species, f, dateStr) {
+  if (species === "torsk") { const c = codStatus(f, dateStr); return c.banned ? c : null; }
+  const list = (state.rules && state.rules[species] && state.rules[species].fredning) || [];
+  const md = dateStr.slice(5);
+  const r = list.find((x) => x.farvand === f.region && (x.fra <= x.til ? md >= x.fra && md <= x.til : md >= x.fra || md <= x.til));
+  return r ? { banned: true, title: `${SPECIES[species].name} er fredet her`, text: r.tekst, src: r.kilde, url: r.url } : null;
+}
+function codLookup(f, dateStr) {
   const cod = state.rules && state.rules.torsk;
   const area = cod && f.codArea ? cod.omraader[f.codArea] : null;
   if (!area) return { banned: true, title: "Torsk: regler ukendt her", text: "Reglerne for stedet kunne ikke slås op, så torsk regnes som forbudt. Tjek de gældende regler." };
@@ -341,8 +396,9 @@ function lureAdvice(species, c) {
   const grey = Number.isFinite(c.cloud) && c.cloud >= 70;
   const sunny = Number.isFinite(c.cloud) && c.cloud < 40;
   let a;
-  if (species === "fladfisk") {
-    if (c.noCod) return { title: "Agn (gæt)", what: "Sandorm eller børsteorm ved bunden", sw: [], why: "Til fladfisk. Pirk foreslås ikke, fordi torsk ikke må fanges her." };
+  if (species === "skrubbe" || species === "rodspaette")
+    return { title: "Agn (gæt)", what: "Sandorm eller børsteorm ved bunden", sw: [], why: species === "skrubbe" ? "Skrubben er mest aktiv i skumring og mørke." : "Kast så langt ud, du kan. Rødspætten står ofte dybere end skrubben." };
+  if (species === "torsk") {
     if (c.light !== "day") a = { what: "Pirk i hvid eller selvlysende (glow)", sw: ["hvid", "glow"], why: "I mørke og skumring ses lyse og selvlysende pirke bedst." };
     else if (c.murky) a = { what: "Pirk i rød/orange eller selvlysende", sw: ["rød", "orange", "glow"], why: "Uklart vand: kraftige farver og selvlys giver kontrast." };
     else if (c.d2 >= 4) a = { what: "Pirk i hvid, rød/hvid eller sølv", sw: ["hvid", "rød", "sølv"], why: "Dybere vand mister rødt lys hurtigt – hvid og sølv står bedst." };
@@ -380,12 +436,12 @@ async function getJSON(url, optional = false) {
 }
 
 async function loadStatic() {
-  const [coast, points, meta, vand, oerred, rules] = await Promise.all([
+  const [coast, points, meta, vand, oerred, rules, arter] = await Promise.all([
     getJSON("data/coast.geojson"), getJSON("data/windpoints.json"),
     getJSON("data/meta.json", true), getJSON("data/vand.geojson", true), getJSON("data/oerred.geojson", true),
-    getJSON("artsregler.json", true).catch(() => null),
+    getJSON("artsregler.json", true).catch(() => null), getJSON("arter.json", true).catch(() => null),
   ]);
-  state.coast = coast; state.points = points; state.meta = meta; state.rules = rules;
+  state.coast = coast; state.points = points; state.meta = meta; state.rules = rules; state.arter = arter;
   state.oerred = oerred && oerred.features && oerred.features.length ? oerred : null;
   try {
     const fred = await getJSON("data/fredning.geojson");
@@ -404,7 +460,7 @@ async function loadStatic() {
     $("tVand").disabled = true;
     $("tVand").closest(".toggle").style.opacity = 0.45;
   }
-  assignCodAreas();
+  assignAreas();
   // Havtemperatur hentes for grove grupper af vindpunkter (temperaturen ændrer sig langsomt i rummet).
   const groups = new Map();
   state.sstGroup = points.map(([lon, lat]) => {
@@ -651,7 +707,7 @@ function nearestCoast(pt, r) {
 
 function coastColorExpr() {
   const c = colors();
-  return ["match", ["coalesce", ["feature-state", "s"], 0], 3, c[3], 2, c[2], 1, c[1], 9, c[9], c[0]];
+  return ["match", ["coalesce", ["feature-state", "s"], 0], 3, c[3], 2, c[2], 1, c[1], 4, c[4], 9, c[9], c[0]];
 }
 
 function addLayers() {
@@ -705,7 +761,7 @@ function setVis(id, on) { if (map && map.getLayer(id)) map.setLayoutProperty(id,
 function applyPalette() {
   const c = colors();
   const root = document.documentElement.style;
-  root.setProperty("--good", c[3]); root.setProperty("--ok", c[2]); root.setProperty("--bad", c[1]); root.setProperty("--ban", c[9]); root.setProperty("--none", c[0]);
+  root.setProperty("--good", c[3]); root.setProperty("--ok", c[2]); root.setProperty("--bad", c[1]); root.setProperty("--ban", c[9]); root.setProperty("--off", c[4]); root.setProperty("--none", c[0]);
   if (map && map.getLayer("coast")) map.setPaintProperty("coast", "line-color", coastColorExpr());
   renderCard();
 }
@@ -816,7 +872,7 @@ function renderCaption(t) {
   if (state.missing) html += `<span class="err">Vind mangler for ${state.missing} af ${state.N} områder.</span>`;
   if (!sel) {
     html += `<span class="key"><i style="background:${c[3]}"></i>God</span><span class="key"><i style="background:${c[2]}"></i>Middel</span>` +
-      `<span class="key"><i style="background:${c[1]}"></i>Dårlig</span><span class="key"><i style="background:${c[9]}"></i>Forbudt</span><span class="key"><i class="ring"></i>Særlige regler</span>`;
+      `<span class="key"><i style="background:${c[1]}"></i>Dårlig</span><span class="key"><i style="background:${c[4]}"></i>Ikke i sæson</span><span class="key"><i style="background:${c[9]}"></i>Forbudt</span><span class="key"><i class="ring"></i>Særlige regler</span>`;
   }
   el.innerHTML = html;
 }
@@ -836,22 +892,24 @@ function series(idx) {
     return idx.map((t) => {
       const r = evaluate(sel, t);
       if (r.banned) return { v: 0.15, c: 9 };
-      return { v: r.score == null ? 0 : Math.max(0.06, r.cls === 3 ? Math.max(r.score, 0.7) : Math.min(r.score, r.cls === 2 ? 0.69 : 0.44)), c: r.cls };
+      if (r.cls === 4) return { v: 0.06, c: 4 };
+      return { v: r.score == null ? 0 : Math.max(0.06, r.cls === 3 ? Math.max(r.score, 0.75) : Math.min(r.score, r.cls === 2 ? 0.72 : 0.44)), c: r.cls };
     });
   }
   const sig = [state.species, JSON.stringify(state.custom), map ? map.getBounds().toString() : "", state.T].join("|");
   if (sig === areaSig && areaSeries && areaSeries.length === idx.length) return areaSeries;
   const sample = sampleVisible();
   areaSeries = idx.map((t) => {
-    let g = 0, y = 0, n = 0, ban = 0;
+    let g = 0, y = 0, n = 0, ban = 0, off = 0;
     for (const f of sample) {
       const r = evaluate(f, t);
       if (r.banned) { ban++; continue; }
       if (!r.cls) continue;
+      if (r.cls === 4) { off++; continue; }
       n++;
       if (r.cls === 3) g++; else if (r.cls === 2) y++;
     }
-    if (!n) return { v: ban ? 0.15 : 0, c: ban ? 9 : 0 };
+    if (!n) return off ? { v: 0.06, c: 4 } : { v: ban ? 0.15 : 0, c: ban ? 9 : 0 };
     const v = (g + 0.5 * y) / n;
     return { v: Math.max(0.06, v), c: v >= 0.55 ? 3 : v >= 0.3 ? 2 : 1 };
   });
@@ -946,11 +1004,12 @@ function bindTimeline() {
 }
 
 // ------------------------------------------------------------------ svarkort
-function pct(f) { const p = Math.round((f - 1) * 100); return `${p > 0 ? "+" : "−"}${Math.abs(p)} %`; }
 function windWord(v) { return v < 1.5 ? "Næsten vindstille" : v < 4 ? "Svag" : v < 7 ? "Let" : v < 10 ? "Frisk" : v < 14 ? "Hård" : "Stormende"; }
 
 function speciesReminder(dateStr) {
   const m = +dateStr.slice(5, 7), day = +dateStr.slice(8, 10);
+  if (state.species === "havorred" && sel.region === "bornholm" && (m >= 10 || m <= 2 || (m === 9 && day >= 15)))
+    return "Husk: farvede havørreder er fredede omkring Bornholm fra 15. september til udgangen af februar. Blanke fisk må tages.";
   if (state.species === "havorred" && ((m === 11 && day >= 16) || m === 12 || (m === 1 && day <= 15)))
     return "Husk: farvede havørreder er fredede i saltvand fra 16. november til 15. januar. Blanke fisk må tages.";
   return "";
@@ -965,8 +1024,8 @@ function renderCard() {
   const dateStr = dateOfT(t);
   const when = `${dayLabel(dateStr, true).toLowerCase()} kl. ${pad(state.hour)}`;
 
-  const cod = state.species === "fladfisk" || state.species === "custom" ? codStatus(sel, dateStr) : null;
-  const forName = state.species === "fladfisk" && cod.banned ? "fladfisk" : profile().name.toLowerCase();
+  // Torsk nævnes også under "Generelt", som ikke har sin egen art.
+  const rule = state.species === "torsk" || state.species === "custom" ? codStatus(sel, dateStr) : speciesRule(state.species, sel, dateStr);
 
   // Én sætning om hvorfor
   let why = "";
@@ -978,7 +1037,8 @@ function renderCard() {
     }
     if (Number.isFinite(r.gust) && r.gust > profile().gust) why += ` Vindstød op til ${fmt(r.gust, 0)} m/s.`;
     if (Number.isFinite(r.sst)) why += ` Vandet er ${fmt(r.sst, 0)} °C.`;
-  } else if (state.sp) why = "Der mangler vinddata for dette sted.";
+  } else if (r.cls === 4) why = "Uden for sæsonen, så vind og vejr er ikke vurderet.";
+  else if (state.sp) why = "Der mangler vinddata for dette sted.";
   else why = "Henter vind …";
   let near = "";
   if ((state.species === "havorred" || state.species === "custom") && (pr.oh || pr.om)) {
@@ -990,20 +1050,27 @@ function renderCard() {
 
   // Blink
   let lure = "";
-  if (r.v != null && !r.banned) {
+  if (r.v != null && !r.banned && r.cls !== 4) {
     const pt = state.points[pr.g];
     const cloud = state.cc && t >= 0 && pr.g != null ? state.cc[pr.g * state.T + t] : NaN;
     const light = r.light || (t >= 0 && pt ? lightPhase(sunElevation(state.ts[t] * 1000, pt[1], pt[0])) : "day");
     const vq = r.vand;
     const a = lureAdvice(state.species, { light, cloud, murky: r.murky != null && r.murky >= 8,
-      green: !!(vq && (vq.fy === 1 || vq.fy === 2)) && [5, 6, 7, 8, 9].includes(+dateStr.slice(5, 7)), s: pr.s, sst: r.sst, d2: pr.d2, noCod: !!(cod && cod.banned) });
+      green: !!(vq && (vq.fy === 1 || vq.fy === 2)) && [5, 6, 7, 8, 9].includes(+dateStr.slice(5, 7)), s: pr.s, sst: r.sst, d2: pr.d2 });
     const sw = a.sw.map((k) => `<i title="${esc(k)}" style="background:${LURE_COLORS[k]}"></i>`).join("");
     lure = `<div class="lure">${sw ? `<div class="swatches">${sw}</div>` : ""}<div><b>${esc(a.what)}</b><span>${esc(a.why)}</span></div></div>`;
   }
 
+  // Sæson i farvandet
+  let seasonLine = "";
+  if (r.season != null && !r.banned) {
+    const month = new Date(`${dateStr}T12:00:00Z`).toLocaleDateString("da-DK", { month: "long" });
+    seasonLine = `<p class="near season">${r.season === 0 ? "Fisken ventes ikke" : `Sæson: ${SEASON_TEXT[r.season]}`} ${esc(state.arter.farvande[sel.region].navn)} i ${month}.</p>`;
+  }
+
   // Hvad trækker op og ned
   const chips = r.factors.length && !r.banned
-    ? `<div class="chips">${r.factors.map(([ff, label]) => `<span class="${ff >= 1 ? "up" : "down"}">${pct(ff)} ${esc(label)}</span>`).join("")}</div>` : "";
+    ? `<div class="chips">${r.factors.map(([ff, label]) => `<span class="${ff >= 1 ? "up" : "down"}">${ff >= 1 ? "+" : "−"} ${esc(label)}</span>`).join("")}</div>` : "";
 
   // Regler og forbehold
   const rules = [];
@@ -1020,13 +1087,13 @@ function renderCard() {
     if (src || url) txt += `<small>${esc(src)}${url ? `${src ? " – " : ""}<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">bekendtgørelsen</a>` : ""}</small>`;
     rules.push(`<div class="rule${active ? " ban" : ""}">${txt}</div>`);
   }
-  if (cod) {
-    const url = safeUrl(cod.url);
-    const src = [cod.src ? esc(cod.src) : "", url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">reglen</a>` : ""].filter(Boolean).join(" – ");
-    rules.push(`<div class="rule${cod.banned ? " ban" : " info"}"><b>${esc(cod.title)}.</b> ${esc(cod.text)}${src ? `<small>${src}</small>` : ""}</div>`);
+  if (rule) {
+    const url = safeUrl(rule.url);
+    const src = [rule.src ? esc(rule.src) : "", url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">reglen</a>` : ""].filter(Boolean).join(" – ");
+    rules.push(`<div class="rule${rule.banned ? " ban" : " info"}"><b>${esc(rule.title)}.</b> ${esc(rule.text)}${src ? `<small>${src}</small>` : ""}</div>`);
   }
   for (const n of r.notes) rules.push(`<div class="rule info">${esc(n)}</div>`);
-  const rem = speciesReminder(dateStr);
+  const rem = r.banned ? "" : speciesReminder(dateStr);
   if (rem) rules.push(`<div class="rule info">${esc(rem)}</div>`);
 
   // Detaljer
@@ -1040,9 +1107,9 @@ function renderCard() {
   const details = rows.length ? `<details${detailsOpen ? " open" : ""}><summary>Detaljer</summary><dl>${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl></details>` : "";
 
   const html = `<div class="pop" aria-live="polite"><div class="card-head"><div><div class="verdict" style="color:${c[r.cls]}">${LABELS[r.cls]}</div>` +
-    `<div class="for">for ${esc(forName)}, ${esc(when)}</div></div>` +
+    `<div class="for">for ${esc(profile().name.toLowerCase())}, ${esc(when)}</div></div>` +
     `<button class="close" id="closeCard" aria-label="Luk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>` +
-    `<p class="why">${esc(why)}</p>${near}${lure}${chips}${rules.length ? `<div class="rules">${rules.join("")}</div>` : ""}${details}</div>`;
+    `<p class="why">${esc(why)}</p>${seasonLine}${near}${lure}${chips}${rules.length ? `<div class="rules">${rules.join("")}</div>` : ""}${details}</div>`;
   const old = popup.getElement() && popup.getElement().querySelector(".pop");
   const scroll = old ? old.scrollTop : 0;
   const wrap = document.createElement("div");
@@ -1067,6 +1134,9 @@ function renderSpecies() {
     b.onclick = () => { state.species = k; store.set("species", k); renderSpecies(); areaSig = ""; update(); if (k === "custom") openSheet(); };
     el.appendChild(b);
   }
+  // Hold den valgte art synlig, når rækken er bredere end skærmen.
+  const on = el.querySelector("[aria-pressed=true]");
+  if (on) el.scrollLeft = on.offsetLeft - el.offsetLeft - (el.clientWidth - on.offsetWidth) / 2;
   $("customBox").style.display = state.species === "custom" ? "" : "none";
 }
 function openSheet() { $("sheet").classList.add("open"); $("sheet").setAttribute("aria-hidden", "false"); $("customBox").style.display = state.species === "custom" ? "" : "none"; $("closeSettings").focus(); }

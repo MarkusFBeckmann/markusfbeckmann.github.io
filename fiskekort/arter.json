@@ -1,0 +1,257 @@
+{
+  "_om": "Sæson pr. art og farvand. m = januar-december: 0 ikke ventet, 1 få, 2 almindelig, 3 højsæson. start (MM-DD) = tidligste dato i foråret. Skøn ud fra Fiskeatlasset (KU) og DTU Aqua, ikke målt mod fangster. Kystvandene er navnene i data/vand.geojson.",
+  "farvande": {
+    "vestkyst": {
+      "navn": "ved Vestkysten og Skagerrak",
+      "kystvande": ["Skagerrak", "Vesterhavet, nord", "Vesterhavet, syd"]
+    },
+    "vadehav": {
+      "navn": "i Vadehavet",
+      "kystvande": ["Knudedyb", "Grådyb", "Juvre Dyb", "Lister Dyb"]
+    },
+    "vestfjorde": {
+      "navn": "i Ringkøbing og Nissum Fjord",
+      "kystvande": ["Nissum Fjord, mellem", "Nissum Fjord, ydre", "Nissum Fjord, Felsted Kog", "Ringkøbing Fjord"]
+    },
+    "limfjord": {
+      "navn": "i Limfjorden",
+      "kystvande": ["Halkær Bredning", "Nissum Bredning", "Kås Bredning og Venø Bugt", "Nibe Bredning og Langerak", "Bjørnholms Bugt, Riisgårde Bredning, Skive Fjord og Lovns Bredning", "Hjarbæk Fjord", "Løgstør Bredning", "Thisted Bredning"]
+    },
+    "nordkattegat": {
+      "navn": "i det nordlige Kattegat",
+      "kystvande": ["Nordlige Kattegat, Ålbæk Bugt", "Kattegat, Læsø", "Kattegat, Aalborg Bugt"]
+    },
+    "kattegat": {
+      "navn": "i det sydlige Kattegat",
+      "kystvande": ["Kattegat, Nordsjælland >20 m", "Anholt", "Djursland Øst", "Kattegat, Nordsjælland", "Hevring Bugt"]
+    },
+    "kattegatfjorde": {
+      "navn": "i Randers og Mariager Fjord",
+      "kystvande": ["Randers Fjord, indre", "Randers Fjord, ydre", "Mariager Fjord, ydre", "Mariager Fjord, indre"]
+    },
+    "isefjord": {
+      "navn": "i Isefjord og Roskilde Fjord",
+      "kystvande": ["Isefjord, ydre", "Isefjord, indre", "Roskilde Fjord, ydre", "Roskilde Fjord, indre"]
+    },
+    "baelter": {
+      "navn": "i bælterne og de indre farvande",
+      "kystvande": ["Aarhus Bugt og Begtrup Vig", "Aarhus Bugt syd, Samsø og Nordlige Bælthav", "Aborg Minde Nor", "Als Fjord", "Als Sund", "Augustenborg Fjord", "Avnø Fjord", "Avnø Vig", "Basnæs Nor", "Bredningen", "Det sydfynske Øhav", "Dybsø Fjord", "Ebeltoft Vig", "Faaborg Fjord", "Flensborg Fjord, indre", "Flensborg Fjord, ydre", "Gamborg Fjord", "Genner Bugt", "Haderslev Fjord", "Hejlsminde Nor", "Helnæs Bugt", "Holckenhavn Fjord", "Holsteinborg Nor", "Horsens Fjord, indre", "Horsens Fjord, ydre", "Jammerland Bugt og Musholm Bugt", "Kalundborg Fjord", "Kalø Vig", "Karrebæk Fjord", "Kerteminde Fjord", "Kertinge Nor", "Kløven", "Knebel Vig", "Kolding Fjord, indre", "Kolding Fjord, ydre", "Korsør Nor", "Langelandssund", "Lillebælt, Bredningen", "Lillebælt, Snævringen", "Lillebælt, syd", "Lillestrand", "Lindelse Nor", "Lunkebugten", "Nakskov Fjord", "Nordlige Lillebælt", "Norsminde Fjord", "Nyborg Fjord", "Nybøl Nor", "Nærå Strand", "Odense Fjord, Seden Strand", "Odense Fjord, ydre", "Sejerø Bugt", "Skælskør Fjord og Nor", "Smålandsfarvandet, syd", "Smålandsfarvandet, åbne del", "Stavns Fjord", "Storebælt, NV", "Storebælt, SV", "Vejle Fjord, indre", "Vejle Fjord, ydre", "Åbenrå Fjord"]
+    },
+    "oresund": {
+      "navn": "i Øresund og Køge Bugt",
+      "kystvande": ["Nordlige Øresund", "Køge Bugt"]
+    },
+    "sydoest": {
+      "navn": "i Østersøen ved Sydsjælland, Møn og Falster",
+      "kystvande": ["Fakse Bugt", "Præstø Fjord", "Stege Bugt", "Stege Nor", "Hjelm Bugt", "Grønsund", "Guldborgsund", "Rødsand og Bredningen", "Femerbælt"]
+    },
+    "bornholm": {
+      "navn": "ved Bornholm og Christiansø",
+      "kystvande": ["Østersøen, Bornholm", "Østersøen, Christiansø"]
+    }
+  },
+  "arter": {
+    "havorred": {
+      "vestkyst": {
+        "m": [1, 1, 1, 2, 2, 2, 2, 2, 2, 1, 1, 1]
+      },
+      "vadehav": {
+        "m": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      },
+      "limfjord": {
+        "m": [1, 1, 2, 3, 3, 2, 1, 1, 2, 2, 2, 1]
+      },
+      "nordkattegat": {
+        "m": [2, 2, 3, 3, 3, 2, 1, 1, 2, 3, 3, 2]
+      },
+      "kattegat": {
+        "m": [2, 2, 3, 3, 3, 2, 1, 1, 2, 3, 3, 2]
+      },
+      "kattegatfjorde": {
+        "m": [2, 2, 3, 3, 3, 2, 1, 1, 2, 3, 3, 2]
+      },
+      "isefjord": {
+        "m": [2, 2, 3, 3, 3, 2, 1, 1, 2, 3, 3, 2]
+      },
+      "baelter": {
+        "m": [2, 2, 3, 3, 3, 2, 1, 1, 2, 3, 3, 2]
+      },
+      "oresund": {
+        "m": [2, 2, 3, 3, 3, 2, 1, 1, 2, 3, 3, 2]
+      },
+      "sydoest": {
+        "m": [2, 2, 3, 3, 3, 2, 1, 1, 2, 3, 3, 2]
+      },
+      "bornholm": {
+        "m": [2, 2, 3, 3, 3, 2, 1, 1, 2, 3, 3, 2]
+      },
+      "vestfjorde": {
+        "m": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      }
+    },
+    "hornfisk": {
+      "vestkyst": {
+        "m": [0, 0, 0, 1, 2, 2, 2, 1, 1, 1, 0, 0],
+        "start": "04-25"
+      },
+      "vadehav": {
+        "m": [0, 0, 0, 1, 2, 2, 2, 1, 1, 1, 0, 0],
+        "start": "04-25"
+      },
+      "vestfjorde": {
+        "m": [0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0],
+        "start": "04-25"
+      },
+      "limfjord": {
+        "m": [0, 0, 0, 2, 3, 3, 2, 2, 2, 1, 1, 0],
+        "start": "04-20"
+      },
+      "nordkattegat": {
+        "m": [0, 0, 0, 2, 3, 3, 2, 2, 2, 1, 1, 0],
+        "start": "04-20"
+      },
+      "kattegat": {
+        "m": [0, 0, 0, 2, 3, 3, 2, 2, 2, 1, 1, 0],
+        "start": "04-20"
+      },
+      "kattegatfjorde": {
+        "m": [0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0],
+        "start": "04-25"
+      },
+      "isefjord": {
+        "m": [0, 0, 0, 2, 3, 3, 2, 2, 2, 1, 1, 0],
+        "start": "04-20"
+      },
+      "baelter": {
+        "m": [0, 0, 0, 2, 3, 3, 2, 2, 2, 1, 1, 0],
+        "start": "04-20"
+      },
+      "oresund": {
+        "m": [0, 0, 0, 2, 3, 3, 2, 2, 2, 1, 1, 0],
+        "start": "04-20"
+      },
+      "sydoest": {
+        "m": [0, 0, 0, 2, 3, 3, 2, 2, 2, 1, 1, 0],
+        "start": "05-01"
+      },
+      "bornholm": {
+        "m": [0, 0, 0, 0, 2, 3, 2, 1, 1, 0, 0, 0],
+        "start": "05-10"
+      }
+    },
+    "skrubbe": {
+      "vestkyst": {
+        "m": [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1]
+      },
+      "vadehav": {
+        "m": [1, 1, 1, 2, 3, 3, 3, 3, 3, 3, 2, 1]
+      },
+      "vestfjorde": {
+        "m": [1, 1, 1, 2, 3, 3, 3, 3, 3, 3, 2, 1]
+      },
+      "limfjord": {
+        "m": [1, 1, 1, 2, 3, 3, 3, 3, 3, 3, 2, 1]
+      },
+      "nordkattegat": {
+        "m": [1, 1, 1, 2, 3, 3, 3, 3, 3, 3, 2, 1]
+      },
+      "kattegat": {
+        "m": [1, 1, 1, 2, 3, 3, 3, 3, 3, 3, 2, 1]
+      },
+      "kattegatfjorde": {
+        "m": [1, 1, 1, 2, 3, 3, 3, 3, 3, 3, 2, 1]
+      },
+      "isefjord": {
+        "m": [1, 1, 1, 2, 3, 3, 3, 3, 3, 3, 2, 1]
+      },
+      "baelter": {
+        "m": [1, 1, 1, 2, 3, 3, 3, 3, 3, 3, 2, 1]
+      },
+      "oresund": {
+        "m": [1, 1, 1, 2, 3, 3, 3, 3, 3, 3, 2, 1]
+      },
+      "sydoest": {
+        "m": [1, 1, 1, 2, 3, 3, 3, 3, 3, 3, 2, 1]
+      },
+      "bornholm": {
+        "m": [1, 1, 1, 2, 3, 3, 3, 3, 3, 3, 2, 1]
+      }
+    },
+    "rodspaette": {
+      "vestkyst": {
+        "m": [1, 1, 2, 3, 3, 2, 2, 2, 3, 3, 2, 1]
+      },
+      "vadehav": {
+        "m": [1, 1, 1, 2, 2, 1, 1, 1, 2, 2, 1, 1]
+      },
+      "vestfjorde": {
+        "m": [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0]
+      },
+      "limfjord": {
+        "m": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      },
+      "nordkattegat": {
+        "m": [1, 1, 2, 3, 3, 2, 1, 2, 3, 3, 2, 1]
+      },
+      "kattegat": {
+        "m": [1, 1, 1, 2, 2, 1, 1, 1, 2, 2, 2, 1]
+      },
+      "kattegatfjorde": {
+        "m": [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0]
+      },
+      "isefjord": {
+        "m": [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0]
+      },
+      "baelter": {
+        "m": [1, 1, 1, 2, 2, 1, 1, 1, 2, 2, 2, 1]
+      },
+      "oresund": {
+        "m": [1, 1, 1, 2, 2, 1, 1, 1, 2, 2, 2, 1]
+      },
+      "sydoest": {
+        "m": [1, 1, 1, 2, 2, 1, 1, 1, 2, 2, 2, 1]
+      },
+      "bornholm": {
+        "m": [1, 1, 1, 2, 2, 1, 1, 1, 2, 2, 2, 1]
+      }
+    },
+    "torsk": {
+      "vestkyst": {
+        "m": [2, 2, 2, 1, 1, 1, 1, 1, 1, 2, 2, 2]
+      },
+      "vadehav": {
+        "m": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      },
+      "vestfjorde": {
+        "m": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      },
+      "limfjord": {
+        "m": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      },
+      "nordkattegat": {
+        "m": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      },
+      "kattegat": {
+        "m": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      },
+      "kattegatfjorde": {
+        "m": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      },
+      "isefjord": {
+        "m": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      },
+      "baelter": {
+        "m": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      },
+      "oresund": {
+        "m": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      },
+      "sydoest": {
+        "m": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      },
+      "bornholm": {
+        "m": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      }
+    }
+  }
+}

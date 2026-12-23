@@ -60,5 +60,26 @@
         "omraade": "ostersoen"
       }
     ]
+  },
+  "havorred": {
+    "kontrolleret": "2026-12-23",
+    "fredning": [
+      {
+        "farvand": "vestfjorde",
+        "fra": "01-01",
+        "til": "12-31",
+        "tekst": "Havørred er fredet hele året i Ringkøbing, Nissum og Stadil Fjord.",
+        "kilde": "Miljøstyrelsen",
+        "url": "https://mst.dk/borger/lyst-og-fritidsfiskeri/mindstemaal-og-fredningstider"
+      },
+      {
+        "farvand": "vadehav",
+        "fra": "09-15",
+        "til": "02-29",
+        "tekst": "Alle havørreder er fredet i Vadehavet fra 15. september til udgangen af februar.",
+        "kilde": "Miljøstyrelsen",
+        "url": "https://mst.dk/borger/lyst-og-fritidsfiskeri/mindstemaal-og-fredningstider"
+      }
+    ]
   }
 }

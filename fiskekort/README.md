@@ -10,9 +10,10 @@ Siden: https://<brugernavn>.github.io/fiskekort/
 - **Vind** hentes i browseren fra Open-Meteo (DMI HARMONIE de første ~2,5 døgn, derefter ECMWF): 2 døgn bagud og 12 frem. Gemmes 45 min i browseren.
 - **Uklart vand:** mindst 8 timer med kraftig pålandsvind (≥ 9 m/s) eller hård vind (≥ 13 m/s) de seneste 36 timer → højst gul for havørred og hornfisk.
 - **Havtemperatur** fra Open-Meteo Marine, **lys** (sol op/ned beregnes lokalt), **dybde** (EMODnet Bathymetry) og **bundtype** (EMODnet Geology) giver plus eller minus pr. art.
+- **Sæson** pr. art, farvand og måned står i `arter.json` (0 ikke ventet, 1 få, 2 almindelig, 3 højsæson). Scoren er halvt sted (sæson ± bund, dybde og ørredvandløb) og halvt forhold (vind, temperatur, lys).
 - **Arter** har hver deres grænser (se `SPECIES` øverst i `app.js`). "Generelt" har skydeknapper.
 - **Fredningsbælter** hentes fra Fiskeristyrelsens ArcGIS-lag. Zoner, hvor lagets periode er forkert eller uklar, er håndkontrolleret mod bekendtgørelserne i `pipeline/fredning_overrides.json`.
-- **Torskeforbud** står i `artsregler.json`: datoer og kilder pr. farvand. Hvor torsk er forbudt eller reglen er ukendt, foreslås ingen torskepirk, og popup'en viser reglen. Skal kontrolleres hvert år i december.
+- **Torskeforbud** står i `artsregler.json`: datoer og kilder pr. farvand. Hvor torsk er forbudt eller reglen er ukendt, er kysten lilla for torsk. Fredning af havørred i Vadehavet og de vestjyske fjorde står samme sted. Skal kontrolleres hvert år i december.
 
 Scoren er en hypotese, der endnu ikke er kalibreret mod rigtige fangster.
 
@@ -21,7 +22,8 @@ Scoren er en hypotese, der endnu ikke er kalibreret mod rigtige fangster.
 | Fil | Indhold |
 |---|---|
 | `index.html`, `app.js` | Selve kortet (MapLibre GL) |
-| `artsregler.json` | Håndkontrollerede regler pr. art (nu kun torsk) |
+| `artsregler.json` | Håndkontrollerede regler pr. art (torsk og havørred) |
+| `arter.json` | Sæson pr. art og farvand (skøn) |
 | `data/coast.geojson` | Kyststrækninger. `i` = id, `b` = retning ud mod vandet i grader (-1 = uklar), `g` = vindpunkt, `f` = fredningszoner, `w` = kystvand, `d1`/`d2` = dybde 150/400 m ude, `s` = bundtype, `oh`/`om` = ørredstationer inden for 10 km med god-høj/moderat yngeltæthed |
 | `data/fredning.geojson` | Fredningszoner. `t` = `hel` / `per` (perioder i `p`) / `omr` (særlige regler) / `ukendt`; `stang` = stangfiskeri tilladt; `v` = kontrolleret |
 | `data/windpoints.json` | Punkter `[lon, lat]`, som vinden hentes for |
