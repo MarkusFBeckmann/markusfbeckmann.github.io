@@ -85,24 +85,23 @@
 
   /* Lineup */
   .how { margin:2px 0 0; color:var(--mut); }
-  .shot { position:relative; display:block; width:100%; padding:0; aspect-ratio:16/9; overflow:hidden; border-radius:12px; background:var(--deep); cursor:zoom-in; }
-  .shot img { width:100%; height:100%; display:block; }
-  .shot.zoom { cursor:zoom-out; }
-  .shot.zoom img { transform:scale(4); }
+  .shot { position:relative; display:block; width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:12px; background:var(--deep); }
+  .shot > img, .shot > video { width:100%; height:100%; display:block; }
+  .shot > p { position:absolute; inset:0; margin:0; display:grid; place-content:center; text-align:center; background:var(--deep); }
+  .how a, .shot p a { text-decoration:underline; text-underline-offset:3px; }
   /* Sigtekorn med hul i midten, så selve sigtepunktet kan ses */
   .aim { position:absolute; z-index:1; left:50%; top:50%; width:44px; height:44px; transform:translate(-50%,-50%); fill:none; stroke:#3dff6e; stroke-width:2; }
   .aim path:first-child { stroke:rgb(0 0 0 / .75); stroke-width:4; }
   /* Fast zoom på sigtepunktet i øverste højre hjørne: samme billede, 4 gange så stort */
-  .shot .lens { position:absolute; z-index:2; right:0; top:0; width:30%; aspect-ratio:1; overflow:hidden; border:solid var(--bg); border-width:0 0 4px 4px; border-bottom-left-radius:12px; }
+  .shot .lens { position:absolute; z-index:2; right:0; top:0; width:30%; aspect-ratio:1; overflow:hidden; border:solid var(--bg); border-width:0 0 4px 4px; border-bottom-left-radius:12px; pointer-events:none; }
   .shot .lens img { position:absolute; left:50%; top:50%; width:calc(400% / .3); max-width:none; height:auto; transform:translate(-50%,-50%); }
-  .shot.zoom .lens { display:none; }
+  .shot .lens canvas { position:absolute; inset:0; width:100%; height:100%; }
   /* Sådan kastes den: bevægelse, evt. hop, og museknap */
   .throw { position:absolute; z-index:3; right:0; top:0; display:flex; gap:clamp(3px,1cqw,8px); padding:clamp(3px,.8cqw,6px) clamp(5px,1.2cqw,10px); border-bottom-left-radius:10px; background:rgb(14 16 17 / .82); }
   .throw svg { display:block; width:clamp(20px,4.6cqw,34px); aspect-ratio:1; fill:none; stroke:#fff; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
   .throw .head-dot { fill:#fff; stroke:none; }
   .throw .btn { fill:#3dff6e; stroke:none; }
   .view { container-type:inline-size; }
-  .view iframe { display:block; width:100%; height:520px; border:0; border-radius:12px; background:var(--deep); }
 
   /* Insta smokes under lineuppet */
   .side { display:grid; gap:24px; }
@@ -136,7 +135,6 @@
     .map { position:sticky; top:var(--gap); }
     .map svg { max-height:max(420px,calc(100vh - var(--bar) - 112px)); }
     .map:has(.tools) svg { max-height:max(420px,calc(100vh - var(--bar) - 170px)); }
-    .view iframe { height:min(680px,75vh); }
   }
   @media (max-width:1199px) { .star { padding:0 12px; } .star span { display:none; } }
   @media (min-width:900px) and (max-width:1199px) { .key { font-size:14px; gap:6px; } .key button { padding:0 10px; } }
@@ -305,21 +303,45 @@ const mouse = (l, r) => `${l ? '<path class="btn" d="M12 2A6 6 0 0 0 6 8V10H12Z"
 function throwIcons(n) {
   const both = /both/.test(n.click), right = /right/.test(n.click), words = `${MOVE[n.move]}, ${CLICK[n.click]}`;
   const icons = [MOVE_ICON[n.move], ...(/^jump/.test(n.click) ? [JUMP_ICON] : []), mouse(!right, right || both)];
-  return `<span class="throw" title="${words}">${icons.map(i => `<svg viewBox="0 0 24 24">${i}</svg>`).join("")}</span>`;
+  return `<span class="throw" role="img" aria-label="${words}" title="${words}">${icons.map(i => `<svg viewBox="0 0 24 24">${i}</svg>`).join("")}</span>`;
 }
 
 const AIM = `<svg class="aim" viewBox="0 0 44 44" aria-hidden="true">${'<path d="M22 8v11M22 25v11M8 22h11M25 22h11"/>'.repeat(2)}</svg>`;
 
+// Billede og video vises i samme ramme med samme zoom og ikoner.
 function drawView(video) {
-  const n = items[cur], title = `${n.to} fra ${n.from}`;
-  $(".view").innerHTML = `<div class="head"><div><h2>${title}</h2><p class="how">${TYPES[n.type][0]}${video ? `: ${MOVE[n.move]}, ${CLICK[n.click]}` : ""}</p></div>
+  const n = items[cur], title = `${n.to} fra ${n.from}`, src = `https://assets.csnades.gg/nades/${n.img}/`;
+  const still = `<img src="${src}lineup.webp" alt="">`;
+  $(".view").innerHTML = `<div class="head"><div><h2>${title}</h2><p class="how">${TYPES[n.type][0]} fra <a href="${n.url}" ${ext}>csnades.gg</a></p></div>
     <div class="tools"><button class="star" aria-label="Mine nades" title="Gem i Mine nades" aria-pressed="${starred(n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR}"/></svg><span>Mine nades</span></button>
     <div class="seg" role="group" aria-label="Visning"><button data-video="0" aria-pressed="${!video}">Lineup</button><button data-video="1" aria-pressed="${!!video}">Video</button></div></div></div>
-    ${video ? `<iframe src="${n.url}" title="${title}" allow="autoplay; fullscreen; clipboard-write"></iframe>`
-      : `<button class="shot" aria-label="${MOVE[n.move]}, ${CLICK[n.click]}. Zoom ind på sigtepunktet"><img src="https://assets.csnades.gg/nades/${n.img}/lineup.webp" alt="Sigtepunkt: ${title}">${AIM}<span class="lens"><img src="https://assets.csnades.gg/nades/${n.img}/lineup.webp" alt="">${AIM}</span>${throwIcons(n)}</button>`}`;
-  // Kan billedet ikke hentes, vises videoen i stedet.
-  const img = $(".shot img");
-  if (img) img.onerror = () => drawView(true);
+    <div class="shot">${video
+      ? `<video poster="${src}lineup.webp" aria-label="${title}" controls autoplay muted loop playsinline><source src="${src}lq.webm" type="video/webm"><source src="${src}lq.mp4" type="video/mp4"></video><span class="lens">${still}<canvas></canvas></span>`
+      : `<img src="${src}lineup.webp" alt="Sigtepunkt: ${title}">${AIM}<span class="lens">${still}${AIM}</span>`}${throwIcons(n)}</div>`;
+  if (video) {
+    zoomVideo($(".shot video"), $(".lens canvas"));
+    $(".shot source:last-child").onerror = () => {
+      $(".shot").innerHTML = `<p><span>Videoen kunne ikke hentes. <a href="${n.url}" ${ext}>Se den på csnades.gg</a></span></p>`;
+    };
+  } else {
+    // Kan billedet ikke hentes, vises videoen i stedet.
+    $(".shot > img").onerror = () => drawView(true);
+  }
+}
+
+// Tegner midten af videoen 4 gange forstørret i hjørnet, billede for billede.
+function zoomVideo(v, c) {
+  const next = f => v.requestVideoFrameCallback ? v.requestVideoFrameCallback(f) : requestAnimationFrame(f);
+  const draw = () => {
+    if (!c.isConnected) return;
+    const size = Math.round(c.clientWidth * devicePixelRatio), part = v.videoWidth * c.clientWidth / v.clientWidth / 4;
+    if (part) {
+      if (c.width !== size) c.width = c.height = size;
+      c.getContext("2d").drawImage(v, (v.videoWidth - part) / 2, (v.videoHeight - part) / 2, part, part, 0, 0, size, size);
+    }
+    next(draw);
+  };
+  next(draw);
 }
 
 function pick(i) {
@@ -384,7 +406,6 @@ document.addEventListener("click", e => {
   }
   if (floor) { lower = floor === "1"; drawMap(); return; }
   if (video) { drawView(video === "1"); return; }
-  if (b.classList.contains("shot")) { b.classList.toggle("zoom"); return; }
   if ((side && side !== state.side) || (id && id !== state.map)) {
     if (side) set("side", side);
     if (id) set("map", id);
