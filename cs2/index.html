@@ -47,6 +47,12 @@
   .seg button { min-height:40px; padding:0 16px; border-radius:8px; color:var(--mut); font-weight:600; }
   .seg button[aria-pressed=true] { background:var(--fg); color:var(--on); }
 
+  .tools { flex:none; display:flex; align-items:center; gap:8px; }
+  .star { display:flex; align-items:center; gap:8px; min-height:46px; min-width:46px; padding:0 14px; justify-content:center; border-radius:10px; background:var(--card); color:var(--mut); font-weight:600; white-space:nowrap; }
+  .star svg { flex:none; width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; }
+  .star:hover, .star[aria-pressed=true] { color:var(--fg); }
+  .star[aria-pressed=true] svg { fill:var(--side); stroke:var(--side); }
+
   /* Kort */
   .map svg { display:block; width:100%; background:var(--deep); border-radius:12px; }
   .m circle { r:20px; stroke:var(--deep); stroke-width:4; }
@@ -60,6 +66,7 @@
   .o[aria-current] circle { fill:var(--side); stroke:#fff; }
   svg a:focus-visible { outline:none; }
   svg a:focus-visible circle { stroke:#fff; stroke-width:7; }
+  .m .mine { fill:#fff; stroke:var(--deep); stroke-width:3; stroke-linejoin:round; paint-order:stroke; pointer-events:none; }
   .path { stroke:var(--side); stroke-width:2.5; opacity:.4; pointer-events:none; }
   .path.on { stroke:#fff; stroke-width:4; opacity:1; }
   .tip { font:700 32px var(--head); fill:#fff; stroke:var(--deep); stroke-width:8; paint-order:stroke; text-anchor:middle; pointer-events:none; }
@@ -111,7 +118,10 @@
     .map svg { max-height:max(420px,calc(100vh - var(--bar) - 112px)); }
     .view iframe { height:min(680px,75vh); }
   }
+  @media (max-width:1199px) { .star { padding:0 12px; } .star span { display:none; } }
+  @media (min-width:900px) and (max-width:1199px) { .key { font-size:14px; gap:0 12px; } .map .seg button { padding:0 10px; } }
   @media (max-width:899px) {
+    .map .head { flex-wrap:wrap; }
     .bar { flex-wrap:wrap; justify-content:space-between; padding:8px 0; }
     .maps { order:1; flex:1 0 100%; }
     .m circle { r:30px; } .m text { font-size:38px; } .o circle { r:17px; } .tip { font-size:50px; } .path { stroke-width:4; } .path.on { stroke-width:6; }
@@ -152,10 +162,17 @@ const store = { get: k => { try { return localStorage.getItem("cs2." + k); } cat
 const state = { map: store.get("map"), side: store.get("side"), match: store.get("match") };
 let maps = [];
 
+// Mine nades: de stjernemarkerede lineups, gemt i denne browser som "map/side/type/slug".
+let stars = new Set();
+try { stars = new Set(JSON.parse(store.get("stars")) || []); } catch {}
+const starKey = n => `${map.id}/${state.side}/${n.type}/${n.slug}`;
+const starred = n => stars.has(starKey(n));
+const STAR = "M12 2.5l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6-6-3.3-6 3.3 1.3-6.6L2.4 9.4l6.7-.8z";
+
 const SITE = "https://csnades.gg", ext = 'target="csnades" rel="noopener"';
 
 // Det, der vises lige nu: alle nades for map og side, og hvilken der er valgt.
-let map, items = [], cur = 0, lower = false;
+let map, items = [], cur = 0, lower = false, all = false;
 
 // Positioner er promille af radarbilledet. Kortet tegnes 1000 bredt med samme højde/bredde-forhold.
 const X = p => p[0], Y = p => p[1] * map.radar.h / map.radar.w;
@@ -173,8 +190,7 @@ function load(side) {
     ...d.insta.map(l => add(l, { insta: true })),
     ...d.other.map(l => add(l)),
   ];
-  cur = 0;
-  lower = false;
+  all = false;
 }
 
 // Skubber mærker, der ligger oven i hinanden, fra hinanden, så alle kan rammes.
@@ -195,7 +211,10 @@ function spread(points) {
 }
 
 function drawMap() {
-  const sel = items[cur], shown = items.map((n, i) => ({ n, i })).filter(({ n }) => !!n.lower === lower);
+  // Er der stjerner, vises kun de nades og insta smokes. Den valgte bliver stående, så en stjerne kan fortrydes.
+  const any = items.some(starred), mine = any && !all;
+  const sel = items[cur], shown = items.map((n, i) => ({ n, i }))
+    .filter(({ n, i }) => !!n.lower === lower && (!mine || n.insta || starred(n) || i === cur));
   const spots = [];
   for (const x of shown) {
     const s = spots.find(s => sameSpot(s[0].n, x.n));
@@ -208,11 +227,14 @@ function drawMap() {
     const { n } = s[0], insta = s.some(x => x.n.insta), here = s === active;
     const i = here ? cur : s[0].i;
     const label = `${n.to}, ${n.type === "molly" ? "molly" : "smoke"}, ${s.length} lineup${s.length > 1 ? "s" : ""}`;
-    return link(`m ${n.type}${insta ? " insta" : ""}`, i, label, `<circle cx="${pos[k].x}" cy="${pos[k].y}"/>${s.length > 1 ? `<text x="${pos[k].x}" y="${pos[k].y}">${s.length}</text>` : ""}`);
+    const big = matchMedia("(max-width:899px)").matches ? 1.6 : 1.1;
+    const badge = s.some(x => starred(x.n)) ? `<path class="mine" d="${STAR}" transform="translate(${pos[k].x + 5 * big} ${pos[k].y - 28 * big}) scale(${big})"/>` : "";
+    return link(`m ${n.type}${insta ? " insta" : ""}`, i, label, `<circle cx="${pos[k].x}" cy="${pos[k].y}"/>${s.length > 1 ? `<text x="${pos[k].x}" y="${pos[k].y}">${s.length}</text>` : ""}${badge}`);
   });
   const twoFloors = items.some(n => n.lower);
   $(".map").innerHTML = `<div class="head"><p class="key"><span><i style="background:var(--side)"></i>Insta fra spawn</span><span><i style="background:var(--smoke)"></i>Smoke</span><span><i style="background:var(--molly)"></i>Molly</span></p>
-    ${twoFloors ? `<div class="seg" role="group" aria-label="Etage"><button data-floor="0" aria-pressed="${!lower}">Øverst</button><button data-floor="1" aria-pressed="${lower}">Nederst</button></div>` : ""}</div>
+    <div class="tools">${any ? `<div class="seg" role="group" aria-label="Nades på kortet"><button data-all="0" aria-pressed="${!all}">Mine</button><button data-all="1" aria-pressed="${all}">Vis alle</button></div>` : ""}
+    ${twoFloors ? `<div class="seg" role="group" aria-label="Etage"><button data-floor="0" aria-pressed="${!lower}">Øverst</button><button data-floor="1" aria-pressed="${lower}">Nederst</button></div>` : ""}</div></div>
     <svg viewBox="0 0 1000 ${1000 * map.radar.h / map.radar.w}">${radar(lower ? map.radar.lower : map.radar.src)}
       ${spots.map(s => s.find(x => x.n.insta)).filter(Boolean).map(x => line(x.n)).join("")}
       ${active.length ? line(sel, true) : ""}
@@ -221,12 +243,15 @@ function drawMap() {
       <text class="tip"></text></svg>`;
 }
 
-// Insta smokes: spawnpunkterne på et udsnit af kortet, og de øvrige som billeder.
+const thumb = ({ n, i }) => link("thumb", i, `${n.to} fra ${n.from}`, `<img src="https://assets.csnades.gg/nades/${n.img}/thumbnail_small.webp" alt="" loading="lazy">${n.to}${n.type === "molly" ? " molly" : ""}${/^C?T Spawn$/.test(n.from) ? "" : ` (${n.from.replace(/^C?T Spawn /, "")})`}`);
+
+// Mine nades først. Derefter insta smokes: spawnpunkterne på et udsnit af kortet, og de øvrige som billeder.
 function drawInsta() {
   const sets = map[state.side].spawnSets;
-  const rest = items.map((n, i) => ({ n, i })).filter(x => x.n.insta && x.n.set === undefined);
-  $(".quick").innerHTML = sets.map((s, k) => {
-    const own = items.map((n, i) => ({ n, i })).filter(x => x.n.set === k);
+  const list = items.map((n, i) => ({ n, i })), mine = list.filter(x => starred(x.n));
+  const rest = list.filter(x => x.n.insta && x.n.set === undefined && !starred(x.n));
+  $(".quick").innerHTML = (mine.length ? `<section class="own"><h3>Mine nades</h3><div class="thumbs">${mine.map(thumb).join("")}</div></section>` : "") + sets.map((s, k) => {
+    const own = list.filter(x => x.n.set === k);
     const xs = own.map(o => X(o.n.a)), ys = own.map(o => Y(o.n.a));
     const lo = a => Math.min(...a), hi = a => Math.max(...a);
     const w = Math.max(90, hi(xs) - lo(xs) + 30), h = Math.max(90, hi(ys) - lo(ys) + 30);
@@ -234,14 +259,14 @@ function drawInsta() {
       <svg viewBox="${(lo(xs) + hi(xs) - w) / 2} ${(lo(ys) + hi(ys) - h) / 2} ${w} ${h}">${radar(map.radar.src)}
       ${own.map(o => link("sp", o.i, `${s.to} fra spawn ${o.n.no}`, `<circle ${at(o.n.a)}/><text x="${X(o.n.a)}" y="${Y(o.n.a)}">${o.n.no}</text>`)).join("")}</svg>
       <div class="shots">${own.map(o => link("spawn", o.i, `${s.to} fra spawn ${o.n.no}`, `<img src="https://assets.csnades.gg/nades/${o.n.img}/thumbnail_small.webp" alt="" loading="lazy"><b>${o.n.no}</b>`)).join("")}</div></div></section>`;
-  }).join("") + (rest.length ? `<section class="rest"><h3>${sets.length ? "Andre insta smokes" : "Insta smokes"} fra spawn</h3><div class="thumbs">${rest.map(({ n, i }) =>
-    link("thumb", i, `${n.to} fra ${n.from}`, `<img src="https://assets.csnades.gg/nades/${n.img}/thumbnail_small.webp" alt="" loading="lazy">${n.to}${/^C?T Spawn$/.test(n.from) ? "" : ` (${n.from.replace(/^C?T Spawn /, "").toLowerCase()})`}`)).join("")}</div></section>` : "");
+  }).join("") + (rest.length ? `<section class="rest"><h3>${sets.length || mine.length ? "Andre insta smokes" : "Insta smokes"} fra spawn</h3><div class="thumbs">${rest.map(thumb).join("")}</div></section>` : "");
 }
 
 function drawView(video) {
   const n = items[cur], title = `${n.to} fra ${n.from}`;
   $(".view").innerHTML = `<div class="head"><div><h2>${title}</h2><p class="how">${n.type === "molly" ? "Molly" : "Smoke"}: ${MOVE[n.move]}, ${CLICK[n.click]}</p></div>
-    <div class="seg" role="group" aria-label="Visning"><button data-video="0" aria-pressed="${!video}">Lineup</button><button data-video="1" aria-pressed="${!!video}">Video</button></div></div>
+    <div class="tools"><button class="star" aria-label="Mine nades" title="Gem i Mine nades" aria-pressed="${starred(n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR}"/></svg><span>Mine nades</span></button>
+    <div class="seg" role="group" aria-label="Visning"><button data-video="0" aria-pressed="${!video}">Lineup</button><button data-video="1" aria-pressed="${!!video}">Video</button></div></div></div>
     ${video ? `<iframe src="${n.url}" title="${title}" allow="autoplay; fullscreen; clipboard-write"></iframe>`
       : `<button class="shot" aria-label="Zoom ind på sigtepunktet"><img src="https://assets.csnades.gg/nades/${n.img}/lineup.webp" alt="Sigtepunkt: ${title}"></button>`}`;
   // Kan billedet ikke hentes, vises videoen i stedet.
@@ -257,6 +282,9 @@ function pick(i) {
   drawView();
 }
 
+// Den første stjernemarkerede nade, ellers den første insta smoke.
+const first = () => Math.max(0, items.findIndex(starred));
+
 function render() {
   map = maps.find(m => m.id === state.map) || maps[0];
   const side = state.side === "t" || state.side === "ct" ? state.side : "";
@@ -269,7 +297,7 @@ function render() {
   if (!side) return;
   $("#out").innerHTML = `<div class="map"></div><div class="side"><div class="view" aria-live="polite"></div><div class="quick"></div></div>`;
   load(side);
-  pick(0);
+  pick(first());
 }
 
 function set(key, value) { state[key] = value; store.set(key, value); }
@@ -283,7 +311,21 @@ document.addEventListener("click", e => {
     return;
   }
   if (!b) return;
-  const { side, map: id, floor, video } = b.dataset;
+  const { side, map: id, floor, video, all: every } = b.dataset;
+  if (b.classList.contains("star")) {
+    const key = starKey(items[cur]);
+    stars.delete(key) || stars.add(key);
+    store.set("stars", JSON.stringify([...stars]));
+    b.setAttribute("aria-pressed", stars.has(key));
+    drawMap();
+    drawInsta();
+    return;
+  }
+  if (every) {
+    all = every === "1";
+    if (all || items[cur].insta || starred(items[cur])) drawMap(); else pick(first());
+    return;
+  }
   if (floor) { lower = floor === "1"; drawMap(); return; }
   if (video) { drawView(video === "1"); return; }
   if (b.classList.contains("shot")) { b.classList.toggle("zoom"); return; }
