@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap">
 <style>
-  :root { --bg:#17191b; --card:#24272a; --deep:#0e1011; --fg:#f3f3f1; --mut:#abaeb0; --smoke:#d3d8da; --molly:#ff7043; --flash:#c88bff; --side:#8d9294; --on:#15171a;
+  :root { --bg:#17191b; --card:#24272a; --deep:#0e1011; --fg:#f3f3f1; --mut:#abaeb0; --smoke:#d3d8da; --molly:#ff7043; --flash:#c88bff; --he:#a4d65e; --side:#8d9294; --on:#15171a;
           --head:"Barlow Condensed","Arial Narrow",sans-serif; --gap:16px; --bar:64px; }
   body[data-side=t] { --side:#e3b04b; }
   body[data-side=ct] { --side:#79aeea; }
@@ -57,9 +57,11 @@
   .map svg { display:block; width:100%; background:var(--deep); border-radius:12px; }
   .m circle { r:20px; stroke:var(--deep); stroke-width:4; }
   .m text { font:700 25px var(--head); fill:var(--on); text-anchor:middle; dominant-baseline:central; pointer-events:none; }
+  .dense .m circle { r:16.5px; stroke-width:3.5; } .dense .m text { font-size:22px; }
   .m.smoke circle { fill:var(--smoke); }
   .m.molly circle { fill:var(--molly); }
   .m.flash circle { fill:var(--flash); }
+  .m.he circle { fill:var(--he); }
   .m.insta circle { fill:var(--side); }
   .m:hover circle { stroke:#fff; }
   .m[aria-current] circle { stroke:#fff; stroke-width:6; }
@@ -106,20 +108,14 @@
   /* Insta smokes under lineuppet */
   .side { display:grid; gap:24px; }
   .quick { display:grid; gap:24px var(--gap); }
-  /* Spawnkort og et billede pr. spawn: samme nummer begge steder */
-  .pick { display:grid; grid-template-columns:210px minmax(0,1fr); gap:12px; }
-  .pick svg { display:block; width:100%; height:100%; min-height:190px; background:var(--deep); border-radius:8px; }
-  .pick circle { r:7.6px; fill:var(--side); stroke:var(--deep); stroke-width:1.4; }
-  .pick text { font:700 10.5px var(--head); fill:var(--on); text-anchor:middle; dominant-baseline:central; pointer-events:none; }
-  .pick a:hover circle, .pick .hot circle, .pick [aria-current] circle { fill:#fff; }
-  .pick a:focus-visible circle { stroke:#fff; stroke-width:2; }
-  .shots { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; align-content:start; }
-  .shots a { position:relative; display:block; border-radius:8px; }
-  .shots img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:8px; background:var(--deep); }
-  .shots b { position:absolute; left:6px; top:6px; min-width:28px; height:28px; padding:0 6px; border-radius:14px; background:var(--side); color:var(--on); font:700 19px/28px var(--head); text-align:center; }
-  .shots a:hover, .shots .hot { outline:2px solid var(--mut); }
-  .shots [aria-current] { outline:3px solid var(--side); }
-  .shots [aria-current] b { background:#fff; }
+  /* Spawnvalg: billede af spawnpladserne set oppefra i spillet, med et nummer pr. spawn */
+  .sets { display:grid; gap:24px var(--gap); }
+  .set svg { display:block; width:100%; border-radius:12px; background:var(--deep); }
+  .sp circle { r:27px; fill:var(--side); stroke:var(--deep); stroke-width:5; }
+  .sp text { font:700 36px var(--head); fill:var(--on); text-anchor:middle; dominant-baseline:central; pointer-events:none; }
+  .sp:hover circle, .sp[aria-current] circle { fill:#fff; }
+  .sp[aria-current] circle { stroke:var(--side); stroke-width:9; }
+  .sets.two circle { r:40px; } .sets.two text { font-size:54px; }
   .thumbs { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px; }
   .thumbs a { display:block; font:600 18px/1.2 var(--head); }
   .thumbs img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; margin-bottom:6px; border-radius:8px; background:var(--deep); }
@@ -132,6 +128,7 @@
   @media (min-width:900px) {
     #out { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
     .head { height:56px; }
+    .sets.two { grid-template-columns:repeat(2,minmax(0,1fr)); }
     .map { position:sticky; top:var(--gap); }
     .map svg { max-height:max(420px,calc(100vh - var(--bar) - 112px)); }
     .map:has(.tools) svg { max-height:max(420px,calc(100vh - var(--bar) - 170px)); }
@@ -141,14 +138,12 @@
   @media (max-width:899px) {
     .bar { flex-wrap:wrap; justify-content:space-between; padding:8px 0; }
     .maps { order:1; flex:1 0 100%; }
-    .m circle { r:30px; } .m text { font-size:38px; } .o circle { r:17px; } .tip { font-size:50px; } .path { stroke-width:4; } .path.on { stroke-width:6; }
+    .m circle { r:30px; } .m text { font-size:38px; } .dense .m circle { r:25px; } .dense .m text { font-size:33px; } .o circle { r:17px; } .tip { font-size:50px; } .path { stroke-width:4; } .path.on { stroke-width:6; }
     .head { min-height:0; }
-    .key { gap:5px; font-size:14px; } .key > * { gap:5px; } .key > span { margin-right:2px; } .key button { min-height:44px; padding:0 9px; }
+    .key { gap:5px; font-size:14px; } .wide { display:none; } .key > * { gap:5px; } .key > span { margin-right:2px; } .key button { min-height:44px; padding:0 9px; }
     .map .seg button { padding:0 11px; }
     .thumbs { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .pick { grid-template-columns:minmax(0,1fr); }
-    .pick svg { height:220px; }
-    .shots { gap:8px; }
+    .sp circle { r:40px; } .sp text { font-size:54px; }
   }
 </style>
 </head>
@@ -174,7 +169,7 @@ const API = "";
 const POLL_MS = 20000;
 
 const $ = s => document.querySelector(s);
-const TYPES = { smoke: ["Smoke", "smokes"], molly: ["Molly", "molotovs"], flash: ["Flash", "flashbangs"] }; // navn og mappe på csnades
+const TYPES = { smoke: ["Smoke", "smokes"], molly: ["Molly", "molotovs"], flash: ["Flash", "flashbangs"], he: ["HE", "hegrenades"] }; // navn og mappe på csnades
 const CLICK = { left: "venstreklik", right: "højreklik", both: "venstre- og højreklik", jump: "hop + venstreklik", "jump-right": "hop + højreklik", "jump-both": "hop + venstre- og højreklik" };
 const MOVE = { stationary: "stå stille", running: "løb", walking: "gå", crouched: "duk dig", "crouch-walking": "gå dukket" };
 const store = { get: k => { try { return localStorage.getItem("cs2." + k); } catch { return null; } },
@@ -190,6 +185,9 @@ const starred = n => stars.has(starKey(n));
 const STAR = "M12 2.5l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6-6-3.3-6 3.3 1.3-6.6L2.4 9.4l6.7-.8z";
 
 const SITE = "https://csnades.gg", ext = 'target="csnades" rel="noopener"';
+
+// Typen skrives kun, når det ikke er en smoke.
+const kind = n => n.type === "smoke" ? "" : ` ${n.type === "he" ? "HE" : n.type}`;
 
 // Typer, der er slået fra på kortet. Insta smokes fra spawn vises altid.
 const off = new Set((store.get("off") || "").split(",").filter(t => TYPES[t]));
@@ -214,12 +212,20 @@ function load(side) {
     ...d.insta.map(l => add(l, { insta: true })),
     ...d.other.map(l => add(l)),
   ];
+  // Flere måder at kaste det samme på fra det samme sted får et nummer.
+  const seen = {};
+  for (const n of items) {
+    if (n.set !== undefined) continue;
+    const key = [n.type, n.to, n.from], nr = seen[key] = (seen[key] || 0) + 1;
+    n.nr = nr > 1 ? `, nr. ${nr}` : "";
+  }
   all = false;
 }
 
 // Skubber mærker, der ligger oven i hinanden, fra hinanden, så alle kan rammes.
-function spread(points) {
-  const gap = matchMedia("(max-width:899px)").matches ? 66 : 46;
+function spread(points, dense) {
+  const gap = matchMedia("(max-width:899px)").matches ? (dense ? 56 : 66) : dense ? 38 : 46;
+  const edge = gap / 2, bottom = 1000 * map.radar.h / map.radar.w - edge;
   for (let round = 0; round < 60; round++) {
     let moved = false;
     points.forEach((p, i) => points.slice(i + 1).forEach(q => {
@@ -229,6 +235,7 @@ function spread(points) {
       p.x -= dx * k; p.y -= dy * k; q.x += dx * k; q.y += dy * k;
       moved = true;
     }));
+    for (const p of points) { p.x = Math.min(1000 - edge, Math.max(edge, p.x)); p.y = Math.min(bottom, Math.max(edge, p.y)); }
     if (!moved) break;
   }
   return points;
@@ -245,8 +252,9 @@ function drawMap() {
     s ? s.push(x) : spots.push([x]);
   }
   const active = spots.find(s => sameSpot(s[0].n, sel)) || [];
+  const dense = spots.length > 24;
   // Insta smokes har altid en streg fra spawn, så de kan ses uden klik.
-  const pos = spread(spots.map(s => ({ x: X(s[0].n.b), y: Y(s[0].n.b) })));
+  const pos = spread(spots.map(s => ({ x: X(s[0].n.b), y: Y(s[0].n.b) })), dense);
   const marks = spots.map((s, k) => {
     const { n } = s[0], insta = s.some(x => x.n.insta), here = s === active;
     const i = here ? cur : s[0].i;
@@ -258,35 +266,37 @@ function drawMap() {
   const twoFloors = items.some(n => n.lower);
   const filters = Object.entries(TYPES).map(([t, [name]]) =>
     `<button data-type="${t}" aria-pressed="${!off.has(t)}" style="--c:var(--${t})"${items.some(n => n.type === t && !n.insta) ? "" : " disabled"}><i></i>${name}</button>`);
-  $(".map").innerHTML = `<div class="head"><div class="key" role="group" aria-label="Vis på kortet"><span style="--c:var(--side)"><i></i>Insta fra spawn</span>${filters.join("")}</div></div>
-    <svg viewBox="0 0 1000 ${1000 * map.radar.h / map.radar.w}">${radar(lower ? map.radar.lower : map.radar.src)}
+  $(".map").innerHTML = `<div class="head"><div class="key" role="group" aria-label="Vis på kortet"><span style="--c:var(--side)"><i></i><span>Insta<span class="wide"> fra spawn</span></span></span>${filters.join("")}</div></div>
+    <svg${dense ? ' class="dense"' : ""} viewBox="0 0 1000 ${1000 * map.radar.h / map.radar.w}">${radar(lower ? map.radar.lower : map.radar.src)}
       ${spots.map(s => s.find(x => x.n.insta)).filter(Boolean).map(x => line(x.n)).join("")}
       ${active.length ? line(sel, true) : ""}
       ${marks.join("")}
-      ${active.filter(x => x.n.set === undefined || x.i === cur).map(({ n, i }) => link("o", i, `${n.to} fra ${n.from}`, `<circle ${at(n.a)}/>`)).join("")}
+      ${active.filter(x => x.n.set === undefined || x.i === cur).map(({ n, i }) => link("o", i, name(n), `<circle ${at(n.a)}/>`)).join("")}
       <text class="tip"></text></svg>
     ${any || twoFloors ? `<div class="tools">
       ${any ? `<div class="seg" role="group" aria-label="Nades på kortet"><button data-all="0" aria-pressed="${!all}">Mine nades</button><button data-all="1" aria-pressed="${all}">Vis alle</button></div>` : ""}
       ${twoFloors ? `<div class="seg" role="group" aria-label="Etage"><button data-floor="0" aria-pressed="${!lower}">Øverst</button><button data-floor="1" aria-pressed="${lower}">Nederst</button></div>` : ""}</div>` : ""}`;
 }
 
-const thumb = ({ n, i }) => link("thumb", i, `${n.to} fra ${n.from}`, `<img src="https://assets.csnades.gg/nades/${n.img}/thumbnail_small.webp" alt="" loading="lazy">${n.to}${n.type === "smoke" ? "" : " " + n.type}${/^C?T Spawn$/.test(n.from) ? "" : ` (${n.from.replace(/^C?T Spawn /, "")})`}`);
+const name = n => `${n.to} fra ${n.from}${n.nr || ""}`;
+const thumb = ({ n, i }) => link("thumb", i, name(n), `<img src="https://assets.csnades.gg/nades/${n.img}/thumbnail_small.webp" alt="" loading="lazy">${n.to}${kind(n)}${/^C?T Spawn$/.test(n.from) ? "" : ` (${n.from.replace(/^C?T Spawn (?=\d)/, "spawn ").replace(/^C?T Spawn /, "")})`}${n.nr || ""}`);
 
-// Mine nades først. Derefter insta smokes: spawnpunkterne på et udsnit af kortet, og de øvrige som billeder.
+// Mine nades først. Derefter insta smokes: billedet af spawnpladserne, og de øvrige som billeder.
 function drawInsta() {
   const sets = map[state.side].spawnSets;
   const list = items.map((n, i) => ({ n, i })), mine = list.filter(x => starred(x.n) && visible(x.n));
-  const rest = list.filter(x => x.n.insta && x.n.set === undefined && !starred(x.n));
-  $(".quick").innerHTML = (mine.length ? `<section class="own"><h3>Mine nades</h3><div class="thumbs">${mine.map(thumb).join("")}</div></section>` : "") + sets.map((s, k) => {
-    const own = list.filter(x => x.n.set === k);
-    const xs = own.map(o => X(o.n.a)), ys = own.map(o => Y(o.n.a));
-    const lo = a => Math.min(...a), hi = a => Math.max(...a);
-    const w = Math.max(90, hi(xs) - lo(xs) + 30), h = Math.max(90, hi(ys) - lo(ys) + 30);
-    return `<section class="set"><h3>${s.to}: vælg dit spawn</h3><div class="pick">
-      <svg viewBox="${(lo(xs) + hi(xs) - w) / 2} ${(lo(ys) + hi(ys) - h) / 2} ${w} ${h}">${radar(map.radar.src)}
-      ${own.map(o => link("sp", o.i, `${s.to} fra spawn ${o.n.no}`, `<circle ${at(o.n.a)}/><text x="${X(o.n.a)}" y="${Y(o.n.a)}">${o.n.no}</text>`)).join("")}</svg>
-      <div class="shots">${own.map(o => link("spawn", o.i, `${s.to} fra spawn ${o.n.no}`, `<img src="https://assets.csnades.gg/nades/${o.n.img}/thumbnail_small.webp" alt="" loading="lazy"><b>${o.n.no}</b>`)).join("")}</div></div></section>`;
-  }).join("") + (rest.length ? `<section class="rest"><h3>${sets.length || mine.length ? "Andre insta smokes" : "Insta smokes"} fra spawn</h3><div class="thumbs">${rest.map(thumb).join("")}</div></section>` : "");
+  // Alt, der lander samme sted som det valgte. Står øverst, medmindre et spawn er valgt.
+  const sel = items[cur], more = list.filter(x => x.n.set === undefined && sameSpot(x.n, sel) && visible(x.n));
+  const also = more.length > 1 || sel.set !== undefined && more.length ? `<section class="also"><h3>Alle lineups til ${sel.to}${kind(sel)}</h3><div class="thumbs">${more.map(thumb).join("")}</div></section>` : "";
+  const rest = list.filter(x => x.n.insta && x.n.set === undefined && !starred(x.n) && !(also && more.some(m => m.i === x.i)));
+  $(".quick").innerHTML = (sel.set === undefined ? also : "") + (mine.length ? `<section class="own"><h3>Mine nades</h3><div class="thumbs">${mine.map(thumb).join("")}</div></section>` : "") + (sets.length ? `<div class="sets${sets.length > 1 ? " two" : ""}">` + sets.map((s, k) => {
+    const h = 1000 * s.photo.h / s.photo.w;
+    return `<section class="set"><h3>${s.to}: vælg dit spawn</h3><svg viewBox="0 0 1000 ${h}"><image href="${s.photo.src}" width="1000" height="${h}"/>
+      ${list.filter(x => x.n.set === k).map(({ n, i }) => {
+        const [x, y] = s.photo.at[n.no - 1];
+        return link("sp", i, `${s.to} fra spawn ${n.no}`, `<circle cx="${x}" cy="${y * h / 1000}"/><text x="${x}" y="${y * h / 1000}">${n.no}</text>`);
+      }).join("")}</svg></section>`;
+  }).join("") + "</div>" : "") + (sel.set === undefined ? "" : also) + (rest.length ? `<section class="rest"><h3>${sets.length || mine.length ? "Andre insta smokes" : "Insta smokes"} fra spawn</h3><div class="thumbs">${rest.map(thumb).join("")}</div></section>` : "");
 }
 
 // Ikoner til kastet. Ordene står som tooltip.
@@ -310,7 +320,7 @@ const AIM = `<svg class="aim" viewBox="0 0 44 44" aria-hidden="true">${'<path d=
 
 // Billede og video vises i samme ramme med samme zoom og ikoner.
 function drawView(video) {
-  const n = items[cur], title = `${n.to} fra ${n.from}`, src = `https://assets.csnades.gg/nades/${n.img}/`;
+  const n = items[cur], title = name(n), src = `https://assets.csnades.gg/nades/${n.img}/`;
   const still = `<img src="${src}lineup.webp" alt="">`;
   $(".view").innerHTML = `<div class="head"><div><h2>${title}</h2><p class="how">${TYPES[n.type][0]} fra <a href="${n.url}" ${ext}>csnades.gg</a></p></div>
     <div class="tools"><button class="star" aria-label="Mine nades" title="Gem i Mine nades" aria-pressed="${starred(n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR}"/></svg><span>Mine nades</span></button>
@@ -419,16 +429,11 @@ function tip(e) {
   if (!t) return;
   if (!a) { t.textContent = ""; return; }
   const n = items[+a.dataset.i], origin = a.classList.contains("o"), c = a.querySelector("circle"), x = +c.getAttribute("cx"), y = +c.getAttribute("cy");
-  t.textContent = origin ? `Fra ${n.from}` : n.type === "smoke" ? n.to : `${n.to} ${n.type}`;
+  t.textContent = origin ? `Fra ${n.from}${n.nr || ""}` : n.to + kind(n);
   t.setAttribute("x", Math.min(860, Math.max(140, x)));
   t.setAttribute("y", y < 70 ? y + 60 : y - 36);
 }
 document.addEventListener("mouseover", tip);
-// Mus over et spawn fremhæver det både på spawnkortet og i billederne.
-document.addEventListener("mouseover", e => {
-  const a = e.target.closest?.(".pick a[data-i]");
-  document.querySelectorAll(".pick a[data-i]").forEach(x => x.classList.toggle("hot", !!a && x.dataset.i === a.dataset.i));
-});
 document.addEventListener("focusin", tip);
 
 async function poll() {
