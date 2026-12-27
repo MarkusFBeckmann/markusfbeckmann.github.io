@@ -1,6 +1,6 @@
 # CS2 lineups
 
-Smokes, mollies og flashes til det map og den side, der spilles. Vises på https://<brugernavn>.github.io/cs2/.
+Smokes, mollies, flashes og HE til det map og den side, der spilles. Vises på https://<brugernavn>.github.io/cs2/.
 
 - `index.html`: siden. T/CT vælges med knappen. Map kommer fra Faceit, når serveren er sat op, ellers vælges det manuelt.
 - `lineups.json`: data. Lineup-billeder, video og radarkort hentes direkte fra csnades.gg, når siden vises. Intet af det ligger i repoet.
@@ -12,7 +12,7 @@ Intet kører på spille-PC'en.
 
 Hvert map har `radar` (billede og størrelse, og `lower` hvis der er to etager) samt `t` og `ct` med:
 
-- `spawnSets`: insta smokes med et lineup pr. spawnpunkt. Rækkefølgen er csnades' spawnnumre.
+- `spawnSets`: insta smokes med et lineup pr. spawnpunkt. Rækkefølgen er csnades' spawnnumre. `photo` er et billede af spawnpladserne set oppefra, og `at` er hvert nummers plads i promille af billedet.
 - `insta`: øvrige smokes, der kastes fra spawnområdet.
 - `other`: resten.
 
@@ -20,7 +20,7 @@ Felter pr. lineup:
 
 - `slug`: sidste del af adressen på csnades.gg. `img`: mappen med lineup-billedet på assets.csnades.gg.
 - `a` og `b`: hvor man står, og hvor den lander, i promille af radarbilledets bredde og højde. `lower: true`, hvis den lander på nederste etage.
-- `type`: `smoke`, `molly` eller `flash`. `click`: `left`, `right`, `both`, `jump`, `jump-right`, `jump-both`. `move`: `stationary`, `running`, `walking`, `crouched`, `crouch-walking`.
+- `type`: `smoke`, `molly`, `flash` eller `he`. `click`: `left`, `right`, `both`, `jump`, `jump-right`, `jump-both`. `move`: `stationary`, `running`, `walking`, `crouched`, `crouch-walking`.
 
 ## Opsætning af Faceit
 
