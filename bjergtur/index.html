@@ -50,7 +50,7 @@ a{color:inherit;text-underline-offset:3px}a:focus-visible,.scroll:focus-visible{
 .vote li{position:relative;display:flex;align-items:center;gap:16px;min-height:64px;padding:10px 16px;margin-top:8px;color:#fff;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font:700 26px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
 .vote li.drag{z-index:2;cursor:grabbing;box-shadow:0 8px 24px #0006}
 .vote li span{flex:none;width:40px;height:40px;display:grid;place-items:center;background:#fff;color:#12191d;border-radius:50%;font-size:24px}.vote li svg{margin-left:auto;flex:none}
-#send{width:100%;min-height:56px;border:0;background:#12191d;color:#fff;font:600 19px Barlow,system-ui,sans-serif;cursor:pointer}
+#send{width:100%;min-height:56px;border:0;background:#12191d;color:#fff;font:600 19px Barlow,system-ui,sans-serif;cursor:pointer}#send:disabled{background:#5b666c;cursor:default}.done li{cursor:default;touch-action:auto}.done li svg{display:none}
 .vote :focus-visible{outline:3px solid #1d5fa8;outline-offset:3px}#msg{min-height:26px;font-weight:600;white-space:pre-line}
 .konf{position:fixed;z-index:9;pointer-events:none;left:0;top:0}
 </style>
@@ -106,16 +106,19 @@ L.innerHTML=V.map(v=>`<li tabindex="0" data-n="${v[0]}" style="background:var(${
 const num=()=>[...L.children].forEach((l,i)=>{l.firstChild.textContent=i+1;l.setAttribute('aria-label',`${l.dataset.n}, nummer ${i+1}. Flyt med pil op og ned`)});num();
 // Naboen flyttes i stedet for den trukne, så fingeren ikke mister grebet.
 const hop=(n,up,d)=>{const a=n.getBoundingClientRect().top;up?d.before(n):d.after(n);if(!calm)n.animate([{transform:`translateY(${a-n.getBoundingClientRect().top}px)`},{transform:'none'}],{duration:150,easing:'ease-out'});num();say('')};
-let d=null,y0=0;
-L.addEventListener('pointerdown',e=>{const l=e.target.closest('li');if(!l||d||e.button)return;d=l;y0=e.clientY;l.setPointerCapture(e.pointerId);l.classList.add('drag')});
+let d=null,y0=0,done=false;
+// Ét svar pr. browser: rækkefølgen gemmes, og knap og liste låses, også efter genindlæsning.
+const lock=()=>{done=true;L.classList.add('done');$('send').disabled=true;$('send').textContent='Sendt';[...L.children].forEach((l,i)=>{l.removeAttribute('tabindex');l.setAttribute('aria-label',`${l.dataset.n}, nummer ${i+1}`)})};
+try{const g=JSON.parse(localStorage.getItem('bjergtur-svar'));if(Array.isArray(g)){g.forEach(n=>{const l=[...L.children].find(x=>x.dataset.n==n);if(l)L.append(l)});num();lock();say('Du har allerede svaret.')}}catch(e){}
+L.addEventListener('pointerdown',e=>{const l=e.target.closest('li');if(!l||d||e.button||done)return;d=l;y0=e.clientY;l.setPointerCapture(e.pointerId);l.classList.add('drag')});
 L.addEventListener('pointermove',e=>{if(!d)return;let dy=e.clientY-y0,n;
 while((n=d.nextElementSibling)&&dy>(n.offsetTop-d.offsetTop)/2){const t=d.offsetTop;hop(n,1,d);y0+=d.offsetTop-t;dy=e.clientY-y0}
 while((n=d.previousElementSibling)&&dy<(n.offsetTop-d.offsetTop)/2){const t=d.offsetTop;hop(n,0,d);y0+=d.offsetTop-t;dy=e.clientY-y0}
 d.style.transform=`translateY(${dy}px)`});
 for(const v of['pointerup','pointercancel'])L.addEventListener(v,()=>{if(!d)return;d.style.transform='';d.classList.remove('drag');d=null});
-L.addEventListener('keydown',e=>{const l=e.target.closest('li'),u=e.key=='ArrowUp',n=l&&(u?l.previousElementSibling:e.key=='ArrowDown'?l.nextElementSibling:null);if(l&&(u||e.key=='ArrowDown'))e.preventDefault();if(n)hop(n,!u,l)});
+L.addEventListener('keydown',e=>{if(done)return;const l=e.target.closest('li'),u=e.key=='ArrowUp',n=l&&(u?l.previousElementSibling:e.key=='ArrowDown'?l.nextElementSibling:null);if(l&&(u||e.key=='ArrowDown'))e.preventDefault();if(n)hop(n,!u,l)});
 const konfetti=()=>{const W=innerWidth,H=innerHeight,C=['#1d5fa8','#1b6a72','#b0432a','#8b5a14','#f2b632','#e85d9a'];for(let i=0;i<140;i++){const p=document.createElement('i'),w=6+Math.random()*7,x=W*(i%2?.05:.95),tx=x+(i%2?1:-1)*Math.random()*W*.95,top=H*(.05+Math.random()*.45),r=Math.random()*1440-720;p.className='konf';p.style.cssText=`width:${w}px;height:${w*1.6}px;background:${C[i%6]}`;document.body.append(p);p.animate(calm?[{transform:`translate(${Math.random()*W}px,${Math.random()*H}px) rotate(${r}deg)`,opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.7},{opacity:0}].map((k,q,a)=>({...k,transform:a[0].transform})):[{transform:`translate(${x}px,${H}px)`,easing:'cubic-bezier(.1,.7,.3,1)'},{transform:`translate(${(x+tx)/2}px,${top}px) rotate(${r/2}deg)`,offset:.35,easing:'cubic-bezier(.5,0,.8,.6)'},{transform:`translate(${tx}px,${H+40}px) rotate(${r}deg)`}],{duration:2200+Math.random()*1400,fill:'both'}).onfinish=()=>p.remove()}};
-$('send').onclick=async()=>{const o=[...L.children].map(l=>l.dataset.n),text='Min rangering af bjergturene:\n'+o.map((n,i)=>(i+1)+'. '+n).join('\n'),b=$('send');konfetti();
-if(POST){b.disabled=true;say('Sender ...');try{const r=await fetch(POST,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'0638547d-f4a6-4aa7-a1d4-0df12eb5af19',subject:'Bjergtur: nyt svar',from_name:'Bjergtur',Rangering:o.map((n,i)=>(i+1)+'. '+n).join(', ')})});if(!r.ok||String((await r.json()).success)!='true')throw 0;say('Tak! Dit svar er sendt.')}catch(e){say('Det gik galt. Prøv igen.')}b.disabled=false;return}
+$('send').onclick=async()=>{const o=[...L.children].map(l=>l.dataset.n),text='Min rangering af bjergturene:\n'+o.map((n,i)=>(i+1)+'. '+n).join('\n'),b=$('send');if(done||b.disabled)return;konfetti();
+if(POST){b.disabled=true;say('Sender ...');try{const r=await fetch(POST,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'0638547d-f4a6-4aa7-a1d4-0df12eb5af19',subject:'Bjergtur: nyt svar',from_name:'Bjergtur',Rangering:o.map((n,i)=>(i+1)+'. '+n).join(', ')})});if(!r.ok||String((await r.json()).success)!='true')throw 0;say('Tak! Dit svar er sendt.');lock();try{localStorage.setItem('bjergtur-svar',JSON.stringify(o))}catch(e){}}catch(e){say('Det gik galt. Prøv igen.');b.disabled=false}return}
 if(navigator.share)try{await navigator.share({text});say('Tak!');return konfetti()}catch(e){if(e.name=='AbortError')return say('Ikke sendt endnu. Tryk Send igen.')}
 try{await navigator.clipboard.writeText(text);say('Svaret er kopieret. Sæt det ind i en besked.')}catch(e){say('Kopiér dette, og send det i en besked:\n'+text)}}}</script></body></html>
